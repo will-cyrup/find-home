@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Leaderboard</title></head>
+<body>
+  <h2>Leaderboard</h2>
+  <p><a href="{% url 'game' %}">Play</a> | <a href="{% url 'logout' %}">Logout</a></p>
+  <ol>
+    {% for s in scores %}
+      <li>{{ s.user.username }} — Level {{ s.level }} — {{ s.score }} pts ({{ s.date_played|date:"SHORT_DATETIME_FORMAT" }})</li>
+    {% endfor %}
+  </ol>
+</body>
+</html>

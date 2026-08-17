@@ -1,0 +1,586 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Find Home | Journey 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'find_home/css/game.css' %}?v=50">
+
+  <style>
+    body.playground-journey {
+      background:
+        linear-gradient(180deg, rgba(4, 18, 58, 0.22), rgba(4, 18, 58, 0.22)),
+        url("{% static 'find_home/img/backgrounds/journey_playground_bg.png' %}") center center / cover no-repeat fixed !important;
+    }
+
+    .playground-journey .stage-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 209, 102, 0.36), transparent 26%),
+        radial-gradient(circle at 14% 75%, rgba(80, 227, 164, 0.28), transparent 28%),
+        linear-gradient(135deg, rgba(12, 28, 58, 0.80), rgba(80, 227, 164, 0.42), rgba(58, 141, 255, 0.70));
+    }
+
+    .tile-symbol {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      font-size: 34px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 8px 18px rgba(0, 0, 0, 0.18);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.16));
+    }
+
+    .cell.obstacle {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255,255,255,0.58), transparent 44%),
+        linear-gradient(145deg, #ffe2dd, #ff9b8e) !important;
+      box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.62),
+        0 0 0 4px rgba(255, 107, 107, 0.18),
+        0 10px 0 rgba(156, 35, 35, 0.16) !important;
+    }
+
+    .cell.playground-tile {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.64), transparent 45%),
+        linear-gradient(145deg, #d9f7ff, #82def6) !important;
+      box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.76),
+        0 0 22px rgba(82, 224, 255, 0.34),
+        0 10px 0 rgba(31, 60, 163, 0.14) !important;
+    }
+
+    .cell.booster {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.74), transparent 46%),
+        linear-gradient(145deg, #fff2a8, #ffd166) !important;
+      box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.76),
+        0 0 26px rgba(255, 209, 102, 0.52),
+        0 10px 0 rgba(173, 83, 0, 0.14) !important;
+    }
+
+    .cell.playground-start {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.72), transparent 45%),
+        linear-gradient(145deg, #52e0ff, #3a8dff) !important;
+      box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.76),
+        0 0 24px rgba(82, 224, 255, 0.42),
+        0 10px 0 rgba(31, 60, 163, 0.16) !important;
+    }
+
+    .billy-stage-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(82, 224, 255, 0.22), transparent 28%),
+        rgba(7, 17, 31, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .billy-stage-intro.hidden {
+      display: none;
+    }
+
+    .intro-card {
+      width: min(620px, 94vw);
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 26px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at 18% 82%, rgba(255, 209, 102, 0.24), transparent 30%),
+        linear-gradient(145deg, rgba(255,255,255,0.97), rgba(238,246,255,0.94));
+      color: #102033;
+      box-shadow: 0 38px 100px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255,255,255,0.74);
+      animation: introPop 0.45s ease both;
+    }
+
+    .intro-billy-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 70%, rgba(255, 209, 102, 0.42), transparent 36%),
+        linear-gradient(180deg, rgba(80, 227, 164, 0.2), rgba(58, 141, 255, 0.12));
+      overflow: hidden;
+    }
+
+    .intro-billy {
+      width: 170px;
+      height: 190px;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 20px 24px rgba(0,0,0,0.28));
+      animation: introBillyBounce 1.6s ease-in-out infinite;
+    }
+
+    .intro-copy h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 0.98;
+      letter-spacing: -1.2px;
+      font-weight: 900;
+      color: #102033;
+    }
+
+    .intro-copy p {
+      margin: 0 0 18px;
+      color: #526279;
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+
+    .intro-rules {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .intro-rules span {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: rgba(108, 83, 214, 0.09);
+      color: #102033;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .intro-start-btn {
+      width: 100%;
+      min-height: 58px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      color: #15233d;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow:
+        0 10px 0 rgba(173, 83, 0, 0.22),
+        0 18px 34px rgba(255, 159, 28, 0.34);
+      transition: 0.22s ease;
+    }
+
+    .intro-start-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    @keyframes introPop {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes introBillyBounce {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(3deg);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .intro-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .intro-billy-wrap {
+        min-height: 170px;
+      }
+
+      .intro-billy {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body class="playground-journey">
+
+  <div class="game-bg"></div>
+
+  <div class="billy-stage-intro" id="billyStageIntro">
+    <div class="intro-card">
+      <div class="intro-billy-wrap">
+        <img
+          src="{% static 'find_home/img/characters/billy.png' %}"
+          alt="Billy the Dog"
+          class="intro-billy"
+        >
+      </div>
+
+      <div class="intro-copy">
+        <h2>Playtime is finished!</h2>
+
+        <p>
+          Billy needs your help. The playground has blocked paths, so look carefully,
+          build a plan, and help your explorer find home.
+        </p>
+
+        <div class="intro-rules">
+          <span>🐾 Follow Billy’s paw to know where to tap.</span>
+          <span>🚧 Avoid blocked playground paths.</span>
+          <span>🧩 If the plan fails, debug it and try again.</span>
+        </div>
+
+        <button type="button" class="intro-start-btn" id="introStartBtn">
+          Okay Billy, let’s go! ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="billy-guide-pointer hidden" id="billyGuidePointer">
+    <span class="pointer-paw">🐾</span>
+    <span class="pointer-text" id="pointerText">Tap here</span>
+  </div>
+
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Journey 2: From the Playground</p>
+        <h1>Find Home</h1>
+      </div>
+
+      <nav class="top-actions">
+        <span class="player-pill">
+          {% if profile.avatar_type == "girl" %}
+            <img src="{% static 'find_home/img/characters/explorer_girl.png' %}" alt="Explorer" class="pill-avatar">
+          {% else %}
+            <img src="{% static 'find_home/img/characters/explorer_boy.png' %}" alt="Explorer" class="pill-avatar">
+          {% endif %}
+          {{ profile.display_name|default:request.user.username }}
+        </span>
+
+        <a href="{% url 'adventure_map' %}">Adventure Map</a>
+        <a href="{% url 'learner_profile' %}">My Profile</a>
+        <a href="{% url 'leaderboard' %}">Leaderboard</a>
+        <a href="{% url 'teacher_dashboard' %}">Dashboard</a>
+        <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+      </nav>
+    </header>
+
+    <section class="stage-banner">
+      <div>
+        <span class="stage-chip">🛝 Journey 2</span>
+
+        <h2>
+          Help {{ profile.display_name|default:"your explorer" }} find home from the playground.
+        </h2>
+
+        <p>
+          Playtime is finished. Build a safe route, avoid blocked paths, debug mistakes,
+          and guide your explorer home.
+        </p>
+      </div>
+
+      <div class="skill-cards">
+        <span>🧩 Debugging</span>
+        <span>🚧 Obstacles</span>
+        <span>🎯 Planning Ahead</span>
+      </div>
+    </section>
+
+    <main class="game-layout">
+
+      <section class="board-card">
+        <div class="board-header">
+          <div>
+            <p class="section-label">Playground Route Grid</p>
+            <h3>Avoid the blocked paths</h3>
+          </div>
+
+          <div class="status-badge" id="statusBadge">
+            Ready
+          </div>
+        </div>
+
+        <div class="journey-story-card">
+          <div class="story-icon">🛝</div>
+          <div>
+            <strong>Story Mission</strong>
+            <p>
+              The playground is closing. Some paths are blocked by playground objects.
+              Find a safe way home.
+            </p>
+          </div>
+        </div>
+
+        <div class="learner-mini-profile">
+
+          <div class="game-avatar-preview" id="avatarPreview">
+            {% if profile.avatar_type == "girl" %}
+              <img src="{% static 'find_home/img/characters/explorer_girl.png' %}" alt="Explorer Girl">
+            {% else %}
+              <img src="{% static 'find_home/img/characters/explorer_boy.png' %}" alt="Explorer Boy">
+            {% endif %}
+          </div>
+
+          <div>
+            <span class="mini-label">Explorer</span>
+            <strong>{{ profile.display_name|default:request.user.username }}</strong>
+          </div>
+
+          <div>
+            <span class="mini-label">Stars</span>
+            <strong>⭐ {{ profile.total_stars }}</strong>
+          </div>
+
+          <div>
+            <span class="mini-label">Journey</span>
+            <strong>From Playground</strong>
+          </div>
+
+        </div>
+
+        <div class="grid-wrap">
+          <div
+            class="grid"
+            id="grid"
+            data-avatar-type="{{ profile.avatar_type|default:'boy' }}"
+            data-display-name="{{ profile.display_name|default:request.user.username }}"
+          ></div>
+        </div>
+
+        <div class="board-footer">
+          <div>
+            <span class="mini-label">Goal</span>
+            <strong>Reach home safely</strong>
+          </div>
+
+          <div>
+            <span class="mini-label">Moves</span>
+            <strong id="moveCount">0</strong>
+          </div>
+
+          <div>
+            <span class="mini-label">Time</span>
+            <strong id="timer">00:00</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-card">
+
+        <div class="control-header">
+          <div>
+            <p class="section-label">Command Builder</p>
+            <h3>Build a safe path</h3>
+          </div>
+        </div>
+
+        <div class="billy-guide-card billy-normal" id="billyGuideCard">
+          <div class="billy-speech-bubble">
+            <strong>Billy says:</strong>
+            <p id="billyGuideMessage">
+              Look for the safe path. Avoid blocked playground paths, then press Run My Plan!
+            </p>
+          </div>
+
+          <div class="billy-character-area">
+            <img
+              src="{% static 'find_home/img/characters/billy.png' %}"
+              alt="Billy the Dog"
+              class="billy-guide-img billy-wiggle"
+              id="billyGuideImg"
+            >
+          </div>
+        </div>
+
+        <div class="palette">
+          <span class="palette-title">Bright trail colour</span>
+          <button class="chip active" data-color="#6c53d6" title="Purple" data-say="Purple trail"></button>
+          <button class="chip" data-color="#3a8dff" title="Blue" data-say="Blue trail"></button>
+          <button class="chip" data-color="#50e3a4" title="Green" data-say="Green trail"></button>
+          <button class="chip" data-color="#ff5fa2" title="Pink" data-say="Pink trail"></button>
+        </div>
+
+        <div class="command-grid command-grid-fun">
+
+          <button
+            id="btnForward"
+            class="command-btn primary-action voice-btn big-command find-command forward-command"
+            data-say="Move forward"
+          >
+            <span class="find-icon forward-icon">
+              <span class="icon-sky"></span>
+              <span class="icon-trail"></span>
+              <span class="icon-footprint foot-one"></span>
+              <span class="icon-footprint foot-two"></span>
+              <span class="icon-forward-arrow">↑</span>
+            </span>
+            <span class="btn-text">Forward</span>
+            <span class="btn-helper">Move one step</span>
+          </button>
+
+          <button
+            id="btnLeft"
+            class="command-btn voice-btn big-command find-command turn-left-command"
+            data-say="Turn left"
+          >
+            <span class="find-icon turn-left-icon turn-icon">
+              <span class="icon-trail curve-left"></span>
+              <span class="icon-turn-arrow">↺</span>
+              <span class="icon-sparkle sparkle-one">✦</span>
+            </span>
+            <span class="btn-text">Turn Left</span>
+            <span class="btn-helper">Face this way</span>
+          </button>
+
+          <button
+            id="btnRight"
+            class="command-btn voice-btn big-command find-command turn-right-command"
+            data-say="Turn right"
+          >
+            <span class="find-icon turn-right-icon turn-icon">
+              <span class="icon-trail curve-right"></span>
+              <span class="icon-turn-arrow">↻</span>
+              <span class="icon-sparkle sparkle-two">✦</span>
+            </span>
+            <span class="btn-text">Turn Right</span>
+            <span class="btn-helper">Face this way</span>
+          </button>
+
+          <button
+            id="btnUndo"
+            class="command-btn soft voice-btn big-command find-command undo-command"
+            data-say="Undo"
+          >
+            <span class="find-icon debug-icon">
+              <span class="icon-puzzle">🧩</span>
+              <span class="icon-debug-arrow">↶</span>
+            </span>
+            <span class="btn-text">Undo</span>
+            <span class="btn-helper">Remove last</span>
+          </button>
+
+          <button
+            id="btnRun"
+            class="command-btn run voice-btn big-command run-big find-command run-command"
+            data-say="Run my plan"
+          >
+            <span class="find-icon run-icon">
+              <span class="icon-run-star star-one">✦</span>
+              <span class="icon-play-circle">▶</span>
+              <span class="icon-run-star star-two">✦</span>
+            </span>
+            <span class="btn-text">Run My Plan</span>
+            <span class="btn-helper">Start the code</span>
+          </button>
+
+          <button
+            id="btnReset"
+            class="command-btn soft voice-btn big-command find-command reset-command"
+            data-say="Reset"
+          >
+            <span class="find-icon reset-icon">
+              <span class="icon-loop">↻</span>
+              <span class="icon-small-home">🏠</span>
+            </span>
+            <span class="btn-text">Reset</span>
+            <span class="btn-helper">Try again</span>
+          </button>
+
+        </div>
+
+        <div class="sequence-panel">
+          <div class="sequence-title">
+            <span>My Plan</span>
+            <small>Plan before running</small>
+          </div>
+
+          <div class="sequence-box sequence-box-fun" id="sequenceBox">
+            <span id="movesList" class="empty-sequence">No commands yet</span>
+          </div>
+        </div>
+
+        <div class="feedback-card" id="feedbackCard">
+          <span class="feedback-icon">💡</span>
+          <p>
+            Billy tip: avoid blocked playground paths by turning before you move forward.
+          </p>
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <div class="modal hidden" id="winModal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        🏠
+      </div>
+
+      <h2 id="winMessage">
+        Amazing! You Found Home!
+      </h2>
+
+      <p id="winDetails">
+        Great thinking! You avoided the blocked paths and helped your explorer reach home from the playground.
+      </p>
+
+      <div class="modal-actions">
+        <button id="btnCloseModal">
+          🔁 Play Again
+        </button>
+
+        <button id="btnNextStage">
+          🚀 Go to Journey 3
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.FIND_HOME_PROFILE = {
+      displayName: "{{ profile.display_name|default:request.user.username|escapejs }}",
+      avatarType: "{{ profile.avatar_type|default:'boy'|escapejs }}",
+      currentLevel: "{{ profile.current_level|default:1 }}",
+      totalStars: "{{ profile.total_stars|default:0 }}",
+      boyAvatar: "{% static 'find_home/img/characters/explorer_boy.png' %}",
+      girlAvatar: "{% static 'find_home/img/characters/explorer_girl.png' %}",
+      billyAvatar: "{% static 'find_home/img/characters/billy.png' %}"
+    };
+  </script>
+
+  <script src="{% static 'find_home/js/game2.js' %}?v=50"></script>
+
+</body>
+</html>

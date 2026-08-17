@@ -1,0 +1,4674 @@
+:root {
+    --ink: #102033;
+    --muted: #5f6f87;
+    --white: #ffffff;
+    --panel: rgba(255, 255, 255, 0.94);
+    --line: rgba(16, 32, 51, 0.09);
+    --purple: #6c53d6;
+    --purple-2: #9b7bf0;
+    --blue: #3a8dff;
+    --cyan: #52e0ff;
+    --yellow: #ffd166;
+    --orange: #ff9f1c;
+    --green: #3ed67e;
+    --green-2: #1bc468;
+    --pink: #ff5fa8;
+    --navy-dark: #142257;
+    --shadow-card: 0 18px 42px rgba(38, 87, 145, 0.13);
+    --shadow-soft: 0 28px 80px rgba(38, 87, 145, 0.18);
+    --radius-xl: 32px;
+    --radius-lg: 24px;
+    --radius-md: 17px;
+    --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; min-height: 100%; }
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 10% 16%, rgba(255, 95, 168, 0.14), transparent 22%),
+        radial-gradient(circle at 88% 14%, rgba(82, 224, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 52% 104%, rgba(255, 209, 102, 0.22), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f6fbff 52%, #eef7ff 100%);
+    overflow-x: hidden;
+}
+
+button, a { font-family: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.stage-screen {
+    position: relative;
+    width: 100%;
+    max-width: 1780px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 12px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+}
+
+.stage-screen::before {
+    content: "";
+    position: fixed;
+    inset: 94px 20px 20px;
+    z-index: -2;
+    border-radius: 40px;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.78)),
+        url("../img/backgrounds/home_adventure_bg.png") center center / cover no-repeat;
+    opacity: 0.72;
+    filter: saturate(1.08);
+}
+
+.stage-topbar {
+    position: sticky;
+    top: 8px;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-radius: var(--radius-xl);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(16, 32, 51, 0.08);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px);
+}
+
+.brand-lockup { display: flex; align-items: center; gap: 12px; }
+.brand-icon { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 12px 16px rgba(16, 32, 51, 0.16)); }
+
+.brand-lockup strong {
+    display: block;
+    font-family: "Baloo 2", "Poppins", sans-serif;
+    font-size: 34px;
+    line-height: 0.88;
+    font-weight: 800;
+    color: #16345f;
+    letter-spacing: -1.3px;
+}
+
+.brand-lockup strong span { color: var(--purple); }
+.brand-lockup small { display: block; margin-bottom: 3px; color: #193b7a; font-size: 10px; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase; }
+
+.journey-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 18px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--purple-2), var(--purple));
+    color: #ffffff;
+    box-shadow: 0 7px 0 rgba(37, 58, 130, 0.20), 0 16px 28px rgba(58, 141, 255, 0.24);
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.journey-title { font-size: 20px; font-weight: 900; color: var(--navy-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-stats { display: flex; align-items: center; gap: 12px; }
+
+.hud-stats article {
+    min-width: 88px;
+    min-height: 56px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 20px;
+    background: #f8fbff;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.1;
+}
+
+.hud-stats article span { font-size: 27px; }
+.hud-stats small, .learner-card small { display: block; color: var(--muted); font-size: 10px; font-weight: 850; text-transform: uppercase; }
+.hud-stats strong, .learner-card strong { display: block; color: var(--navy-dark); font-size: 21px; font-weight: 900; line-height: 1.1; }
+
+.learner-card {
+    min-height: 56px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 22px;
+    background: #f8fbff;
+    border: 1px solid var(--line);
+}
+
+.learner-card img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: #fff7d8; }
+.gear-btn { margin-left: 4px; border: 0; width: 36px; height: 36px; border-radius: 50%; background: #f1eeff; color: var(--purple); font-size: 18px; font-weight: 900; }
+
+.stage-layout {
+    display: grid;
+    grid-template-columns: 292px minmax(720px, 1fr) 330px;
+    gap: 12px;
+    min-height: 0;
+    align-items: stretch;
+}
+
+.left-panel, .puzzle-column { display: grid; gap: 12px; min-height: 0; }
+.left-panel { grid-template-rows: auto auto minmax(120px, 1fr); }
+.puzzle-column { grid-template-rows: 1fr auto auto; align-content: stretch; }
+
+.panel-card { border-radius: var(--radius-lg); background: var(--panel); border: 1px solid rgba(16, 32, 51, 0.08); box-shadow: var(--shadow-card); overflow: hidden; backdrop-filter: blur(12px); }
+.panel-title { min-height: 48px; padding: 12px 16px; display: flex; align-items: center; gap: 9px; color: var(--purple); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(247,243,255,0.92)); }
+.panel-title span { font-size: 20px; }
+.panel-title h2 { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+.billy-title { color: #ffffff; background: linear-gradient(135deg, var(--purple-2), var(--purple)); border-bottom: none; }
+.sound-dot { margin-left: auto; border: 0; background: rgba(255, 255, 255, 0.22); color: #ffffff; width: 30px; height: 30px; border-radius: 50%; font-size: 13px; }
+
+.mission-body { padding: 16px; }
+.mission-body h3 { font-size: 20px; font-weight: 900; color: var(--navy-dark); }
+.mission-body p { margin-top: 8px; color: #40506f; font-size: 13px; line-height: 1.45; font-weight: 700; }
+.route-box { margin-top: 14px; padding: 12px; border-radius: var(--radius-md); display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 7px; background: #f8fbff; border: 1px solid var(--line); }
+.route-box div { display: flex; align-items: center; gap: 6px; color: var(--navy-dark); font-size: 12px; font-weight: 900; }
+.route-box b { color: var(--purple); font-size: 20px; }
+.difficulty-box { margin-top: 12px; padding: 11px 0 0; display: flex; justify-content: space-between; color: var(--navy-dark); font-size: 13px; font-weight: 900; border-top: 1px solid var(--line); }
+.difficulty-box span { color: var(--yellow); font-size: 19px; letter-spacing: 2px; }
+
+.billy-wrap { padding: 12px 14px 16px; display: grid; grid-template-columns: 78px 1fr; align-items: end; gap: 8px; }
+.billy-wrap img { width: 78px; height: 106px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 14px 18px rgba(16, 32, 51, 0.16)); animation: billyFloat 3s ease-in-out infinite; }
+.billy-speech { position: relative; padding: 12px 13px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--line); box-shadow: 0 10px 22px rgba(38, 87, 145, 0.09); margin-bottom: 8px; }
+.billy-speech::before { content: ""; position: absolute; left: -9px; bottom: 28px; border-right: 10px solid #ffffff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.billy-speech strong { display: block; color: var(--purple); font-size: 12px; font-weight: 900; }
+.billy-speech span { display: block; margin-top: 3px; color: var(--ink); font-size: 12px; line-height: 1.35; font-weight: 700; }
+
+.progress-body { padding: 14px 16px 16px; }
+.progress-row { display: flex; justify-content: space-between; color: var(--navy-dark); font-size: 12px; font-weight: 900; }
+.progress-row + .progress-row { margin-top: 14px; }
+.progress-track { height: 10px; margin: 10px 0 4px; border-radius: var(--radius-pill); background: #e9edff; overflow: hidden; }
+.progress-track i { display: block; width: 0%; height: 100%; background: linear-gradient(135deg, var(--green), var(--green-2)); transition: width 0.25s ease; }
+
+.game-world-card { position: relative; min-width: 0; padding: 12px; border-radius: var(--radius-xl); background: rgba(255,255,255,0.86); border: 1px solid rgba(16, 32, 51, 0.08); box-shadow: var(--shadow-soft); display: flex; align-items: stretch; }
+.world-sign { position: absolute; z-index: 20; top: 24px; right: 24px; width: 214px; padding: 13px 15px; text-align: center; border-radius: 18px; background: linear-gradient(180deg, #fff8df, #f1ce8d); border: 4px solid rgba(134, 82, 31, 0.30); box-shadow: 0 14px 26px rgba(38, 87, 145, 0.18); }
+.world-sign span { color: var(--purple); font-size: 11px; font-weight: 900; text-transform: uppercase; }
+.world-sign strong { display: block; margin-top: 2px; color: var(--navy-dark); font-size: 16px; font-weight: 900; }
+.world-sign small { display: block; margin-top: 4px; color: #7b4a00; font-size: 11px; line-height: 1.25; font-weight: 800; }
+.game-board { position: relative; width: 100%; aspect-ratio: 10 / 7; min-height: clamp(570px, 70vh, 820px); display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(7, 1fr); align-self: start; border-radius: 24px; overflow: hidden; background: #74c936; border: 6px solid #ffffff; box-shadow: inset 0 0 0 1px rgba(16, 32, 51, 0.12), 0 18px 36px rgba(38, 87, 145, 0.14); }
+.tile { position: relative; grid-column: calc(var(--x) + 1); grid-row: calc(var(--y) + 1); border: 1px solid rgba(16, 32, 51, 0.09); overflow: visible; }
+.grass { background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent), url("../img/game_assets/stage_1/terrain/grass_tile.png") center / cover no-repeat, #70c83a; }
+.path { background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent), url("../img/game_assets/stage_1/terrain/path_tile.png") center / cover no-repeat, #dfc27b; }
+.water { background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent), url("../img/game_assets/stage_1/terrain/water_tile.png") center / cover no-repeat, #1c6f7d; }
+.bridge { position: relative; overflow: visible; z-index: 15; background: url("../img/game_assets/stage_1/objects/bridge.png") center center / 250% 140% no-repeat, url("../img/game_assets/stage_1/terrain/water_tile.png") center / cover no-repeat, #1c6f7d; }
+.school-tile img, .home-tile img { position: absolute; z-index: 5; left: 50%; bottom: 8%; transform: translateX(-50%); width: 132%; height: 132%; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(16, 32, 51, 0.18)); }
+.place-label { position: absolute; z-index: 9; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 6px 12px; border-radius: var(--radius-pill); color: #ffffff; font-size: 10px; font-weight: 900; text-transform: uppercase; white-space: nowrap; box-shadow: 0 8px 16px rgba(38,87,145,0.18); }
+.school-label { background: linear-gradient(135deg, var(--purple-2), var(--purple)); }
+.home-label { background: linear-gradient(135deg, var(--green), var(--green-2)); }
+.player-token { position: absolute; z-index: 14; left: 50%; bottom: 6%; transform: translateX(-50%); width: 82%; height: 118%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 13px 16px rgba(16, 32, 51, 0.23)); animation: playerIdle 2.8s ease-in-out infinite; will-change: transform; transform-origin: 50% 92%; }
+.player-token.is-moving { animation: none; }
+.player-token.success-hop { animation: successHop 0.72s ease-in-out 2; }
+.player-token.face-right { scale: 1 1; }
+.player-token.face-left { scale: -1 1; }
+.player-token.face-up { scale: 0.96 1; }
+.player-token.face-down { scale: 1.02 1; }
+.player-token.walking-now {
+    animation:
+        explorerWalkStep
+        380ms
+        ease-in-out
+        infinite !important;
+
+    transform-origin: 50% 100%;
+}
+.start-tile { outline: 3px solid var(--cyan); outline-offset: -3px; border-radius: 6px; }
+.direction-badge { position: absolute; z-index: 16; right: 7px; top: 7px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; color: #ffffff; background: linear-gradient(135deg, var(--cyan), var(--blue)); border: 3px solid #ffffff; font-size: 18px; font-weight: 900; box-shadow: 0 10px 18px rgba(38,87,145,0.20); }
+.deco-tree::before, .deco-flower::before, .deco-rock::before, .deco-bush::before { content: ""; position: absolute; z-index: 4; left: 50%; bottom: 10%; transform: translateX(-50%); width: 76%; height: 76%; background-position: center; background-repeat: no-repeat; background-size: contain; filter: drop-shadow(0 8px 10px rgba(16, 32, 51, 0.14)); }
+.deco-tree::before { background-image: url("../img/game_assets/stage_1/objects/tree.png"); width: 94%; height: 94%; bottom: 3%; transform: translateX(-50%) scale(1.1); }
+.deco-tree:nth-of-type(odd)::before { transform: translateX(-50%) scale(0.98); }
+.deco-tree:nth-of-type(3n)::before { transform: translateX(-50%) scale(1.18); }
+.deco-flower::before, .deco-bush::before { background-image: url("../img/game_assets/stage_1/objects/bush_flower.png"); }
+.deco-rock::before { background-image: url("../img/game_assets/stage_1/objects/rock_small.png"); }
+.deco-bush::before { width: 56%; height: 56%; }
+
+.puzzle-builder-card { display: grid; grid-template-rows: auto 1fr auto; background: rgba(245, 246, 248, 0.96); }
+.puzzle-workspace { min-height: 430px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 0; background: #d8d8d8; overflow: hidden; }
+.empty-puzzle-text { margin-top: 40px; color: #51617b; font-size: 13px; font-weight: 800; text-align: center; }
+.puzzle-piece-row { position: relative; display: flex; align-items: center; justify-content: center; min-height: 70px; animation: puzzleSnapIn 0.22s ease both; }
+.puzzle-piece-img { width: 118px; height: auto; display: block; filter: drop-shadow(0 10px 14px rgba(16, 32, 51, 0.18)); transition: transform 0.2s ease, filter 0.2s ease; }
+.puzzle-piece-img.active-step { transform: scale(1.09); filter: drop-shadow(0 0 16px rgba(255, 209, 102, 0.95)) drop-shadow(0 12px 16px rgba(16, 32, 51, 0.22)); }
+.puzzle-connector { width: 24px; height: 14px; margin-left: -8px; margin-right: -8px; border-radius: 999px; background: #25c978; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+.puzzle-down-connector { width: 16px; height: 32px; margin: -2px 0; border-radius: 999px; background: #25c978; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+.puzzle-run-btn { width: calc(100% - 32px); margin: 14px 16px 16px; min-height: 58px; border: 0; border-radius: 14px; color: white; background: linear-gradient(135deg, #38d6b1, #1fc48a); font-size: 20px; font-weight: 900; box-shadow: 0 7px 0 rgba(0, 110, 80, 0.24), 0 16px 24px rgba(38, 87, 145, 0.16); }
+.puzzle-palette-card { padding: 14px; }
+.palette-label { text-align: center; color: var(--ink); font-size: 12px; font-weight: 900; margin-bottom: 10px; }
+.puzzle-palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.puzzle-pick { border: 0; background: transparent; transition: transform 0.18s ease; }
+.puzzle-pick:hover { transform: translateY(-4px) scale(1.03); }
+.puzzle-pick img { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18)); }
+.puzzle-actions-card { padding: 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.puzzle-action { min-height: 50px; border: 0; border-radius: 14px; color: white; font-size: 13px; font-weight: 900; }
+.repeat-placeholder { background: linear-gradient(135deg, #ffd166, #ff9f1c); }
+.undo-placeholder { background: linear-gradient(135deg, #6c53d6, #9b7bf0); }
+.reset-placeholder { background: linear-gradient(135deg, #52e0ff, #3a8dff); }
+.hint-placeholder { background: linear-gradient(135deg, #ff8cc6, #ff5fa8); }
+
+.stage-dock { padding: 10px 18px; display: flex; align-items: center; gap: 10px; border-radius: var(--radius-pill); background: linear-gradient(135deg, #17114d, #101f55 60%, #152e70); box-shadow: 0 16px 36px rgba(16, 32, 51, 0.18); }
+.stage-dock a { display: flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: var(--radius-pill); color: rgba(255, 255, 255, 0.82); background: rgba(255, 255, 255, 0.08); font-size: 13px; font-weight: 800; }
+.stage-dock .active-dock { color: #ffffff; background: linear-gradient(135deg, var(--purple-2), var(--purple)); }
+.sound-control { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.sound-control button { border: 0; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #ffffff; font-size: 16px; }
+.sound-control input[type="range"] { width: 110px; accent-color: var(--purple-2); }
+
+.success-pop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(16, 32, 51, 0.34); backdrop-filter: blur(8px); }
+.success-pop.hidden { display: none; }
+.success-pop > div { width: min(440px, 92vw); padding: 30px; text-align: center; border-radius: 34px; background: #ffffff; box-shadow: 0 34px 90px rgba(16, 32, 51, 0.26); animation: popIn 0.32s ease both; }
+.success-pop span { display: block; font-size: 60px; }
+.success-pop h2 { margin-top: 8px; color: var(--purple); font-size: 32px; line-height: 1; font-weight: 900; }
+.success-pop p { margin-top: 10px; color: #40506f; font-size: 14px; line-height: 1.45; font-weight: 700; }
+.success-pop button { min-height: 50px; margin-top: 20px; padding: 12px 26px; border: 0; border-radius: var(--radius-pill); color: #102033; background: linear-gradient(135deg, var(--yellow), var(--orange)); font-size: 15px; font-weight: 900; }
+
+.tile.visited::after { content: "👣"; position: absolute; z-index: 22; left: 50%; bottom: 28%; transform: translateX(-50%); font-size: clamp(13px, 1.45vw, 22px); opacity: 0.74; filter: drop-shadow(0 5px 7px rgba(16, 32, 51, 0.16)); }
+.tile.step-glow { animation: tileStepGlow 650ms ease-out; }
+.tile.blocked-shake { animation: tileShake 0.35s ease; }
+
+@keyframes playerIdle { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+@keyframes walkBob { 0% { translate: 0 0; } 50% { translate: 0 -5px; } 100% { translate: 0 0; } }
+@keyframes billyFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes successHop { 0%,100% { transform: translateX(-50%) translateY(0) scale(1); } 35% { transform: translateX(-50%) translateY(-18px) scale(1.06); } 70% { transform: translateX(-50%) translateY(0) scale(1.02); } }
+@keyframes tileShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+@keyframes tileStepGlow { 0% { box-shadow: inset 0 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,209,102,0); filter: brightness(1); } 40% { box-shadow: inset 0 0 0 999px rgba(255,255,255,0.18), 0 0 22px rgba(255,209,102,0.78); filter: brightness(1.22) saturate(1.16); } 100% { box-shadow: inset 0 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,209,102,0); filter: brightness(1); } }
+@keyframes puzzleSnapIn { from { opacity: 0; transform: translateY(12px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 1360px) {
+    .stage-layout { grid-template-columns: 270px minmax(640px, 1fr) 300px; }
+    .journey-title { display: none; }
+    .hud-stats article { min-width: 78px; }
+}
+
+@media (max-width: 1120px) {
+    .stage-topbar { grid-template-columns: 1fr 1fr; }
+    .stage-layout { grid-template-columns: 1fr; }
+    .game-world-card { order: -1; }
+    .game-board { min-height: auto; }
+    .stage-dock { flex-wrap: wrap; border-radius: 22px; }
+    .sound-control { margin-left: 0; }
+}
+
+/* =========================================================
+   STAGE 1 v2.1 — Floating Puzzle Controls + Drag Planner
+   Paste at the BOTTOM of game.css.
+   ========================================================= */
+
+.game-world-card { overflow: visible; }
+
+.floating-game-controls {
+    position: absolute;
+
+    left: 60%;
+    transform: translateX(-50%);
+
+    bottom: 26px;      /* move it slightly up */
+
+    width: auto;
+
+    display: grid;
+    grid-template-columns: 54px auto 54px 54px;
+    align-items: center;
+    gap: 14px;
+
+    z-index: 70;
+}
+
+.floating-game-controls button { pointer-events: auto; }
+
+.floating-control-btn {
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(16, 32, 51, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), 0 12px 24px rgba(16, 32, 51, 0.18);
+    backdrop-filter: blur(16px);
+    display: grid;
+    place-items: center;
+    transition: transform 0.18s ease;
+}
+
+.floating-control-btn:hover { transform: translateY(-4px) scale(1.04); }
+
+.floating-control-btn img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.floating-palette {
+    position: relative;
+    min-height: 94px;
+    padding: 12px 50px 14px 50px;
+    border-radius: 26px;
+    background: rgba(16, 32, 51, 0.48);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 18px 38px rgba(16, 32, 51, 0.24);
+    backdrop-filter: blur(18px);
+    pointer-events: auto;
+}
+
+.floating-palette p {
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1;
+    text-align: center;
+    font-weight: 900;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+
+.primary-blocks,
+.secondary-blocks{
+
+    gap:16px;
+
+    align-items:center;
+
+    justify-items:center;
+}
+
+.secondary-blocks { grid-template-columns: repeat(3, 1fr); }
+
+.hidden { display: none !important; }
+
+.floating-block-pick {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.floating-block-pick:hover {
+    transform: translateY(-4px) scale(1.04);
+    filter: brightness(1.08);
+}
+
+.floating-block-pick:active { transform: translateY(1px) scale(0.98); }
+
+.floating-block-pick img {
+    width: 100%;
+    max-height: 52px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 9px 13px rgba(16, 32, 51, 0.22));
+}
+
+.palette-expand-btn {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+}
+
+.palette-expand-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.drag-planner-column {
+    display: grid;
+    grid-template-rows: 1fr;
+    min-height: 0;
+}
+
+.drag-plan-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    background: rgba(248, 248, 250, 0.96);
+}
+
+.planner-instruction {
+    padding: 14px 16px 4px;
+    color: #69758d;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.drag-plan-grid {
+    padding: 12px 16px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(70px, 1fr));
+    grid-auto-rows: 58px 34px;
+    gap: 0 6px;
+    align-content: start;
+    justify-items: center;
+    overflow-y: auto;
+}
+
+.drop-slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.block-slot {
+    width: 92px;
+    height: 58px;
+    background-image: url("../img/game_assets/stage_1/puzzle_blocks/slot_empty.png");
+}
+
+.connector-slot {
+    width: 38px;
+    height: 34px;
+    background-image: url("../img/game_assets/stage_1/connectors/connector_empty.png");
+}
+
+.drop-slot.drag-over {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.95)) brightness(1.08);
+}
+
+.drop-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+}
+
+.drop-slot.active-step img { animation: plannerActivePulse 560ms ease-in-out infinite; }
+
+.drop-slot.error-step img {
+    animation: plannerErrorShake 420ms ease;
+    filter: drop-shadow(0 0 14px rgba(255, 95, 95, 0.85)) drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+}
+
+.connector-tray {
+    margin: 0 16px 12px;
+    padding: 10px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.84);
+    border: 1px solid rgba(16,32,51,0.08);
+    display: grid;
+    grid-template-columns: auto repeat(4, 1fr);
+    gap: 8px;
+    align-items: center;
+}
+
+.connector-tray strong {
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.connector-pick {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    transition: transform 0.16s ease;
+}
+
+.connector-pick:hover { transform: translateY(-3px) scale(1.05); }
+
+.connector-pick img {
+    width: 34px;
+    height: 30px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 9px rgba(16,32,51,0.14));
+}
+
+.planner-run-btn {
+    min-height: 70px;
+    margin: 0 16px 16px;
+    border: 0;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #38d6b1, #1fc48a);
+    box-shadow: 0 8px 0 rgba(0, 110, 80, 0.22), 0 18px 30px rgba(38,87,145,0.18);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.planner-run-btn img {
+    width: 82px;
+    height: 44px;
+    object-fit: contain;
+}
+
+@keyframes plannerActivePulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(255,209,102,0)) drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+    }
+
+    50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 18px rgba(255,209,102,0.98)) drop-shadow(0 10px 16px rgba(16, 32, 51, 0.22));
+    }
+}
+
+@keyframes plannerErrorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-2px); }
+}
+
+@media (max-width: 1320px) {
+    .floating-game-controls {
+        grid-template-columns: 46px minmax(360px, 450px) 46px 46px;
+    }
+
+    .floating-block-pick img { max-height: 46px; }
+
+    .block-slot {
+        width: 78px;
+        height: 50px;
+    }
+}
+
+/* STAGE 1 v2.2 FIXES */
+
+/* Make floating controls clearer and bigger */
+.floating-game-controls {
+    bottom: 34px;
+    grid-template-columns: 58px minmax(500px, 620px) 58px 58px;
+}
+
+.floating-palette {
+    padding: 14px 58px 16px;
+    background: rgba(16, 32, 51, 0.38);
+}
+
+.floating-palette p {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.floating-block-pick img {
+    max-height: 66px;
+}
+
+/* Bigger readable blocks */
+.primary-blocks,
+.secondary-blocks {
+    gap: 12px;
+}
+
+/* Fix puzzle plan layout */
+.drag-plan-grid {
+    padding: 14px 18px;
+    grid-template-columns: 1fr 42px 1fr;
+    grid-auto-rows: 70px 40px;
+    gap: 0 8px;
+    align-content: start;
+}
+
+.block-slot {
+    width: 112px;
+    height: 70px;
+    opacity: 0.42;
+}
+
+.connector-slot {
+    width: 42px;
+    height: 40px;
+    opacity: 0.42;
+}
+
+.block-slot:has(img),
+.connector-slot:has(img) {
+    opacity: 1;
+}
+
+.drop-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Make Run button clearer */
+.planner-run-btn {
+    min-height: 76px;
+    font-size: 24px;
+}
+
+.planner-run-btn img {
+    width: 96px;
+    height: 52px;
+}
+
+/* Fix school being cut */
+.school-tile {
+    overflow: visible;
+    z-index: 10;
+}
+
+.school-tile img {
+    width: 150%;
+    height: 150%;
+    bottom: 2%;
+}
+
+/* Slightly reduce home so board is cleaner */
+.home-tile img {
+    width: 128%;
+    height: 128%;
+}
+
+/* Better planner text */
+.planner-instruction {
+    font-size: 13px;
+    font-weight: 600;
+}
+/* STAGE 1 v2.3 — Planner neatness + school fix */
+
+/* Fix school being cut at the top */
+.school-tile img {
+    width: 126%;
+    height: 126%;
+    bottom: -4%;
+}
+
+/* Make floating control blocks bigger and clearer */
+.floating-game-controls {
+    bottom: 42px;
+    grid-template-columns: 58px minmax(560px, 680px) 58px 58px;
+}
+
+.floating-palette {
+    padding: 16px 58px 18px;
+}
+
+.floating-palette p {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.floating-block-pick img {
+    max-height: 76px;
+}
+
+/* Planner grid: 4 blocks per row, then 4 connector spaces */
+.drag-plan-grid {
+    padding: 14px 18px 18px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 52px 28px;
+    gap: 2px 4px;
+    justify-items: center;
+    align-content: start;
+}
+
+/* Empty puzzle blocks slightly smaller and neat */
+.block-slot {
+    width: 74px;
+    height: 48px;
+    opacity: 0.38;
+}
+
+/* Connector spaces smaller and aligned */
+.connector-slot {
+    width: 26px;
+    height: 24px;
+    opacity: 0.38;
+}
+
+/* Filled slots become fully visible */
+.block-slot:has(img),
+.connector-slot:has(img) {
+    opacity: 1;
+}
+
+/* Make dragged/placed block fit neatly inside slot */
+.block-slot img {
+    width: 86px;
+    height: 56px;
+    object-fit: contain;
+}
+
+/* Make placed connector much smaller */
+.connector-slot img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Keep drag highlight clean */
+.drop-slot.drag-over {
+    transform: scale(1.05);
+    filter:
+        drop-shadow(0 0 10px rgba(255, 209, 102, 0.8))
+        brightness(1.06);
+}
+
+/* Stop the planner from looking too spaced out */
+.drag-plan-card {
+    min-height: 0;
+}
+
+.planner-instruction {
+    font-size: 13px;
+    font-weight: 600;
+    padding-bottom: 8px;
+}
+
+
+/* =========================================================
+   STAGE 1 v2.4 — FINAL PLANNER POLISH ONLY
+   Scope:
+   - planner grid: 4 block slots per row, then 4 connector slots below
+   - placed blocks/connectors centered neatly
+   - small drop glow when a piece appears
+   - bigger floating puzzle controls
+   - school image positioned properly
+   Nothing else is changed.
+   ========================================================= */
+
+/* School should sit inside its tile without cutting at the top */
+.school-tile {
+    overflow: visible;
+    z-index: 12;
+}
+
+.school-tile img {
+    width: 124%;
+    height: 124%;
+    bottom: -8%;
+}
+
+/* Keep home clean and not oversized */
+.home-tile img {
+    width: 126%;
+    height: 126%;
+    bottom: 6%;
+}
+
+/* Bigger floating controls on the main control bar */
+.floating-game-controls {
+    bottom: 42px;
+    grid-template-columns: 58px minmax(640px, 780px) 58px 58px;
+    gap: 14px;
+}
+
+.floating-palette {
+    min-height: 112px;
+    padding: 16px 64px 18px;
+    border-radius: 28px;
+    background: rgba(16, 32, 51, 0.40);
+}
+
+.floating-palette p {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+}
+
+.primary-blocks,
+.secondary-blocks {
+    gap: 14px;
+}
+
+.floating-block-pick img {
+    max-height: 84px;
+    transform-origin: center;
+}
+
+/* Planner card keeps current layout, only improves the internal grid */
+.drag-plan-card {
+    min-height: 0;
+}
+
+.planner-instruction {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    padding: 14px 18px 8px;
+}
+
+/* Planner grid: 4 block slots in a row, then 4 connector slots below.
+   This prevents block/connector mixing on the same line. */
+.drag-plan-grid {
+    padding: 10px 16px 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows:
+        50px 28px
+        50px 28px
+        50px 28px;
+    gap: 4px 5px;
+    justify-items: center;
+    align-items: center;
+    align-content: start;
+    overflow-y: auto;
+}
+
+/* Explicit block positions: Row 1 */
+.block-slot[data-index="0"] { grid-column: 1; grid-row: 1; }
+.block-slot[data-index="1"] { grid-column: 2; grid-row: 1; }
+.block-slot[data-index="2"] { grid-column: 3; grid-row: 1; }
+.block-slot[data-index="3"] { grid-column: 4; grid-row: 1; }
+
+/* Explicit connector positions: Row 2 */
+.connector-slot[data-index="0"] { grid-column: 1; grid-row: 2; }
+.connector-slot[data-index="1"] { grid-column: 2; grid-row: 2; }
+.connector-slot[data-index="2"] { grid-column: 3; grid-row: 2; }
+.connector-slot[data-index="3"] { grid-column: 4; grid-row: 2; }
+
+/* Explicit block positions: Row 3 */
+.block-slot[data-index="4"] { grid-column: 1; grid-row: 3; }
+.block-slot[data-index="5"] { grid-column: 2; grid-row: 3; }
+.block-slot[data-index="6"] { grid-column: 3; grid-row: 3; }
+.block-slot[data-index="7"] { grid-column: 4; grid-row: 3; }
+
+/* Explicit connector positions: Row 4 */
+.connector-slot[data-index="4"] { grid-column: 1; grid-row: 4; }
+.connector-slot[data-index="5"] { grid-column: 2; grid-row: 4; }
+.connector-slot[data-index="6"] { grid-column: 3; grid-row: 4; }
+.connector-slot[data-index="7"] { grid-column: 4; grid-row: 4; }
+
+/* Explicit block position: Row 5 */
+.block-slot[data-index="8"] { grid-column: 1; grid-row: 5; }
+
+/* Explicit connector position: Row 6 */
+.connector-slot[data-index="8"] { grid-column: 1; grid-row: 6; }
+
+/* Empty slots slightly smaller, lighter, and neater */
+.block-slot {
+    width: 78px;
+    height: 50px;
+    opacity: 0.34;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.connector-slot {
+    width: 24px;
+    height: 28px;
+    opacity: 0.34;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Filled slots become fully visible */
+.block-slot:has(img),
+.connector-slot:has(img) {
+    opacity: 1;
+}
+
+/* Placed puzzle blocks sit centered and readable */
+.block-slot img {
+    width: 92px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    animation: plannerDropGlow 700ms ease-out both;
+}
+
+/* Placed connectors are intentionally small and neat */
+.connector-slot img {
+    width: 24px;
+    height: 28px;
+    object-fit: contain;
+    display: block;
+    animation: connectorDropGlow 650ms ease-out both;
+}
+
+/* Hover/drop target feedback */
+.drop-slot.drag-over {
+    transform: scale(1.06);
+    filter:
+        drop-shadow(0 0 12px rgba(255, 209, 102, 0.86))
+        brightness(1.08);
+}
+
+/* Run execution still overrides normal drop glow */
+.drop-slot.active-step img {
+    animation: plannerActivePulse 560ms ease-in-out infinite;
+}
+
+/* Clean connector tray */
+.connector-tray {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border-radius: 18px;
+}
+
+.connector-pick img {
+    width: 30px;
+    height: 28px;
+}
+
+/* Run button unchanged structurally, slightly cleaner */
+.planner-run-btn {
+    min-height: 74px;
+    font-size: 24px;
+}
+
+.planner-run-btn img {
+    width: 96px;
+    height: 52px;
+}
+
+/* Drop feedback */
+@keyframes plannerDropGlow {
+    0% {
+        transform: scale(0.88);
+        filter:
+            drop-shadow(0 0 0 rgba(255, 209, 102, 0))
+            drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+    }
+
+    45% {
+        transform: scale(1.12);
+        filter:
+            drop-shadow(0 0 18px rgba(255, 209, 102, 0.95))
+            drop-shadow(0 12px 18px rgba(16, 32, 51, 0.24));
+    }
+
+    100% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 0 rgba(255, 209, 102, 0))
+            drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+    }
+}
+
+@keyframes connectorDropGlow {
+    0% {
+        transform: scale(0.82);
+        filter:
+            drop-shadow(0 0 0 rgba(82, 224, 255, 0))
+            drop-shadow(0 6px 9px rgba(16, 32, 51, 0.14));
+    }
+
+    45% {
+        transform: scale(1.16);
+        filter:
+            drop-shadow(0 0 14px rgba(82, 224, 255, 0.95))
+            drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+    }
+
+    100% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 0 rgba(82, 224, 255, 0))
+            drop-shadow(0 6px 9px rgba(16, 32, 51, 0.14));
+    }
+}
+
+/* Keep smaller screens usable without changing layout logic */
+@media (max-width: 1320px) {
+    .floating-game-controls {
+        grid-template-columns: 50px minmax(500px, 620px) 50px 50px;
+    }
+
+    .floating-block-pick img {
+        max-height: 72px;
+    }
+
+    .block-slot {
+        width: 70px;
+        height: 46px;
+    }
+
+    .block-slot img {
+        width: 84px;
+        height: 54px;
+    }
+}
+
+/* STAGE 1 v2.5 PATCH */
+
+/* Give planner more width to stop right scrolling */
+.stage-layout {
+    grid-template-columns: 292px minmax(720px, 1fr) 390px;
+}
+
+.drag-plan-card {
+    overflow: hidden;
+}
+
+.drag-plan-grid {
+    overflow-x: hidden;
+}
+
+/* Make empty slots clearer */
+.block-slot,
+.connector-slot {
+    opacity: 0.56;
+}
+
+/* Make placed puzzle blocks easier to read */
+.block-slot img {
+    width: 94px;
+    height: 62px;
+}
+
+/* Make placed connectors neat but visible */
+.connector-slot img {
+    width: 26px;
+    height: 26px;
+}
+
+/* Make Run button more polished */
+.planner-run-btn {
+    min-height: 82px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #42e6bd, #18bd86);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        0 8px 0 rgba(0, 108, 78, 0.25),
+        0 18px 32px rgba(38, 87, 145, 0.18);
+}
+
+.planner-run-btn img {
+    width: 112px;
+    height: 58px;
+}
+
+.planner-run-btn span {
+    font-size: 26px;
+    font-weight: 900;
+}
+/* STAGE 1 WORLD LAYERS — CLOUDS */
+
+.game-world-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.world-sky-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+}
+
+.cloud {
+    position: absolute;
+    width: 180px;
+    opacity: 0.72;
+    filter: drop-shadow(0 14px 18px rgba(38, 87, 145, 0.10));
+    animation-name: cloudDrift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.cloud-one {
+    top: 6%;
+    left: -220px;
+    width: 210px;
+    animation-duration: 55s;
+}
+
+.cloud-two {
+    top: 18%;
+    left: -280px;
+    width: 260px;
+    opacity: 0.58;
+    animation-duration: 78s;
+    animation-delay: -25s;
+}
+
+.cloud-three {
+    top: 42%;
+    left: -200px;
+    width: 160px;
+    opacity: 0.42;
+    animation-duration: 95s;
+    animation-delay: -50s;
+}
+
+@keyframes cloudDrift {
+
+    0% {
+        transform: translateX(-250px) translateY(0px);
+    }
+
+    25% {
+        transform: translateX(25vw) translateY(-6px);
+    }
+
+    50% {
+        transform: translateX(55vw) translateY(4px);
+    }
+
+    75% {
+        transform: translateX(82vw) translateY(-4px);
+    }
+
+    100% {
+        transform: translateX(calc(100vw + 260px)) translateY(0px);
+    }
+
+}
+
+/* Keep board and signs above cloud layer */
+.game-board,
+.world-sign,
+..floating-game-controls {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    bottom: 34px;
+
+    display: grid;
+    grid-template-columns: 60px minmax(620px, 760px) 60px 60px;
+
+    align-items: center;
+    gap: 16px;
+
+    z-index: 90;
+}
+
+.world-sign {
+    z-index: 20;
+}
+
+.floating-game-controls {
+    z-index: 85;
+}
+/* FIX: cloud layer must not affect board layout */
+
+.game-world-card {
+    position: relative;
+    overflow: hidden;
+    display: block;
+}
+
+.game-board {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+}
+
+.world-sky-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+}
+
+.world-sign {
+    position: absolute;
+    z-index: 20;
+}
+
+.floating-game-controls {
+    z-index: 80;
+}
+/* STAGE 1 v2.6 — control depth + softer floating panel + visible clouds */
+
+/* Make clouds visible and softly pass over gameplay */
+.world-sky-layer {
+    z-index: 12;
+    opacity: 1;
+    mix-blend-mode: normal;
+}
+
+.cloud {
+    opacity: 0.34;
+    filter:
+        blur(0.2px)
+        drop-shadow(0 12px 18px rgba(38, 87, 145, 0.12));
+}
+
+.cloud-one {
+    top: 7%;
+    width: 230px;
+    opacity: 0.28;
+}
+
+.cloud-two {
+    top: 28%;
+    width: 300px;
+    opacity: 0.20;
+}
+
+.cloud-three {
+    top: 55%;
+    width: 190px;
+    opacity: 0.16;
+}
+
+/* Keep important gameplay above clouds */
+.player-token,
+.direction-badge,
+.place-label,
+.world-sign,
+.floating-game-controls {
+    z-index: 85;
+}
+
+/* Make control panel slightly smaller and more transparent */
+.floating-game-controls {
+    bottom: 38px;
+    grid-template-columns: 54px minmax(520px, 610px) 54px 54px;
+}
+
+..floating-palette {
+
+    min-height: 122px;
+
+    padding: 18px 58px 20px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(180deg,
+        rgba(255,255,255,.20),
+        rgba(255,255,255,.05)),
+        rgba(16,32,51,.26);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,.20);
+
+    box-shadow:
+        inset 0 2px 0 rgba(255,255,255,.22),
+        0 20px 36px rgba(16,32,51,.20);
+}
+
+/* Medium/regular text, less heavy */
+.floating-palette p {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+/* Bigger puzzle controls */
+.floating-block-pick img{
+
+    max-height:92px;
+
+    width:auto;
+
+    transition:.18s ease;
+}
+
+/* Give each control a toy-like body */
+.floating-block-pick {
+    position: relative;
+    padding: 4px;
+    border-radius: 20px;
+}
+
+.floating-block-pick::before {
+    content: "";
+    position: absolute;
+    inset: 10px 6px 4px;
+    z-index: -1;
+    border-radius: 22px;
+    background: rgba(0,0,0,0.16);
+    filter: blur(6px);
+    transform: translateY(7px);
+}
+
+.floating-block-pick img {
+    filter:
+        drop-shadow(0 3px 0 rgba(255,255,255,0.28))
+        drop-shadow(0 9px 0 rgba(0,0,0,0.20))
+        drop-shadow(0 16px 18px rgba(16,32,51,0.24));
+}
+
+.floating-block-pick:hover img {
+    transform: translateY(-4px) scale(1.05);
+    filter:
+        drop-shadow(0 3px 0 rgba(255,255,255,0.32))
+        drop-shadow(0 11px 0 rgba(0,0,0,0.18))
+        drop-shadow(0 18px 22px rgba(16,32,51,0.26));
+}
+
+.floating-block-pick:active img {
+    transform: translateY(4px) scale(0.98);
+    filter:
+        drop-shadow(0 2px 0 rgba(255,255,255,0.2))
+        drop-shadow(0 4px 0 rgba(0,0,0,0.20))
+        drop-shadow(0 10px 14px rgba(16,32,51,0.20));
+}
+
+/* Make side round buttons also feel physical */
+.floating-control-btn {
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.24), rgba(255,255,255,0.06)),
+        rgba(16,32,51,0.36);
+    border: 1px solid rgba(255,255,255,0.20);
+    box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.24),
+        inset 0 -5px 8px rgba(0,0,0,0.18),
+        0 7px 0 rgba(0,0,0,0.18),
+        0 14px 22px rgba(16,32,51,0.22);
+}
+
+.floating-control-btn:active {
+    transform: translateY(4px) scale(0.98);
+    box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.20),
+        inset 0 -3px 6px rgba(0,0,0,0.18),
+        0 3px 0 rgba(0,0,0,0.18),
+        0 8px 14px rgba(16,32,51,0.18);
+}
+/* STAGE 1 v2.7 — scroll only the game world */
+
+.game-world-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* This is the only area that scrolls */
+.world-scroll-window {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: clamp(520px, 68vh, 720px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 24px;
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar slightly but keep it usable */
+.world-scroll-window::-webkit-scrollbar {
+    width: 8px;
+}
+
+.world-scroll-window::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.35);
+    border-radius: 999px;
+}
+
+.world-scroll-window::-webkit-scrollbar-thumb {
+    background: rgba(108,83,214,0.45);
+    border-radius: 999px;
+}
+
+/* Make board taller so it can scroll */
+.game-board {
+    min-height: 980px;
+    height: 980px;
+    aspect-ratio: auto;
+}
+
+/* Floating controls stay fixed inside game-world-card */
+.floating-game-controls {
+    position: absolute;
+    left: 60%;
+    bottom: 54px;
+    transform: translateX(-50%);
+    z-index: 90;
+}
+/* Bigger explorer sprite */
+.player-token {
+    width: 94%;
+    height: 132%;
+    bottom: 2%;
+}
+/* Subtle flowing water */
+.water {
+    background-size: 120% 120%;
+    animation: waterFlow 8s linear infinite;
+}
+
+@keyframes waterFlow {
+    from {
+        background-position: center 0;
+    }
+
+    to {
+        background-position: center 120%;
+    }
+}
+/* Subtle tree life */
+.deco-tree::before {
+    transform-origin: 50% 100%;
+    animation: treeSway 4.8s ease-in-out infinite;
+}
+
+.deco-tree:nth-of-type(odd)::before {
+    animation-duration: 5.6s;
+    animation-delay: -1.2s;
+}
+
+.deco-tree:nth-of-type(3n)::before {
+    animation-duration: 6.2s;
+    animation-delay: -2s;
+}
+
+@keyframes treeSway {
+    0%, 100% {
+        rotate: -1deg;
+    }
+
+    50% {
+        rotate: 1.5deg;
+    }
+}
+/* New cloud variations */
+
+.cloud {
+    pointer-events: none;
+    opacity: .40;
+    will-change: transform;
+}
+
+/* Existing clouds */
+.cloud-one {
+    top: 6%;
+    width: 220px;
+    animation-duration: 58s;
+}
+
+.cloud-two {
+    top: 18%;
+    width: 300px;
+    opacity: .32;
+    animation-duration: 76s;
+    animation-delay: -18s;
+}
+
+.cloud-three {
+    top: 38%;
+    width: 180px;
+    opacity: .26;
+    animation-duration: 95s;
+    animation-delay: -45s;
+}
+
+/* New clouds */
+
+.cloud-four {
+    top: 58%;
+    left: -260px;
+    width: 260px;
+    opacity: .36;
+    animation: cloudDrift 88s linear infinite;
+    animation-delay: -28s;
+}
+
+.cloud-five {
+    top: 76%;
+    left: -160px;
+    width: 150px;
+    opacity: .22;
+    animation: cloudDrift 120s linear infinite;
+    animation-delay: -60s;
+}
+/* FIX: keep floating controls in one row */
+
+.floating-palette {
+    min-height: 118px;
+    width: 760px;
+    max-width: 760px;
+    padding: 16px 58px 18px;
+}
+
+.primary-blocks,
+.secondary-blocks {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: nowrap !important;
+}
+
+.floating-block-pick {
+    flex: 0 0 auto;
+}
+
+.floating-block-pick img {
+    max-height: 82px;
+    width: auto;
+}
+
+.floating-game-controls {
+    left: 51%;
+    transform: translateX(-50%);
+    bottom: 34px;
+    grid-template-columns: 60px 760px 60px 60px;
+}
+/* FIX: restore primary/secondary control behavior */
+
+.primary-blocks {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: nowrap !important;
+}
+
+.secondary-blocks {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: nowrap !important;
+}
+
+.secondary-blocks.hidden,
+.primary-blocks.hidden {
+    display: none !important;
+}
+
+.floating-palette {
+    width: 760px;
+    max-width: 760px;
+    min-height: 118px;
+    padding: 16px 58px 18px;
+}
+
+.floating-block-pick img {
+    max-height: 82px;
+    width: auto;
+}
+/* Execution glow for connector and block */
+
+.connector-slot.active-step img {
+    animation: connectorPulse 560ms ease-in-out infinite;
+}
+
+@keyframes connectorPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 0 rgba(255, 209, 102, 0))
+            drop-shadow(0 6px 9px rgba(16, 32, 51, 0.14));
+    }
+
+    50% {
+        transform: scale(1.18);
+        filter:
+            drop-shadow(0 0 16px rgba(255, 209, 102, 0.95))
+            drop-shadow(0 8px 14px rgba(16, 32, 51, 0.22));
+    }
+}
+
+/* STAGE 1 v2.8 — execution feedback */
+
+.block-slot.active-step img,
+.connector-slot.active-step img {
+    animation: executionPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes executionPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 0 rgba(255, 209, 102, 0))
+            drop-shadow(0 8px 12px rgba(16, 32, 51, 0.18));
+    }
+
+    50% {
+        transform: scale(1.12);
+        filter:
+            drop-shadow(0 0 20px rgba(255, 209, 102, 0.95))
+            drop-shadow(0 12px 18px rgba(16, 32, 51, 0.24));
+    }
+}
+/* STAGE 1 v2.9 — run preview ribbon */
+
+.run-preview-ribbon {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    z-index: 95;
+    transform: translateX(-50%);
+    min-height: 74px;
+    padding: 10px 16px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.08)),
+        rgba(16,32,51,.34);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 34px rgba(16,32,51,.20);
+}
+
+.run-preview-ribbon.hidden {
+    display: none;
+}
+
+.run-preview-ribbon img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(16,32,51,.18));
+}
+
+.run-preview-ribbon img.active-preview {
+    animation: previewPulse .55s ease-in-out infinite;
+}
+
+@keyframes previewPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 8px 12px rgba(16,32,51,.18));
+    }
+
+    50% {
+        transform: scale(1.15);
+        filter:
+            drop-shadow(0 0 18px rgba(255,209,102,.95))
+            drop-shadow(0 10px 14px rgba(16,32,51,.22));
+    }
+}
+/* STAGE 1 v2.10 — fun run preview ribbon */
+
+.run-preview-ribbon {
+    gap: 18px;
+    padding: 14px 24px;
+    background:
+        radial-gradient(circle at 18% 20%, rgba(82, 224, 255, 0.28), transparent 28%),
+        radial-gradient(circle at 82% 80%, rgba(155, 123, 240, 0.28), transparent 30%),
+        rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255,255,255,0.34);
+    box-shadow:
+        0 0 24px rgba(82,224,255,0.28),
+        0 0 38px rgba(108,83,214,0.22),
+        0 18px 34px rgba(16,32,51,0.18);
+}
+
+.run-preview-ribbon::before {
+    content: "✨";
+    position: absolute;
+    left: -18px;
+    top: -14px;
+    font-size: 30px;
+    animation: previewSparkle 1.4s ease-in-out infinite;
+}
+
+.run-preview-ribbon::after {
+    content: "⭐";
+    position: absolute;
+    right: -18px;
+    bottom: -12px;
+    font-size: 28px;
+    animation: previewSparkle 1.6s ease-in-out infinite reverse;
+}
+
+.run-preview-ribbon img {
+    height: 60px;
+    padding: 3px;
+    border-radius: 14px;
+    filter:
+        drop-shadow(0 0 10px rgba(82,224,255,0.28))
+        drop-shadow(0 8px 12px rgba(16,32,51,0.18));
+}
+
+.run-preview-ribbon img.active-preview {
+    animation: previewPulse .55s ease-in-out infinite;
+}
+
+@keyframes previewSparkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: .75;
+    }
+
+    50% {
+        transform: scale(1.22) rotate(12deg);
+        opacity: 1;
+    }
+}
+/* STAGE 1 v2.11 — Billy live popup */
+
+.billy-popup {
+    position: absolute;
+    left: 24px;
+    bottom: 150px;
+    z-index: 120;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none;
+    animation: billyPopIn .35s ease both;
+}
+
+.billy-popup.hidden {
+    display: none;
+}
+
+.billy-popup-img {
+    width: 118px;
+    height: auto;
+    filter: drop-shadow(0 18px 22px rgba(16,32,51,.22));
+}
+
+.billy-popup-bubble {
+    max-width: 260px;
+    padding: 16px 18px;
+    border-radius: 24px 24px 24px 8px;
+    background: rgba(255,255,255,.94);
+    color: #102033;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+    box-shadow: 0 18px 34px rgba(16,32,51,.18);
+    border: 1px solid rgba(16,32,51,.08);
+}
+
+@keyframes billyPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* STAGE 1 v2.12 — smoother Billy popup */
+
+.billy-popup {
+    left: 28px;
+    bottom: 138px;
+    gap: 18px;
+    align-items: flex-end;
+    animation: billySlideIn .55s ease both;
+}
+
+.billy-popup.leaving {
+    animation: billySlideOut .55s ease both;
+}
+
+.billy-popup-img {
+    width: 142px;
+}
+
+.billy-popup-bubble {
+    max-width: 360px;
+    min-height: 104px;
+    padding: 22px 26px;
+    border-radius: 34px 34px 34px 12px;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.95), rgba(255,255,255,.78)),
+        rgba(255,255,255,.92);
+    border: 3px solid rgba(82,224,255,.42);
+    color: #102033;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    box-shadow:
+        0 0 24px rgba(82,224,255,.28),
+        0 18px 38px rgba(16,32,51,.20);
+}
+
+@keyframes billySlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-80px) translateY(18px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+    }
+}
+
+@keyframes billySlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-80px) translateY(18px) scale(.94);
+    }
+}
+/* STAGE 2 FOUNDATION */
+
+.game-board {
+    grid-template-rows: repeat(14, 1fr);
+    height: 1560px;
+    min-height: 1560px;
+}
+
+.stage2-destination {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 209, 102, 0.32), transparent 42%),
+        url("../img/game_assets/stage_1/terrain/grass_tile.png") center / cover no-repeat,
+        #70c83a;
+}
+
+.destination-emoji {
+    font-size: clamp(38px, 4vw, 70px);
+    filter: drop-shadow(0 12px 14px rgba(16,32,51,.22));
+    animation: destinationGlow 1.8s ease-in-out infinite;
+}
+
+.star-path {
+    display: grid;
+    place-items: center;
+    font-size: clamp(24px, 2.5vw, 42px);
+    animation: starTwinkle 1.4s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(255,209,102,.4));
+    }
+
+    50% {
+        transform: scale(1.22);
+        filter: drop-shadow(0 0 16px rgba(255,209,102,.95));
+    }
+}
+
+@keyframes destinationGlow {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 12px 14px rgba(16,32,51,.22));
+    }
+
+    50% {
+        transform: scale(1.08);
+        filter:
+            drop-shadow(0 0 20px rgba(82,224,255,.65))
+            drop-shadow(0 14px 18px rgba(16,32,51,.24));
+    }
+}
+/* STAGE 1 — proper bridge tiles */
+
+.bridge {
+    overflow: visible;
+    background:
+        url("../img/game_assets/stage_1/objects/bridge.png") center / 185% 92% no-repeat,
+        url("../img/game_assets/stage_1/terrain/water_tile.png") center / cover no-repeat,
+        #1c6f7d;
+    z-index: 8;
+
+}
+
+/* Horizontal bridge crossing water */
+.bridge-horizontal {
+    position: relative;
+    overflow: hidden;
+    background:
+        url("../img/game_assets/stage_1/terrain/water_tile.png") center / 150% 150% repeat,
+        #1c6f7d;
+}
+
+.bridge-horizontal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/game_assets/stage_1/terrain/water_tile.png") center / 150% 150% repeat;
+    animation: waterFlow 8s linear infinite;
+    z-index: 1;
+}
+
+.bridge-horizontal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/game_assets/stage_1/objects/bridge.png") center / 175% 175% no-repeat;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Cross bridge for special junction routes */
+.bridge-cross::after {
+    background: url("../img/game_assets/stage_1/objects/bridge_cross.png")
+                center -26px / 730% 730% no-repeat;
+}
+
+.bridge-horizontal .player-token {
+    position: relative;
+    z-index: 5;
+}
+
+/* Vertical bridge for future stages */
+.bridge-vertical {
+    background:
+        url("../img/game_assets/stage_1/objects/bridge.png") center / 210% 95% no-repeat,
+        url("../img/game_assets/stage_1/terrain/water_tile.png") center / cover no-repeat,
+        #1c6f7d;
+    transform: rotate(90deg);
+}
+
+/* Make player appear above bridge */
+.bridge .player-token {
+    z-index: 20;
+}
+/* ORLD v3 — compact child-friendly grid */
+
+.game-board {
+    --tile-size: 76px;
+
+    display: grid;
+    grid-template-columns: repeat(10, var(--tile-size));
+    grid-template-rows: repeat(14, var(--tile-size));
+
+    width: calc(10 * var(--tile-size));
+    height: calc(14 * var(--tile-size));
+    min-height: calc(14 * var(--tile-size));
+
+    margin: 0 auto;
+}
+
+/* keep every tile the same smaller size */
+.tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+}
+
+/* make explorer fit smaller tiles */
+.player-token {
+    width: 96%;
+    height: 282%;
+    bottom: 2%;
+}
+
+/* labels smaller and neater */
+.place-label {
+    font-size: 10px;
+    padding: 5px 9px;
+}
+
+/* building assets fit compact grid */
+.school-tile img,
+.home-tile img,
+.stage2-destination img {
+    width: 120%;
+    height: 120%;
+    object-fit: contain;
+}
+
+/* bridge fills the compact tile */
+.bridge-horizontal::after {
+    background-size: 215% 215%;
+}
+
+/* keep world scroll comfortable */
+.world-scroll-window {
+    height: clamp(500px, 66vh, 700px);
+}
+/* Softer grid lines */
+.tile {
+    border: 1px solid rgba(16, 32, 51, 0.08);
+}
+
+.path {
+    box-shadow: inset 0 0 0 1px rgba(90, 55, 20, 0.08);
+}
+
+.grass {
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.water {
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+/* STAGE WORLD — FIXED TILE ARTWORK
+   Preserves the original grass, path and water appearance */
+
+.game-board {
+    --tile-size: 72px;
+
+    display: grid;
+    grid-template-columns: repeat(12, var(--tile-size));
+    grid-template-rows: repeat(16, var(--tile-size));
+
+    width: calc(12 * var(--tile-size));
+    height: calc(16 * var(--tile-size));
+    min-width: calc(12 * var(--tile-size));
+    min-height: calc(16 * var(--tile-size));
+
+    margin: 0 auto;
+    gap: 0;
+}
+
+.game-board > .tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    min-width: var(--tile-size);
+    min-height: var(--tile-size);
+    margin: 0;
+}
+
+/* Grandma garden + Cyrup coin assets */
+
+.cyrup-coin img {
+    width: 58%;
+    height: 58%;
+    object-fit: contain;
+    animation: coinSpin 1.6s ease-in-out infinite;
+    filter:
+        drop-shadow(0 0 10px rgba(255, 209, 102, .9))
+        drop-shadow(0 8px 10px rgba(16,32,51,.18));
+}
+
+.destination-img {
+    width: 145%;
+    height: 145%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 18px rgba(16,32,51,.22));
+}
+
+@keyframes coinSpin {
+    0%, 100% {
+        transform: scale(1) rotateY(0deg);
+    }
+
+    50% {
+        transform: scale(1.18) rotateY(180deg);
+    }
+}
+/* ===== PRODUCTION OVERRIDE - Explorer Direction Badge ===== */
+
+.direction-badge {
+    position: absolute;
+
+    top: 4px;
+    right: 4px;
+
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.92);
+
+    color: #0d3b66;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    border: 2px solid rgba(255,255,255,0.95);
+
+    box-shadow:
+        0 2px 6px rgba(0,0,0,.18);
+
+    z-index: 90;
+}
+/* PRODUCTION OVERRIDE — explorer readable size */
+.player-token {
+    width: 136%;
+    height: 162%;
+    bottom: 0;
+    object-fit: contain;
+}
+/* PRODUCTION OVERRIDE — destination assets */
+
+.stage2-destination,
+.stage3-destination,
+.stage4-destination {
+    display: grid;
+    place-items: center;
+    overflow: visible;
+}
+
+.stage2-destination .destination-img,
+.stage3-destination .destination-img,
+.stage4-destination .destination-img {
+    width: 150%;
+    height: 150%;
+    object-fit: contain;
+    z-index: 4;
+    transform: translateY(-6px);
+}
+
+.stage2-destination .place-label,
+.stage3-destination .place-label,
+.stage4-destination .place-label {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+}
+/* PRODUCTION FIX — stable explorer movement */
+
+.player-token {
+    width: 136%;
+    height: 172%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    transform-origin: center bottom;
+}
+
+.player-token.is-moving {
+    width: 136%;
+    height: 172%;
+}
+/* PRODUCTION — Replay / Continue panel */
+
+.mission-complete-panel {
+    position: absolute;
+    left: 50%;
+    top: 88px;
+    transform: translateX(-50%);
+    z-index: 140;
+
+    width: min(420px, 90%);
+    padding: 22px 24px;
+    border-radius: 28px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(82,224,255,.24), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(108,83,214,.20), transparent 34%),
+        rgba(255,255,255,.92);
+
+    border: 3px solid rgba(82,224,255,.42);
+
+    box-shadow:
+        0 0 28px rgba(82,224,255,.30),
+        0 18px 38px rgba(16,32,51,.22);
+
+    animation: missionPanelIn .35s ease both;
+}
+
+.mission-complete-panel.hidden {
+    display: none;
+}
+
+.mission-complete-panel h3 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: #102033;
+}
+
+.mission-complete-panel p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #344563;
+}
+
+.mission-complete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.mission-complete-actions button {
+    border: 0;
+    border-radius: 18px;
+    padding: 13px 20px;
+    font-weight: 900;
+    cursor: pointer;
+    color: white;
+    box-shadow: 0 8px 0 rgba(16,32,51,.18);
+}
+
+#replayMissionBtn {
+    background: linear-gradient(180deg, #7b61ff, #5d42dd);
+}
+
+#continueMissionBtn {
+    background: linear-gradient(180deg, #30d77a, #16b75f);
+}
+
+@keyframes missionPanelIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-16px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+/* CYRUP JOURNEY TRACKER */
+
+.journey-card {
+    margin-top: 16px;
+    padding: 16px 14px;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 18% 15%, rgba(82,224,255,.18), transparent 34%),
+        rgba(255,255,255,.86);
+    border: 1px solid rgba(16,32,51,.08);
+    box-shadow: 0 14px 30px rgba(16,32,51,.10);
+}
+
+.journey-title {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #102033;
+    text-align: center;
+}
+
+.journey-track {
+    display: grid;
+    justify-items: center;
+}
+
+.journey-stop {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 18px;
+    opacity: .45;
+}
+
+.journey-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    font-size: 22px;
+    box-shadow: 0 8px 16px rgba(16,32,51,.12);
+}
+
+.journey-stop span {
+    font-size: 12px;
+    font-weight: 800;
+    color: #45546a;
+}
+
+.journey-stop.completed {
+    opacity: 1;
+}
+
+.journey-stop.completed .journey-icon {
+    background: linear-gradient(180deg, #fff7c7, #ffd166);
+    box-shadow:
+        0 0 16px rgba(255,209,102,.65),
+        0 8px 16px rgba(16,32,51,.14);
+}
+
+.journey-stop.current {
+    opacity: 1;
+    background: rgba(82,224,255,.14);
+}
+
+.journey-stop.current .journey-icon {
+    background: linear-gradient(180deg, #dffbff, #52e0ff);
+    animation: journeyPulse 1.3s ease-in-out infinite;
+}
+
+.journey-line {
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(16,32,51,.12);
+}
+
+@keyframes journeyPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow:
+            0 0 10px rgba(82,224,255,.55),
+            0 8px 16px rgba(16,32,51,.12);
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow:
+            0 0 22px rgba(82,224,255,.95),
+            0 10px 18px rgba(16,32,51,.16);
+    }
+}
+/* FLOATING JOURNEY STRIP */
+
+.journey-card {
+    position: absolute;
+    left: 18px;
+    top: 88px;
+    z-index: 100;
+
+    width: 64px;
+    padding: 10px 8px;
+    border-radius: 999px;
+
+    background: rgba(255,255,255,.34);
+    backdrop-filter: blur(16px);
+}
+
+.journey-title,
+.journey-stop span {
+    display: none;
+}
+
+.journey-stop {
+    width: auto;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+}
+
+.journey-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+}
+
+.journey-line {
+    height: 16px;
+}
+
+/* CYRUP COIN COLLECTION V1 */
+
+.cyrup-coin {
+    position: relative;
+}
+
+.cyrup-coin.coin-collected img {
+    animation: coinCollectPop 0.55s ease forwards;
+}
+
+@keyframes coinCollectPop {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter:
+            drop-shadow(0 0 10px rgba(255, 209, 102, .9))
+            drop-shadow(0 8px 10px rgba(16,32,51,.18));
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(-18px) scale(1.35) rotate(16deg);
+        filter:
+            drop-shadow(0 0 22px rgba(255, 209, 102, 1))
+            drop-shadow(0 12px 16px rgba(16,32,51,.22));
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.2) rotate(25deg);
+    }
+}
+.hud-stats small {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #6b7890;
+    letter-spacing: .02em;
+}
+
+.hud-stats strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 950;
+    color: #102033;
+}
+
+/* FIX — restore original elegant horizontal HUD design */
+
+.hud-stats {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+.hud-stats article {
+    height: 64px !important;
+    min-width: 138px !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 12px !important;
+    padding: 8px 16px !important;
+
+    border-radius: 22px !important;
+    background: rgba(255,255,255,.86) !important;
+    border: 1px solid rgba(16,32,51,.08) !important;
+
+    box-shadow:
+        0 8px 18px rgba(16,32,51,.07),
+        inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+
+.hud-stats article > span {
+    width: 42px !important;
+    height: 42px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 32px !important;
+    flex-shrink: 0 !important;
+}
+
+.hud-stats article div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    line-height: 1 !important;
+}
+
+.hud-stats small {
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    color: #6b7890 !important;
+    line-height: 1 !important;
+}
+
+.hud-stats strong {
+    font-size: 26px !important;
+    font-weight: 950 !important;
+    color: #102033 !important;
+    line-height: .95 !important;
+}
+.hud-coin-icon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    filter:
+        drop-shadow(0 0 8px rgba(255,209,102,.75))
+        drop-shadow(0 5px 8px rgba(16,32,51,.18));
+}
+/* ===========================
+   CYRUP MISSION CARD POLISH
+   =========================== */
+
+.objective-card,
+.objective-panel {
+    border-radius: 22px;
+    padding: 16px 18px;
+    background: rgba(255,250,235,.94);
+    border: 2px solid #d7be82;
+    box-shadow:
+        0 8px 20px rgba(16,32,51,.08),
+        inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+#missionPanelLabel {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #6b4ce6;
+    margin-bottom: 6px;
+}
+
+#missionPanelTitle {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #17253d;
+}
+
+#missionPanelText {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #56657b;
+}
+.tile .player-token,
+.home-tile .player-token,
+.school-tile .player-token,
+.stage2-destination .player-token,
+.stage3-destination .player-token,
+.stage4-destination .player-token {
+    width: 76px !important;
+    height: auto !important;
+    max-width: none !important;
+    object-fit: contain;
+    z-index: 20;
+}
+.tile .player-token,
+.home-tile .player-token,
+.school-tile .player-token,
+.stage2-destination .player-token,
+.stage3-destination .player-token,
+.stage4-destination .player-token {
+    width: 76px !important;
+    height: auto !important;
+    max-width: none !important;
+    object-fit: contain;
+    z-index: 20;
+}
+
+/* PRODUCTION FIX — keep explorer same size on every tile */
+.game-board .tile .player-token,
+.game-board .tile.path .player-token,
+.game-board .tile.bridge .player-token,
+.game-board .tile.bridge-horizontal .player-token,
+.game-board .tile.school-tile .player-token,
+.game-board .tile.home-tile .player-token,
+.game-board .tile.stage2-destination .player-token,
+.game-board .tile.stage3-destination .player-token,
+.game-board .tile.stage4-destination .player-token {
+    width: 76px !important;
+    height: auto !important;
+    max-width: none !important;
+    min-width: 76px !important;
+    object-fit: contain !important;
+    position: relative !important;
+    z-index: 30 !important;
+}
+
+/* DEMO STABILITY — coin collection should not affect layout */
+.cyrup-coin img {
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.cyrup-coin.coin-collected img {
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+/* DEMO MODE PERFORMANCE HELPERS */
+.player-token {
+    will-change: transform;
+}
+
+.tile.step-glow {
+    animation-duration: 350ms !important;
+}
+
+.cloud {
+    animation-duration: 45s !important;
+}
+
+/* =========================================================
+   RECORDING MODE — RESPONSIVE LAPTOP SCREEN FIX
+   Keeps panels visible and prevents the stage from feeling zoomed-in
+   ========================================================= */
+
+@media (max-width: 1500px) {
+    .stage-screen {
+        padding: 10px 14px 72px;
+    }
+
+    .stage-topbar {
+        height: 70px;
+        padding: 8px 16px;
+        gap: 10px;
+    }
+
+    .brand-lockup strong {
+        font-size: 28px;
+    }
+
+    .journey-pill,
+    .journey-title {
+        transform: scale(0.9);
+        transform-origin: left center;
+    }
+
+    .hud-stats article {
+        min-width: 120px;
+        padding: 8px 12px;
+    }
+
+    .stage-layout {
+        grid-template-columns: 260px minmax(720px, 1fr) 300px;
+        gap: 12px;
+        height: calc(100vh - 145px);
+    }
+
+    .left-panel,
+    .puzzle-column {
+        gap: 10px;
+    }
+
+    .panel-card {
+        border-radius: 18px;
+    }
+
+    .mission-card,
+    .billy-card,
+    .progress-card,
+    .drag-plan-card {
+        padding: 12px;
+    }
+
+    .game-world-card {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .world-scroll-window {
+        max-height: calc(100vh - 245px);
+    }
+
+    .game-board {
+        transform: scale(0.88);
+        transform-origin: top center;
+    }
+
+    .floating-game-controls {
+        transform: scale(0.88);
+        transform-origin: bottom center;
+        bottom: 26px;
+    }
+
+    .drag-plan-grid {
+        transform: scale(0.88);
+        transform-origin: top center;
+        margin-bottom: -35px;
+    }
+
+    .planner-run-btn {
+        height: 62px;
+        font-size: 24px;
+    }
+
+    .stage-dock {
+        height: 58px;
+    }
+}
+/* PRODUCTION FIX — keep explorer contained in grid tile */
+.game-board .tile {
+    position: relative;
+}
+
+.game-board .player-token {
+    width: 68px !important;
+    height: auto !important;
+    max-width: 88% !important;
+    max-height: 88% !important;
+    object-fit: contain !important;
+    position: relative !important;
+    z-index: 30 !important;
+    transform-origin: center bottom;
+}
+/* PRODUCTION FIX — center explorer inside every grid tile */
+.game-board .tile {
+    position: relative;
+}
+
+.game-board .tile .player-token {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 24px !important;
+    transform: translateX(-50%) !important;
+
+   width: 82px !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+    z-index: 30 !important;
+    transform-origin: center bottom !important;
+}
+
+/* PRODUCTION FIX — player centered without transform conflict */
+.game-board .tile {
+    position: relative;
+}
+
+.game-board .tile .player-token {
+    position: absolute !important;
+    left: 105% !important;
+    bottom: 24px !important;
+    margin-left: -42px !important;
+
+    width: 84px !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+    z-index: 40 !important;
+    transform-origin: center bottom !important;
+}
+/* RECORDING MODE — laptop screen fit */
+@media (max-width: 1450px), (max-height: 820px) {
+    .stage-screen {
+        padding: 8px 12px 64px !important;
+    }
+
+    .stage-topbar {
+        height: 64px !important;
+        padding: 8px 14px !important;
+        gap: 8px !important;
+    }
+
+    .brand-lockup strong {
+        font-size: 26px !important;
+    }
+
+    .hud-stats article {
+        min-width: 112px !important;
+        padding: 7px 10px !important;
+    }
+
+    .stage-layout {
+        grid-template-columns: 245px minmax(680px, 1fr) 285px !important;
+        gap: 10px !important;
+        height: calc(100vh - 132px) !important;
+    }
+
+    .panel-card {
+        border-radius: 18px !important;
+    }
+
+    .mission-card,
+    .billy-card,
+    .progress-card,
+    .drag-plan-card {
+        padding: 10px !important;
+    }
+
+    .world-scroll-window {
+        max-height: calc(100vh - 230px) !important;
+    }
+
+    .floating-game-controls {
+        transform: scale(0.86) !important;
+        transform-origin: bottom center !important;
+        bottom: 20px !important;
+    }
+
+    .drag-plan-grid {
+        transform: scale(0.86) !important;
+        transform-origin: top center !important;
+        margin-bottom: -46px !important;
+    }
+
+    .planner-run-btn {
+        height: 58px !important;
+        font-size: 23px !important;
+    }
+
+    .stage-dock {
+        height: 54px !important;
+    }
+}
+
+/* RECORDING FIX — keep floating controls centred on the world card */
+@media (max-width: 1450px), (max-height: 820px) {
+    .floating-game-controls {
+        left: 40% !important;
+        right: auto !important;
+        bottom: 24px !important;
+        transform: translateX(-50%) scale(0.82) !important;
+        transform-origin: bottom center !important;
+        max-width: 620px !important;
+        z-index: 80 !important;
+    }
+
+    .floating-palette {
+        width: 520px !important;
+    }
+
+    .primary-blocks {
+        gap: 10px !important;
+    }
+
+    .floating-block-pick img {
+        max-width: 118px !important;
+    }
+}
+/* SMART RESPONSIVE CONTROL CLUSTER */
+.floating-game-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+.floating-control-btn {
+    flex-shrink: 0 !important;
+}
+
+/* Laptop / recording view */
+@media (max-width: 1450px), (max-height: 820px) {
+    .floating-game-controls {
+        left: 50% !important;
+        right: auto !important;
+        bottom: 22px !important;
+        transform: translateX(-50%) scale(0.84) !important;
+        transform-origin: bottom center !important;
+        width: auto !important;
+        max-width: 760px !important;
+        gap: 8px !important;
+        z-index: 90 !important;
+    }
+
+    .floating-palette {
+        width: 500px !important;
+    }
+
+    .floating-control-btn {
+        width: 54px !important;
+        height: 54px !important;
+    }
+
+    .floating-control-btn img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+    }
+}
+
+/* STAGE 1 LEVEL 1 — final journey completion */
+#continueMissionBtn.journey-finished-btn {
+    cursor: default !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #39d7ad, #18b985) !important;
+    box-shadow:
+        0 8px 0 rgba(17, 117, 84, 0.18),
+        0 16px 30px rgba(24, 185, 133, 0.24) !important;
+}
+
+#continueMissionBtn.journey-finished-btn:disabled {
+    pointer-events: none;
+}
+
+/* =========================================================
+   STAGE 1 LEVEL 1 — AUTHORITATIVE WORLD LAYOUT FIX
+   Must remain at the absolute bottom of game.css
+   ========================================================= */
+
+
+
+/* Only the world scrolls. Panels and controls remain fixed. */
+.world-scroll-window {
+    position: relative !important;
+    z-index: 5 !important;
+
+    width: 100% !important;
+    height: clamp(520px, 68vh, 720px) !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-behavior: smooth !important;
+}
+
+/* Every tile owns its explorer anchor. */
+.game-board .tile {
+    position: relative !important;
+}
+
+/* One consistent explorer size and position everywhere.
+   No translateX is used, because JavaScript needs transform
+   for the sliding movement animation. */
+.game-board .tile .player-token,
+.game-board .tile.path .player-token,
+.game-board .tile.bridge .player-token,
+.game-board .tile.bridge-horizontal .player-token,
+.game-board .tile.bridge-cross .player-token,
+.game-board .tile.school-tile .player-token,
+.game-board .tile.home-tile .player-token,
+.game-board .tile.stage2-destination .player-token,
+.game-board .tile.stage3-destination .player-token,
+.game-board .tile.stage4-destination .player-token {
+    position: absolute !important;
+
+    left: calc(50% - 12px) !important;
+    bottom: 7px !important;
+
+    width: 84px !important;
+    height: auto !important;
+    min-width: 84px !important;
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+
+    z-index: 90 !important;
+    transform-origin: center bottom !important;
+}
+
+/* Bridge artwork must never resize the explorer. */
+.bridge .player-token,
+.bridge-horizontal .player-token,
+.bridge-cross .player-token {
+    width: 84px !important;
+    height: auto !important;
+    left: calc(50% - 42px) !important;
+    bottom: 7px !important;
+}
+
+/* Controls stay attached to the game-world card,
+   not to the scrolling board. */
+.floating-game-controls {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 22px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    width: max-content !important;
+    max-width: calc(100% - 24px) !important;
+
+    transform: translateX(-50%) !important;
+    transform-origin: bottom center !important;
+
+    z-index: 100 !important;
+}
+
+/* =========================================================
+   VISION CODING — CARD-TO-PLANNER FEEDBACK
+   ========================================================= */
+
+.vision-flying-block {
+    position: fixed !important;
+    z-index: 9999 !important;
+
+    object-fit: contain !important;
+    pointer-events: none !important;
+
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+
+    filter:
+        drop-shadow(0 0 14px rgba(82, 224, 255, 0.90))
+        drop-shadow(0 10px 16px rgba(16, 32, 51, 0.24));
+
+    transition:
+        transform 500ms cubic-bezier(.20, .84, .28, 1),
+        opacity 500ms ease;
+}
+
+.block-slot.vision-card-arrived {
+    animation: visionCardArrival 550ms ease-out;
+}
+
+@keyframes visionCardArrival {
+    0% {
+        transform: scale(0.92);
+        filter: brightness(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+        filter:
+            brightness(1.20)
+            drop-shadow(0 0 20px rgba(82, 224, 255, 0.95));
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* =========================================================
+   FIND HOME — LAPTOP PLANNER: ALWAYS 4 BLOCKS PER ROW
+   Does not affect the world map or external-monitor terrain
+   ========================================================= */
+
+@media (max-width: 1500px), (max-height: 900px) {
+    .drag-plan-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+
+        column-gap: 2px !important;
+        row-gap: 3px !important;
+
+        justify-items: center !important;
+        align-items: center !important;
+
+        overflow-x: hidden !important;
+
+        transform: none !important;
+        margin-bottom: 0 !important;
+    }
+
+    .block-slot {
+        width: 62px !important;
+        height: 44px !important;
+        min-width: 0 !important;
+    }
+
+    .block-slot img {
+        width: 70px !important;
+        height: 48px !important;
+        max-width: none !important;
+        object-fit: contain !important;
+    }
+
+    .connector-slot {
+        width: 22px !important;
+        height: 24px !important;
+    }
+
+    .connector-slot img {
+        width: 22px !important;
+        height: 24px !important;
+    }
+}
+
+/* =========================================================
+   FIND HOME — JOURNEY GLOW v1
+   Successful paths remain visible across the whole journey
+   ========================================================= */
+
+.tile.journey-completed {
+    isolation: isolate;
+}
+
+/* Persistent completed-route border */
+.tile.journey-completed::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    z-index: 20;
+
+    border: 3px solid transparent;
+    border-radius: 9px;
+
+    pointer-events: none;
+
+    animation: journeyGlowBreath 2.8s ease-in-out infinite;
+}
+
+/* Boy explorer route */
+.tile.journey-completed.journey-glow-boy::before {
+    border-color: rgba(62, 168, 255, 0.96);
+
+    box-shadow:
+        inset 0 0 12px rgba(82, 224, 255, 0.32),
+        0 0 10px rgba(58, 141, 255, 0.70),
+        0 0 20px rgba(82, 224, 255, 0.40);
+}
+
+/* Girl explorer route */
+.tile.journey-completed.journey-glow-girl::before {
+    border-color: rgba(255, 95, 168, 0.96);
+
+    box-shadow:
+        inset 0 0 12px rgba(255, 140, 198, 0.34),
+        0 0 10px rgba(255, 95, 168, 0.70),
+        0 0 20px rgba(255, 140, 198, 0.42);
+}
+
+/* Persistent glowing footsteps */
+.tile.journey-completed::after {
+    content: "";
+
+    position: absolute;
+    z-index: 24;
+
+    left: 50%;
+    top: 50%;
+
+    width: 46px;
+    height: 46px;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-6deg);
+
+    background-image:
+    url("../img/game_assets/stage_1/effects/footprints_two_blue.png?v=2");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.46;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 10px rgba(58, 141, 255, 0.78));
+
+    animation:
+        journeyFootprintBreath 2.8s ease-in-out infinite;
+}
+
+/* Keep destination artwork and explorer above the route */
+.tile.journey-completed .player-token {
+    z-index: 90 !important;
+}
+
+.tile.journey-completed .destination-img,
+.tile.journey-completed > img:not(.player-token),
+.tile.journey-completed .place-label,
+.tile.journey-completed .direction-badge {
+    z-index: 40;
+}
+
+/* Travelling celebration after each successful mission */
+.tile.journey-completed.journey-celebration::before {
+    animation: journeyCompletionFlash 900ms ease-out !important;
+}
+
+.tile.journey-completed.journey-celebration::after {
+    animation: journeyFootstepFlash 900ms ease-out !important;
+}
+
+@keyframes journeyGlowBreath {
+    0%,
+    100% {
+        opacity: 0.64;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes journeyCompletionFlash {
+    0% {
+        opacity: 0.55;
+        transform: scale(0.92);
+    }
+
+    45% {
+        opacity: 1;
+        transform: scale(1.08);
+        filter: brightness(1.28);
+    }
+
+    100% {
+        opacity: 0.75;
+        transform: scale(1);
+    }
+}
+
+@keyframes journeyFootstepFlash {
+    0% {
+        opacity: 0.35;
+        transform:
+            translate(-50%, -50%)
+            rotate(-6deg)
+            scale(0.82);
+    }
+
+    50% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            rotate(-6deg)
+            scale(1.28);
+
+        filter:
+            drop-shadow(0 0 8px rgba(255, 255, 255, 1))
+            drop-shadow(0 0 20px rgba(58, 141, 255, 1));
+    }
+
+    100% {
+        opacity: 0.72;
+        transform:
+            translate(-50%, -50%)
+            rotate(-6deg)
+            scale(1);
+    }
+}
+
+@keyframes journeyFootprintBreath {
+    0%,
+    100% {
+        opacity: 0.34;
+        filter:
+            drop-shadow(0 0 3px rgba(255, 255, 255, 0.82))
+            drop-shadow(0 0 7px rgba(58, 141, 255, 0.48));
+    }
+
+    50% {
+        opacity: 1;
+        filter:
+            drop-shadow(0 0 7px rgba(255, 255, 255, 1))
+            drop-shadow(0 0 16px rgba(58, 141, 255, 0.98));
+    }
+}
+
+/* =========================================================
+   VISION CODING — CAMERA TRUST STATUS
+   ========================================================= */
+
+.vision-status {
+    position: absolute;
+    z-index: 110;
+
+    left: 22px;
+    top: 22px;
+
+    min-width: 190px;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px 14px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(16, 32, 51, 0.09);
+
+    box-shadow:
+        0 12px 28px rgba(38, 87, 145, 0.16);
+
+    pointer-events: none;
+}
+
+.vision-status-dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 5px rgba(108, 83, 214, 0.10);
+}
+
+.vision-status strong {
+    display: block;
+
+    color: #162a58;
+    font-size: 12px;
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.vision-status small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #5f6f87;
+    font-size: 10px;
+    line-height: 1.15;
+    font-weight: 750;
+}
+
+.vision-status-ready .vision-status-dot {
+    background: #20c978;
+
+    box-shadow:
+        0 0 0 5px rgba(32, 201, 120, 0.14),
+        0 0 12px rgba(32, 201, 120, 0.66);
+}
+
+.vision-status-connecting .vision-status-dot {
+    background: #ffb020;
+
+    animation: visionStatusPulse 1.2s ease-in-out infinite;
+}
+
+.vision-status-offline .vision-status-dot {
+    background: #f05a67;
+
+    box-shadow:
+        0 0 0 5px rgba(240, 90, 103, 0.13);
+}
+
+.vision-status-reading .vision-status-dot {
+    background: #3a8dff;
+
+    box-shadow:
+        0 0 0 5px rgba(58, 141, 255, 0.15),
+        0 0 15px rgba(58, 141, 255, 0.75);
+}
+
+.vision-status-play .vision-status-dot {
+    background: #9b7bf0;
+
+    box-shadow:
+        0 0 0 5px rgba(155, 123, 240, 0.16),
+        0 0 16px rgba(155, 123, 240, 0.76);
+}
+
+@keyframes visionStatusPulse {
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(0.88);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+/* =========================================================
+   FIND HOME — CHOOSE STARTING DIRECTION
+   ========================================================= */
+
+.starting-direction-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 150;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(16, 32, 51, 0.18);
+    backdrop-filter: blur(5px);
+}
+
+.starting-direction-panel.hidden {
+    display: none !important;
+}
+
+.starting-direction-card {
+    position: relative;
+
+    width: min(430px, 92%);
+    padding: 24px;
+
+    text-align: center;
+
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(16, 32, 51, 0.08);
+
+    box-shadow:
+        0 26px 70px rgba(16, 32, 51, 0.24);
+}
+
+.starting-direction-sparkle {
+    position: absolute;
+    top: -17px;
+    right: 20px;
+
+    font-size: 32px;
+
+    animation:
+        startingDirectionSparkle 1.5s
+        ease-in-out infinite;
+}
+
+.starting-direction-card > strong {
+    display: block;
+
+    color: #142257;
+    font-family: "Baloo 2", "Poppins", sans-serif;
+    font-size: 25px;
+    line-height: 1.05;
+    font-weight: 800;
+}
+
+.starting-direction-card > small {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #5f6f87;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.starting-direction-options {
+    margin-top: 20px;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 14px;
+}
+
+.starting-direction-btn {
+    width: 142px;
+    min-height: 116px;
+
+    display: grid;
+    place-items: center;
+    gap: 4px;
+
+    padding: 14px;
+
+    border: 3px solid #ffffff;
+    border-radius: 24px;
+
+    color: #ffffff;
+    background:
+        linear-gradient(135deg, #52e0ff, #3a8dff);
+
+    box-shadow:
+        0 7px 0 rgba(31, 92, 165, 0.22),
+        0 14px 26px rgba(38, 87, 145, 0.22);
+
+    transition:
+        transform 180ms ease,
+        filter 180ms ease;
+}
+
+.starting-direction-btn span {
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.22);
+
+    font-size: 37px;
+    line-height: 1;
+    font-weight: 900;
+
+    animation:
+        startingDirectionGlow 1.7s
+        ease-in-out infinite;
+}
+
+.starting-direction-btn strong {
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.starting-direction-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    filter: brightness(1.08);
+}
+
+.starting-direction-btn:active {
+    transform: translateY(2px) scale(0.98);
+}
+
+.starting-direction-btn.direction-down {
+    background:
+        linear-gradient(135deg, #9b7bf0, #6c53d6);
+}
+
+@keyframes startingDirectionGlow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 rgba(255, 255, 255, 0);
+        transform: scale(0.96);
+    }
+
+    50% {
+        box-shadow:
+            0 0 22px rgba(255, 255, 255, 0.92);
+        transform: scale(1.06);
+    }
+}
+
+@keyframes startingDirectionSparkle {
+    0%,
+    100% {
+        opacity: 0.65;
+        transform: rotate(-6deg) scale(0.92);
+    }
+
+    50% {
+        opacity: 1;
+        transform: rotate(8deg) scale(1.15);
+    }
+}
+
+/* =========================================================
+   FIND HOME — DESTINATION CELEBRATIONS
+   Uses existing destination artwork
+   ========================================================= */
+
+.tile.destination-celebrating {
+    isolation: isolate;
+}
+
+/* Animate only the destination artwork.
+   Never animate or reposition the Explorer. */
+.game-board .tile.destination-celebrating > img:not(.player-token):not(.destination-goal-glow),
+.game-board .tile.destination-celebrating > .destination-img {
+    z-index: 55 !important;
+
+    animation:
+        destinationArrivalBounce 900ms
+        cubic-bezier(.20, .88, .28, 1);
+}
+
+/* Explorer must remain above the destination and celebration halo. */
+.game-board .tile.destination-celebrating > .player-token {
+    position: absolute !important;
+    z-index: 90 !important;
+
+    animation:
+        successHop 0.72s ease-in-out 2 !important;
+}
+
+/* Labels stay readable above the building but below the Explorer. */
+.game-board .tile.destination-celebrating > .place-label {
+    z-index: 65 !important;
+}
+
+/* Direction indicator remains the highest element in the tile. */
+.game-board .tile.destination-celebrating > .direction-badge {
+    z-index: 100 !important;
+}
+
+/* Shared celebration halo */
+.tile.destination-celebrating::before {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+
+    z-index: 28;
+    pointer-events: none;
+
+    border-radius: 22px;
+
+    animation:
+        destinationHaloPulse 3.2s
+        ease-out forwards;
+}
+
+/* Home — warm welcome */
+.tile.celebration-home::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 222, 108, 0.74) 0%,
+            rgba(255, 183, 77, 0.30) 42%,
+            transparent 72%
+        );
+
+    box-shadow:
+        0 0 28px rgba(255, 193, 77, 0.72);
+}
+
+/* Grandma — garden bloom */
+.tile.celebration-grandma::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(151, 235, 163, 0.78) 0%,
+            rgba(83, 205, 143, 0.30) 46%,
+            transparent 74%
+        );
+
+    box-shadow:
+        0 0 30px rgba(67, 190, 126, 0.68);
+}
+
+.tile.celebration-grandma::after {
+    content: "✿  ✿  ✿";
+
+    position: absolute;
+    left: 50%;
+    top: 4px;
+
+    z-index: 60;
+
+    color: #fff6a8;
+    font-size: 20px;
+    letter-spacing: 5px;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+
+    animation:
+        grandmaBloom 2.6s ease-out forwards;
+}
+
+/* Bus Stop — signal pulse */
+.tile.celebration-bus-stop::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(82, 224, 255, 0.72) 0%,
+            rgba(58, 141, 255, 0.28) 48%,
+            transparent 75%
+        );
+
+    box-shadow:
+        0 0 30px rgba(58, 141, 255, 0.70);
+
+    animation:
+        busStopSignal 850ms ease-in-out 3;
+}
+
+/* Sarah — final journey celebration */
+.tile.celebration-sarah::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 158, 205, 0.78) 0%,
+            rgba(255, 209, 102, 0.36) 46%,
+            transparent 76%
+        );
+
+    box-shadow:
+        0 0 34px rgba(255, 95, 168, 0.72);
+}
+
+.tile.celebration-sarah::after {
+    content: "✦  ✨  ✦";
+
+    position: absolute;
+    left: 50%;
+    top: -5px;
+
+    z-index: 62;
+
+    color: #ffffff;
+    font-size: 21px;
+    letter-spacing: 4px;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+
+    animation:
+        sarahCelebrationSparkles
+        2.8s ease-out forwards;
+}
+
+@keyframes destinationArrivalBounce {
+    0% {
+        transform: translateY(7px) scale(0.94);
+    }
+
+    45% {
+        transform: translateY(-9px) scale(1.07);
+    }
+
+    72% {
+        transform: translateY(2px) scale(1.02);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes destinationHaloPulse {
+    0% {
+        opacity: 0;
+        transform: scale(0.72);
+    }
+
+    36% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.36);
+    }
+}
+
+@keyframes grandmaBloom {
+    0% {
+        opacity: 0;
+        transform:
+            translateX(-50%)
+            translateY(18px)
+            scale(0.70);
+    }
+
+    42% {
+        opacity: 1;
+        transform:
+            translateX(-50%)
+            translateY(-8px)
+            scale(1.12);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translateX(-50%)
+            translateY(-30px)
+            scale(1);
+    }
+}
+
+@keyframes busStopSignal {
+    0%,
+    100% {
+        opacity: 0.30;
+        transform: scale(0.88);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes sarahCelebrationSparkles {
+    0% {
+        opacity: 0;
+        transform:
+            translateX(-50%)
+            translateY(15px)
+            scale(0.70);
+    }
+
+    38% {
+        opacity: 1;
+        transform:
+            translateX(-50%)
+            translateY(-8px)
+            scale(1.18);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translateX(-50%)
+            translateY(-38px)
+            scale(1);
+    }
+}
+
+/* =========================================================
+   STAGE 1 — ACTIVE DESTINATION GLOW
+   Uses a span instead of an img so destination image rules
+   cannot move or resize it.
+   ========================================================= */
+
+.game-board .tile.active-destination {
+    position: relative;
+    overflow: visible;
+}
+
+.game-board .tile .destination-goal-glow {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 130% !important;
+    height: 130% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: block !important;
+
+    background:
+        url("../img/game_assets/stage_1/effects/destination_glow_blue.png")
+        center center / contain no-repeat;
+
+    transform: translate(-50%, -50%) scale(0.96);
+    transform-origin: center;
+
+    pointer-events: none;
+    z-index: 2;
+
+    animation:
+        destinationGlowPulse 2.8s ease-in-out infinite;
+}
+
+/* Keep real destination artwork above the glow */
+.game-board .home-tile > img:not(.player-token),
+.game-board .stage2-destination > .destination-img,
+.game-board .stage3-destination > .destination-img,
+.game-board .stage4-destination > .destination-img {
+    position: relative;
+    z-index: 8;
+}
+
+/* Explorer and direction badge remain highest */
+.game-board .tile .player-token {
+    z-index: 30 !important;
+}
+
+.game-board .tile .direction-badge {
+    z-index: 90 !important;
+}
+
+@keyframes destinationGlowPulse {
+    0%,
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(0.96);
+
+        opacity: 0.72;
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.06);
+
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   DESTINATION CELEBRATION HALO — FINAL OVERRIDE
+   Temporarily replaces the completed-route tile glow.
+   ========================================================= */
+
+.game-board .tile.journey-completed.destination-celebrating::before,
+.game-board .tile.destination-celebrating::before {
+    content: "" !important;
+
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    inset: auto !important;
+
+    width: 175% !important;
+    height: 175% !important;
+
+    border-radius: 50% !important;
+
+    transform:
+        translate(-100%, -50%)
+        scale(0.65);
+
+    opacity: 0;
+
+    pointer-events: none !important;
+
+    z-index: 24 !important;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 240, 150, 0.96) 0%,
+            rgba(255, 202, 78, 0.64) 28%,
+            rgba(255, 173, 51, 0.28) 52%,
+            transparent 74%
+        ) !important;
+
+    box-shadow:
+        0 0 24px rgba(255, 223, 107, 0.94),
+        0 0 48px rgba(255, 175, 58, 0.72) !important;
+
+    filter: none !important;
+
+    animation:
+        destinationHaloVisible
+        3.2s
+        ease-out
+        forwards !important;
+}
+
+/* Grandma receives a fresh green garden halo. */
+.game-board .tile.celebration-grandma::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(211, 255, 187, 0.98) 0%,
+            rgba(92, 225, 144, 0.66) 30%,
+            rgba(44, 184, 119, 0.28) 54%,
+            transparent 75%
+        ) !important;
+
+    box-shadow:
+        0 0 26px rgba(154, 255, 181, 0.92),
+        0 0 52px rgba(54, 203, 132, 0.72) !important;
+}
+
+/* Bus Stop receives an aqua signal halo. */
+.game-board .tile.celebration-bus-stop::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(195, 249, 255, 0.98) 0%,
+            rgba(82, 224, 255, 0.68) 30%,
+            rgba(58, 141, 255, 0.28) 54%,
+            transparent 75%
+        ) !important;
+
+    box-shadow:
+        0 0 26px rgba(126, 234, 255, 0.94),
+        0 0 52px rgba(58, 141, 255, 0.72) !important;
+}
+
+/* Sarah receives a pink-and-gold final halo. */
+.game-board .tile.celebration-sarah::before {
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 224, 242, 0.98) 0%,
+            rgba(255, 133, 194, 0.68) 30%,
+            rgba(255, 209, 102, 0.30) 55%,
+            transparent 76%
+        ) !important;
+
+    box-shadow:
+        0 0 28px rgba(255, 158, 205, 0.94),
+        0 0 56px rgba(255, 95, 168, 0.72) !important;
+}
+
+/* Destination artwork remains above the halo. */
+.game-board .tile.destination-celebrating > img:not(.player-token),
+.game-board .tile.destination-celebrating > .destination-img,
+.game-board .tile.destination-celebrating > .place-label {
+    z-index: 55 !important;
+}
+
+/* Explorer remains above every celebration layer. */
+.game-board .tile.destination-celebrating > .player-token {
+    z-index: 90 !important;
+}
+
+.game-board .tile.destination-celebrating > .direction-badge {
+    z-index: 100 !important;
+}
+
+@keyframes destinationHaloVisible {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.55);
+    }
+
+    22% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    68% {
+        opacity: 0.92;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.18);
+    }
+}
+
+/* =========================================================
+   DESTINATION HALO POSITION — FINAL FIX
+   These selectors exactly match the selectors creating
+   the celebration halo.
+   ========================================================= */
+
+.game-board .tile.journey-completed.destination-celebrating::before,
+.game-board .tile.destination-celebrating::before {
+    left: 55% !important;
+    top: 40% !important;
+}
+
+/* =========================================================
+   FIND HOME — LIVING LANDMARKS
+   Passive recognition cue + stronger active mission cue.
+   Uses a real child element to avoid pseudo-element conflicts.
+   ========================================================= */
+
+.game-board .tile.living-landmark {
+    isolation: isolate;
+}
+
+/* Shared passive aura */
+.game-board .tile .living-landmark-aura {
+    position: absolute;
+
+    left: 50%;
+    top: 48%;
+
+    width: 250%;
+    height: 250%;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.88);
+
+    opacity: 0.34;
+
+    pointer-events: none;
+
+    z-index: 3;
+
+    animation:
+        livingLandmarkBreath
+        4.2s
+        ease-in-out
+        infinite;
+
+    will-change:
+        transform,
+        opacity,
+        filter;
+}
+
+/* Home — warm welcome */
+.game-board .tile.landmark-home .living-landmark-aura {
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 239, 156, 0.82) 0%,
+            rgba(255, 193, 77, 0.38) 35%,
+            rgba(255, 159, 28, 0.14) 56%,
+            transparent 74%
+        );
+
+    filter:
+        drop-shadow(
+            0 0 14px
+            rgba(255, 193, 77, 0.48)
+        );
+}
+
+/* Grandma — garden identity */
+.game-board .tile.landmark-grandma .living-landmark-aura {
+    background:
+        radial-gradient(
+            circle,
+            rgba(207, 255, 193, 0.82) 0%,
+            rgba(83, 205, 143, 0.38) 36%,
+            rgba(62, 214, 126, 0.14) 58%,
+            transparent 75%
+        );
+
+    filter:
+        drop-shadow(
+            0 0 14px
+            rgba(62, 214, 126, 0.46)
+        );
+
+    animation-delay: -1.1s;
+}
+
+/* Bus Stop — transport signal */
+.game-board .tile.landmark-bus-stop .living-landmark-aura {
+    background:
+        radial-gradient(
+            circle,
+            rgba(201, 248, 255, 0.84) 0%,
+            rgba(82, 224, 255, 0.40) 36%,
+            rgba(58, 141, 255, 0.15) 58%,
+            transparent 75%
+        );
+
+    filter:
+        drop-shadow(
+            0 0 15px
+            rgba(82, 224, 255, 0.48)
+        );
+
+    animation-delay: -2.2s;
+}
+
+/* Sarah — friendly pink-and-gold identity */
+.game-board .tile.landmark-sarah .living-landmark-aura {
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 225, 243, 0.86) 0%,
+            rgba(255, 133, 194, 0.40) 35%,
+            rgba(255, 209, 102, 0.16) 58%,
+            transparent 75%
+        );
+
+    filter:
+        drop-shadow(
+            0 0 15px
+            rgba(255, 95, 168, 0.48)
+        );
+
+    animation-delay: -3.1s;
+}
+
+/* Current mission destination becomes noticeably stronger. */
+.game-board
+.tile.is-active-landmark
+.living-landmark-aura {
+    width: 350%;
+    height: 350%;
+
+    opacity: 0.82;
+
+    z-index: 4;
+
+    animation:
+        activeLandmarkCall
+        2.5s
+        ease-in-out
+        infinite;
+}
+
+/* Keep destination artwork above the landmark aura. */
+.game-board
+.tile.living-landmark
+> img:not(.destination-goal-glow):not(.player-token),
+.game-board
+.tile.living-landmark
+> .destination-img {
+    z-index: 8;
+}
+
+/* Existing mission glow remains above the passive aura. */
+.game-board
+.tile.living-landmark
+> .destination-goal-glow {
+    z-index: 12;
+}
+
+/* Explorer and direction indicator remain highest. */
+.game-board
+.tile.living-landmark
+> .player-token {
+    z-index: 90;
+}
+
+.game-board
+.tile.living-landmark
+> .direction-badge {
+    z-index: 100;
+}
+
+@keyframes livingLandmarkBreath {
+    0%,
+    100% {
+        opacity: 0.24;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.84);
+    }
+
+    50% {
+        opacity: 0.68;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+@keyframes activeLandmarkCall {
+    0%,
+    100% {
+        opacity: 0.58;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.82);
+    }
+
+    48% {
+        opacity: 0.96;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.08);
+    }
+
+    64% {
+        opacity: 0.78;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.98);
+    }
+}
+
+/* Accessibility: retain the cue without continuous movement. */
+@media (prefers-reduced-motion: reduce) {
+    .game-board
+    .tile
+    .living-landmark-aura {
+        animation: none !important;
+        opacity: 0.38;
+    }
+
+    .game-board
+    .tile.is-active-landmark
+    .living-landmark-aura {
+        animation: none !important;
+        opacity: 0.84;
+    }
+}
+
+/* =========================================================
+   LIVING LANDMARK SIZE — FINAL OVERRIDE
+   ========================================================= */
+
+/* Gentle glow for landmarks that are not the current mission. */
+.game-board .tile.living-landmark .living-landmark-aura {
+    width: 210% !important;
+    height: 210% !important;
+}
+
+/* Stronger and larger glow for the active destination. */
+.game-board
+.tile.living-landmark.is-active-landmark
+.living-landmark-aura {
+    width: 300% !important;
+    height: 300% !important;
+}
+
+/* =========================================================
+   HOME CELEBRATION LAYERS — FINAL OVERRIDE
+   ========================================================= */
+
+/* The destination tile becomes its own controlled layer group. */
+.game-board .tile.destination-celebrating {
+    isolation: isolate;
+}
+
+/* Temporary arrival halo stays behind everything. */
+.game-board .tile.destination-celebrating::before {
+    z-index: 2 !important;
+}
+
+/* Passive living-landmark glow stays above the tile,
+   but behind the destination artwork. */
+.game-board
+.tile.destination-celebrating
+> .living-landmark-aura {
+    z-index: 3 !important;
+}
+
+/* Active mission glow remains behind the building. */
+.game-board
+.tile.destination-celebrating
+> .destination-goal-glow {
+    z-index: 4 !important;
+}
+
+/* Only the actual destination artwork performs the bounce. */
+.game-board
+.tile.destination-celebrating
+> img:not(.player-token):not(.destination-goal-glow),
+.game-board
+.tile.destination-celebrating
+> .destination-img {
+    position: absolute !important;
+    z-index: 20 !important;
+
+    animation:
+        destinationArrivalBounce
+        900ms
+        cubic-bezier(.20, .88, .28, 1);
+}
+
+/* The destination label stays above the building. */
+.game-board
+.tile.destination-celebrating
+> .place-label {
+    z-index: 35 !important;
+}
+
+/* The Explorer must always remain above the destination. */
+.game-board
+.tile.destination-celebrating
+> .player-token {
+
+    position: absolute !important;
+
+    z-index: 100 !important;
+
+    pointer-events: none;
+}
+
+.game-board
+.tile.destination-celebrating
+> #directionBadge,
+
+.game-board
+.tile.destination-celebrating
+> .direction-badge {
+
+    position: absolute !important;
+
+    z-index: 120 !important;
+
+    pointer-events: none;
+}
+
+/* Direction indicator remains highest. */
+.game-board
+.tile.destination-celebrating
+> .direction-badge {
+    z-index: 70 !important;
+}
+
+/* =========================================================
+   BRIDGE RENDERING — FINAL SAFEGUARD
+   Prevent bridge artwork rules from shrinking the Explorer.
+   ========================================================= */
+
+.game-board .tile.bridge > #playerToken,
+.game-board .tile.bridge > .player-token {
+    width: var(--explorer-width, 72%) !important;
+    height: auto !important;
+    max-width: none !important;
+
+    position: absolute !important;
+    z-index: 100 !important;
+
+    object-fit: contain !important;
+}
+
+/* Keep the direction badge above the Explorer on bridges. */
+.game-board .tile.bridge > #directionBadge,
+.game-board .tile.bridge > .direction-badge {
+    position: absolute !important;
+    z-index: 120 !important;
+}
+
+/* Bridge artwork only — excludes Explorer and direction badge. */
+.game-board .tile.bridge
+> img:not(#playerToken):not(.player-token) {
+    width: 108% !important;
+    max-width: none !important;
+}
+
+/* =========================================================
+   EXPLORER TILE LAYER FIX
+   Raise whichever grid tile currently contains the Explorer.
+   ========================================================= */
+
+.game-board .tile:has(> #playerToken),
+.game-board .tile:has(> .player-token) {
+    z-index: 70 !important;
+    isolation: isolate;
+}
+
+.game-board .tile:has(> #playerToken) > #playerToken,
+.game-board .tile:has(> .player-token) > .player-token {
+    z-index: 100 !important;
+}
+
+.game-board .tile:has(> #directionBadge) > #directionBadge,
+.game-board .tile:has(> .direction-badge) > .direction-badge {
+    z-index: 120 !important;
+}
+
+/* =========================================================
+   SARAH DESTINATION POSITION — FINAL ADJUSTMENT
+   ========================================================= */
+
+.game-board
+.tile.stage4-destination
+> .destination-img {
+    transform: translateY(-40px) !important;
+}
+
+/* Keep destination artwork above neighbouring grid tiles */
+.game-board .tile.stage2-destination,
+.game-board .tile.stage3-destination,
+.game-board .tile.stage4-destination {
+    position: relative !important;
+    z-index: 40 !important;
+    overflow: visible !important;
+}
+
+/* Destination artwork remains above its own tile effects */
+.game-board .tile.stage2-destination > .destination-img,
+.game-board .tile.stage3-destination > .destination-img,
+.game-board .tile.stage4-destination > .destination-img {
+    position: relative !important;
+    z-index: 50 !important;
+}
+
+/* =========================================================
+   PREMIUM PUZZLE DRAG EXPERIENCE
+   Mouse, touch and interactive whiteboard
+   ========================================================= */
+
+.floating-block-pick,
+.connector-pick {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.floating-block-pick.is-being-dragged,
+.connector-pick.is-being-dragged {
+    opacity: 0.42;
+    transform: translateY(4px) scale(0.96);
+}
+
+.puzzle-drag-ghost {
+    position: fixed;
+    z-index: 10000;
+
+    width: 126px;
+    height: auto;
+
+    pointer-events: none;
+
+    transform:
+        translate(-50%, -62%)
+        rotate(-4deg)
+        scale(1.08);
+
+    transform-origin: center;
+
+    opacity: 0.97;
+
+    filter:
+        drop-shadow(
+            0 8px 0
+            rgba(16, 32, 51, 0.18)
+        )
+        drop-shadow(
+            0 22px 28px
+            rgba(16, 32, 51, 0.32)
+        )
+        drop-shadow(
+            0 0 18px
+            rgba(255, 209, 102, 0.32)
+        );
+
+    animation:
+        puzzleDragLift
+        180ms
+        ease-out
+        both;
+
+    will-change:
+        left,
+        top,
+        transform;
+}
+
+.connector-pick
+~ .puzzle-drag-ghost {
+    width: 46px;
+}
+
+.drop-slot.drag-over {
+    transform: scale(1.12) !important;
+
+    filter:
+        drop-shadow(
+            0 0 18px
+            rgba(255, 209, 102, 1)
+        )
+        brightness(1.14) !important;
+}
+
+.drop-slot.puzzle-piece-landed img {
+    animation:
+        puzzlePieceLanding
+        520ms
+        cubic-bezier(.18, .84, .28, 1.22)
+        both !important;
+}
+
+@keyframes puzzleDragLift {
+    from {
+        opacity: 0.55;
+
+        transform:
+            translate(-50%, -48%)
+            rotate(0deg)
+            scale(0.90);
+    }
+
+    to {
+        opacity: 0.97;
+
+        transform:
+            translate(-50%, -62%)
+            rotate(-4deg)
+            scale(1.08);
+    }
+}
+
+@keyframes puzzlePieceLanding {
+    0% {
+        transform:
+            translateY(-12px)
+            scale(1.16);
+
+        filter:
+            drop-shadow(
+                0 0 22px
+                rgba(255, 209, 102, 1)
+            )
+            drop-shadow(
+                0 12px 18px
+                rgba(16, 32, 51, 0.24)
+            );
+    }
+
+    58% {
+        transform:
+            translateY(3px)
+            scale(0.96);
+    }
+
+    78% {
+        transform:
+            translateY(-2px)
+            scale(1.04);
+    }
+
+    100% {
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+/* =========================================================
+   LAPTOP PUZZLE DRAG — CONTROLLED GHOST SIZE
+   ========================================================= */
+
+.puzzle-drag-ghost {
+    width: 88px !important;
+    max-width: 88px !important;
+    max-height: 62px !important;
+
+    object-fit: contain !important;
+
+    transform:
+        translate(-50%, -70%)
+        rotate(-2deg)
+        scale(1) !important;
+}
+
+/* Connectors need a much smaller drag preview. */
+.puzzle-drag-ghost.drag-ghost-connector {
+    width: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
+}
+
+.floating-block-pick,
+.connector-pick,
+.floating-block-pick img,
+.connector-pick img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+}
+/* =========================================================
+   EXPLORER WALK-CYCLE POLISH
+   Visible stepping motion while sliding between tiles
+   ========================================================= */
+
+@keyframes explorerWalkStep {
+    0% {
+        translate: 0 0;
+        rotate: -1deg;
+    }
+
+    25% {
+        translate: 0 -5px;
+        rotate: 1.5deg;
+    }
+
+    50% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    75% {
+        translate: 0 -4px;
+        rotate: -1.5deg;
+    }
+
+    100% {
+        translate: 0 0;
+        rotate: -1deg;
+    }
+}
+
+/* Lean slightly toward the direction of travel. */
+.player-token.walking-now.face-right {
+    rotate: 2deg;
+}
+
+.player-token.walking-now.face-left {
+    rotate: -2deg;
+}
+
+.player-token.walking-now.face-up {
+    scale: 0.96 1;
+}
+
+.player-token.walking-now.face-down {
+    scale: 1.02 1;
+}

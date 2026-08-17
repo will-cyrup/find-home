@@ -1,0 +1,997 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ learner.display_name }} | Find Home Teacher Workspace
+    </title>
+
+    <link
+            rel="stylesheet"
+            href="{% static 'find_home/css/teacher_dashboard.css' %}?v=46">
+
+</head>
+
+<body>
+
+<main class="learner-profile-page">
+
+    <nav class="learner-profile-navigation">
+
+        <a
+                href="{% url 'teacher_dashboard' %}"
+                class="profile-back-link">
+
+            ← Back to Teacher Workspace
+
+        </a>
+
+        <span>
+                Individual Learner Record
+            </span>
+
+    </nav>
+
+    <details
+            class="learner-overview-panel"
+            id="overview">
+
+        <summary class="learner-overview-toggle">
+
+            <div>
+
+            <span>
+                Learner Overview
+            </span>
+
+                <strong>
+                    {{ learner.display_name }}
+                </strong>
+
+            </div>
+
+            <small>
+                Open profile summary
+            </small>
+
+        </summary>
+
+        <div class="learner-overview-content">
+
+            <header class="learner-profile-hero">
+
+                <div class="profile-identity">
+
+                    <div class="profile-large-avatar">
+                        {{ learner.initial }}
+                    </div>
+
+                    <div>
+
+                        <p class="eyebrow">
+                            Find Home Learner
+                        </p>
+
+                        <h1>
+                            {{ learner.display_name }}
+                        </h1>
+
+                        <p>
+                            Stage {{ learner.current_level }}
+                            ·
+                            {{ learner.total_stars }} stars
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-status-block">
+
+                <span class="learner-status {{ learner.status_code }}">
+                    {{ learner.progress_status }}
+                </span>
+
+                    {% if learner.last_active %}
+
+                    <small>
+                        Last active
+                        {{ learner.last_active|timesince }}
+                        ago
+                    </small>
+
+                    {% else %}
+
+                    <small>
+                        No gameplay recorded
+                    </small>
+
+                    {% endif %}
+
+                </div>
+
+            </header>
+
+            <section class="learner-intelligence-hub">
+
+                <article class="hub-card hub-ready">
+
+                <span class="hub-label">
+                    Ready Today
+                </span>
+
+                    <strong>
+                        {{ learning_snapshot.readiness }}
+                    </strong>
+
+                </article>
+
+                <article class="hub-card hub-strength">
+
+                <span class="hub-label">
+                    Celebrate
+                </span>
+
+                    <strong>
+                        {{ billy_learner_summary.celebration }}
+                    </strong>
+
+                </article>
+
+                <article class="hub-centre">
+
+                    <div class="hub-avatar">
+                        {{ learner.initial }}
+                    </div>
+
+                    <small>
+                        Learner
+                    </small>
+
+                    <h2>
+                        {{ learner.display_name }}
+                    </h2>
+
+                </article>
+
+                <article class="hub-card hub-support">
+
+                <span class="hub-label">
+                    Teaching Focus
+                </span>
+
+                    <strong>
+                        {{ learning_snapshot.teaching_focus }}
+                    </strong>
+
+                </article>
+
+                <article class="hub-card hub-next">
+
+                <span class="hub-label">
+                    Next Experience
+                </span>
+
+                    <strong>
+                        {{ billy_learner_summary.next_action }}
+                    </strong>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </details>
+
+    <section class="billy-intelligence">
+
+        <div class="billy-content">
+
+            <p class="section-label">
+                Billy Intelligence
+            </p>
+
+            {% if billy_ai.available %}
+            <span class="ai-badge">
+                AI Assisted
+            </span>
+            {% endif %}
+
+            <h2>
+                {{ billy_learner_summary.opening }}
+            </h2>
+
+            <p class="billy-summary">
+                {% if billy_ai.available %}
+                {{ billy_ai.observation }}
+                {% else %}
+                {{ billy_learner_summary.summary }}
+                {% endif %}
+            </p>
+
+            <div class="billy-callouts">
+
+                <article class="callout">
+
+                <span>
+                    Celebrate
+                </span>
+
+                    <strong>
+                        {{ billy_learner_summary.celebration }}
+                    </strong>
+
+                </article>
+
+                <article class="callout">
+
+                <span>
+                    Teacher Focus
+                </span>
+
+                    <strong>
+                        {% if billy_ai.available %}
+                        {{ billy_ai.teacher_guidance }}
+                        {% else %}
+                        {{ learning_snapshot.teaching_focus }}
+                        {% endif %}
+                    </strong>
+
+                </article>
+
+                <article class="callout">
+
+                <span>
+                    Next Learning Experience
+                </span>
+
+                    <strong>
+                        {% if billy_ai.available %}
+                        {{ billy_ai.next_learning_experience }}
+                        {% else %}
+                        {{ billy_learner_summary.next_action }}
+                        {% endif %}
+                    </strong>
+
+                </article>
+
+            </div>
+
+            {% if billy_ai.available %}
+
+            <div class="billy-ai-note">
+
+                <h3>
+
+                    Billy's Reasoning
+
+                </h3>
+
+                <p>
+
+                    {{ billy_ai.reasoning }}
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+            {% if billy_ai.available %}
+
+            <div class="billy-ai-reasoning">
+
+                <div class="ai-header">
+
+        <span class="ai-badge">
+            AI Assisted
+        </span>
+
+                    <strong>
+
+                        Billy's Reasoning
+
+                    </strong>
+
+                </div>
+
+                <p>
+
+                    {{ billy_ai.reasoning }}
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="billy-illustration">
+
+            <img
+                    src="{% static 'find_home/img/characters/billy.png' %}"
+                    alt="Billy">
+
+        </div>
+
+    </section>
+
+
+    <section class="ciem-navigation">
+
+        <a href="#overview"
+           class="ciem-nav-item active">
+
+        <span class="ciem-number">
+            01
+        </span>
+
+            <div>
+
+                <strong>
+                    Overview
+                </strong>
+
+                <small>
+                    Learner summary
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="#interaction"
+           class="ciem-nav-item">
+
+        <span class="ciem-number">
+            02
+        </span>
+
+            <div>
+
+                <strong>
+                    Interaction
+                </strong>
+
+                <small>
+                    Gameplay behaviour
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="#evidence"
+           class="ciem-nav-item">
+
+<span class="ciem-number">
+    03
+</span>
+
+            <div>
+
+                <strong>
+                    Evidence
+                </strong>
+
+                <small>
+                    Observable learning evidence
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="#interpretation"
+           class="ciem-nav-item">
+
+<span class="ciem-number">
+    04
+</span>
+
+            <div>
+
+                <strong>
+                    Interpretation
+                </strong>
+
+                <small>
+                    Meaning of the evidence
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="#decision"
+           class="ciem-nav-item">
+
+            <span class="ciem-number">
+                05
+            </span>
+
+            <div>
+
+                <strong>
+                    Educational Decision
+                </strong>
+
+                <small>
+                    Adaptive next steps
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="#journey"
+           class="ciem-nav-item">
+
+<span class="ciem-number">
+    06
+</span>
+
+            <div>
+
+                <strong>
+                    Learning Journey
+                </strong>
+
+                <small>
+                    Progress over time
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="#billy"
+           class="ciem-nav-item disabled">
+
+<span class="ciem-number">
+    07
+</span>
+
+            <div>
+
+                <strong>
+                    Billy AI
+                </strong>
+
+                <small>
+                    Coming next
+                </small>
+
+            </div>
+
+        </a>
+
+    </section>
+
+    <section
+            class="learner-record-foundation"
+            id="interaction">
+
+        <div class="record-foundation-heading">
+
+            <div>
+
+                <p class="section-label">
+                    Learning Record
+                </p>
+
+                <h2>
+                    Recent mission attempts
+                </h2>
+
+                <p>
+                    This activity history will provide the interaction
+                    evidence used by the CIEM learner page.
+                </p>
+
+            </div>
+
+            <span>
+                    {{ recent_attempts|length }} Recent
+                </span>
+
+        </div>
+
+        <div class="profile-attempt-list">
+
+            {% for attempt in recent_attempts %}
+
+            <article class="profile-attempt-card">
+
+                <div class="attempt-result-icon">
+
+                    {% if attempt.success %}
+                    ✓
+                    {% else %}
+                    ↻
+                    {% endif %}
+
+                </div>
+
+                <div class="attempt-main">
+
+                    <strong>
+                        Stage {{ attempt.stage }}
+                    </strong>
+
+                    <span>
+                                {{ attempt.date_played|date:"d M Y, H:i" }}
+                            </span>
+
+                </div>
+
+                <div class="attempt-result">
+
+                    {% if attempt.success %}
+
+                    <span class="attempt-success">
+                                    Successful
+                                </span>
+
+                    {% else %}
+
+                    <span class="attempt-retry">
+                                    Needs Retry
+                                </span>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="profile-empty-state">
+
+                <h3>
+                    No attempts recorded
+                </h3>
+
+                <p>
+                    Gameplay evidence will appear here after this
+                    learner completes a Find Home mission.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section
+            class="ciem-evidence-section"
+            id="evidence">
+
+        <div class="education-layout">
+
+            <div class="education-image">
+
+                <img
+                        src="{% static 'find_home/images/storyset/classroom_05.svg' %}"
+                        alt="Recorded Observation">
+
+            </div>
+
+            <div class="education-text">
+
+                <p class="section-label">
+
+                    Recorded Observation
+
+                </p>
+
+                <h2>
+
+                    What happened during learning?
+
+                </h2>
+
+                <p>
+
+                    These observations are generated from the learner's recorded gameplay
+                    and describe exactly what was seen during the activity.
+
+                </p>
+
+                <div class="education-callouts">
+
+                    {% for observation in evidence.observations %}
+
+                    <article class="education-card">
+
+                        {{ observation }}
+
+                    </article>
+
+                    {% empty %}
+
+                    <article class="education-card">
+
+                        No observations have been recorded yet.
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section
+            class="educational-interpretation-section"
+            id="interpretation">
+
+        <div class="record-section reverse">
+
+            <div class="record-content">
+
+                <p class="section-label">
+
+                    Educational Interpretation
+
+                </p>
+
+                <h2>
+
+                    What the Evidence Means
+
+                </h2>
+
+                <p>
+
+                    Billy converts recorded observations into educational understanding.
+                    These insights help explain why the learner behaved this way.
+
+                </p>
+
+                <div class="record-body">
+
+                    {% for interpretation in interpretations %}
+
+                    <article class="education-card">
+
+                        <strong>
+
+                            {{ interpretation.title }}
+
+                        </strong>
+
+                        <br><br>
+
+                        {{ interpretation.summary }}
+
+                    </article>
+
+                    {% empty %}
+
+                    <article class="education-card">
+
+                        More gameplay evidence is required before educational
+                        interpretations can be generated.
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="record-image">
+
+                <img
+
+                        src="{% static 'find_home/images/storyset/classroom_06.svg' %}"
+
+                        alt="Educational Interpretation">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section
+            class="learner-record-foundation"
+            id="decision">
+
+        <div class="record-section">
+
+            <div class="record-image">
+
+                <img
+                        src="{% static 'find_home/images/storyset/classroom_07.svg' %}"
+                        alt="Adaptive Teaching Decision">
+
+            </div>
+
+            <div class="record-content">
+
+                <p class="section-label">
+
+                    Adaptive Teaching Decision
+
+                </p>
+
+                <h2>
+
+                    Billy's Teaching Guidance
+
+                </h2>
+
+                <p>
+
+                    Based on the learner's recorded evidence and educational
+                    interpretation, Billy recommends the following next teaching step.
+
+                </p>
+
+                <div class="record-body">
+
+                    <article class="education-card">
+
+                        <strong>
+                            Current Readiness
+                        </strong>
+
+                        <br><br>
+
+                        {{ adaptive_intelligence.current_state }}
+
+                    </article>
+
+                    <article class="education-card">
+
+                        <strong>
+                            What Billy Noticed
+                        </strong>
+
+                        <br><br>
+
+                        {{ adaptive_intelligence.why }}
+
+                    </article>
+
+                    <article class="education-card">
+
+                        <strong>
+                            Suggested Learning Experience
+                        </strong>
+
+                        <br><br>
+
+                        {{ adaptive_intelligence.recommended_activity }}
+
+                    </article>
+
+                    <article class="education-card teaching-plan-card">
+
+                        <strong>
+
+                            Today's Teaching Plan
+
+                        </strong>
+
+                        <br><br>
+
+                        <strong>
+
+                            Today's Mission
+
+                        </strong>
+
+                        <br>
+
+                        {{ teaching_plan.mission }}
+
+                        <br><br>
+
+                        <strong>
+
+                            Learning Goal
+
+                        </strong>
+
+                        <br>
+
+                        {{ teaching_plan.objective }}
+
+                        <br><br>
+
+                        <strong>
+
+                            Activity
+
+                        </strong>
+
+                        <br>
+
+                        {{ teaching_plan.activity }}
+
+                        <br><br>
+
+                        <strong>
+
+                            Teacher Prompt
+
+                        </strong>
+
+                        <br>
+
+                        {{ teaching_plan.teacher_prompt }}
+
+                        <br><br>
+
+                        <strong>
+
+                            Look For
+
+                        </strong>
+
+                        <br>
+
+                        {{ teaching_plan.success_indicator }}
+
+                    </article>
+
+
+                    <article class="education-card">
+
+                        <strong>
+                            Success to Look For
+                        </strong>
+
+                        <br><br>
+
+                        {{ adaptive_intelligence.expected_outcome }}
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section
+            class="learning-journey-section"
+            id="journey">
+
+        <div class="record-foundation-heading">
+
+            <div>
+
+                <p class="section-label">
+                    Learning Journey
+                </p>
+
+                <h2>
+                    Educational Progression
+                </h2>
+
+                <p>
+                    This journey highlights meaningful educational milestones
+                    derived from the learner’s gameplay evidence, interpretations,
+                    and current learning state.
+                </p>
+
+            </div>
+
+            <span class="journey-milestone-count">
+            {{ learning_journey|length }} Milestones
+        </span>
+
+        </div>
+
+        <div class="learning-journey-timeline">
+
+            {% for milestone in learning_journey %}
+
+            <article class="journey-milestone journey-{{ milestone.milestone_type }}">
+
+                <div class="journey-marker">
+
+                <span>
+                    {{ forloop.counter }}
+                </span>
+
+                </div>
+
+                <div class="journey-milestone-content">
+
+                    <div class="journey-milestone-meta">
+
+                    <span class="journey-milestone-type">
+                        {{ milestone.milestone_type|title }}
+                    </span>
+
+                        <time>
+                            {{ milestone.date }}
+                        </time>
+
+                    </div>
+
+                    <h3>
+                        {{ milestone.title }}
+                    </h3>
+
+                    <p>
+                        {{ milestone.description }}
+                    </p>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <article class="journey-empty-state">
+
+                <h3>
+                    The learning journey is ready to begin
+                </h3>
+
+                <p>
+                    Meaningful milestones will be added as the learner interacts
+                    with Find Home and progresses through learning states.
+                </p>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="journey-context-note">
+
+            <div class="journey-context-icon">
+                ↗
+            </div>
+
+            <div>
+
+                <strong>
+                    Progress, not grades
+                </strong>
+
+                <p>
+                    The Learning Journey describes how the learner is developing.
+                    It does not rank the learner or reduce progress to a single score.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

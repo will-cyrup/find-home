@@ -1,0 +1,232 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Find Home | Stage 3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'find_home/css/game.css' %}?v=22">
+  <link rel="stylesheet" href="{% static 'find_home/css/game2.css' %}?v=22">
+  <link rel="stylesheet" href="{% static 'find_home/css/game3.css' %}?v=22">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Computational Thinking Adventure</p>
+      <h1>Find Home</h1>
+    </div>
+
+    <nav class="top-actions">
+      <span class="player-pill">
+        {% if profile.avatar_type == "girl" %}👧{% else %}👦{% endif %}
+        {{ profile.display_name|default:request.user.username }}
+      </span>
+      <a href="{% url 'learner_profile' %}">My Profile</a>
+      <a href="{% url 'game' %}">Stage 1</a>
+      <a href="{% url 'game2' %}">Stage 2</a>
+      <a href="{% url 'leaderboard' %}">Leaderboard</a>
+      <a href="{% url 'teacher_dashboard' %}">Dashboard</a>
+      <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+    </nav>
+  </header>
+
+  <section class="stage-banner stage-three-banner">
+    <div>
+      <span class="stage-chip">Stage 3</span>
+      <h2>Help {{ profile.display_name|default:"your explorer" }} reach home in exactly 6 moves.</h2>
+      <p>This is the precision challenge. Build, test, debug, and make the plan exact.</p>
+    </div>
+
+    <div class="skill-cards">
+      <span>🎯 Exact Moves</span>
+      <span>🧩 Debugging</span>
+      <span>🧠 Advanced Planning</span>
+    </div>
+  </section>
+
+  <main class="game-layout">
+
+    <section class="board-card">
+      <div class="board-header">
+        <div>
+          <p class="section-label">Final Learning Grid</p>
+          <h3 id="challengeTitle">Purple Exact Path Challenge</h3>
+        </div>
+
+        <div class="status-badge" id="statusBadge">Ready</div>
+      </div>
+
+      <div class="learner-mini-profile">
+        <div class="game-avatar-preview">
+          {% if profile.avatar_type == "girl" %}👧{% else %}👦{% endif %}
+        </div>
+
+        <div>
+          <p class="mini-label">Explorer</p>
+          <strong>{{ profile.display_name|default:request.user.username }}</strong>
+        </div>
+
+        <div>
+          <p class="mini-label">Stage</p>
+          <strong>Exact Path</strong>
+        </div>
+
+        <div>
+          <p class="mini-label">Stars</p>
+          <strong>⭐ {{ profile.total_stars|default:0 }}</strong>
+        </div>
+      </div>
+
+      <div class="challenge-strip">
+        <span>🏠 Home: <strong id="homeLabel">Purple Home</strong></span>
+        <span>🎯 Required: <strong id="moveLimit">6</strong> moves exactly</span>
+      </div>
+
+      <div class="grid-wrap">
+        <div
+          class="grid"
+          id="grid"
+          data-avatar-type="{{ profile.avatar_type|default:'boy' }}"
+          data-skin-tone="{{ profile.skin_tone|default:'tone_2' }}"
+          data-player-name="{{ profile.display_name|default:request.user.username }}"
+        ></div>
+      </div>
+
+      <div class="board-footer">
+        <div>
+          <span class="mini-label">Goal</span>
+          <strong>Exact path</strong>
+        </div>
+
+        <div>
+          <span class="mini-label">Moves</span>
+          <strong id="moveCount">0</strong>
+        </div>
+
+        <div>
+          <span class="mini-label">Time</span>
+          <strong id="timer">00:00</strong>
+        </div>
+      </div>
+    </section>
+
+    <aside class="control-card">
+
+      <div class="control-header">
+        <div>
+          <p class="section-label">Command Builder</p>
+          <h3>Build an exact plan</h3>
+        </div>
+      </div>
+
+      <div class="friendly-helper">
+        <div class="helper-avatar">🎯</div>
+        <div>
+          <strong>Make the plan exact.</strong>
+          <p>Your explorer must reach home using exactly six commands.</p>
+        </div>
+      </div>
+
+      <div class="palette stage-palette">
+        <span class="palette-title">Select challenge colour</span>
+
+        <button class="chip active" data-color="#6c53d6" data-challenge="purple" title="Purple" data-say="Purple exact path"></button>
+        <button class="chip" data-color="#3a8dff" data-challenge="blue" title="Blue" data-say="Blue exact path"></button>
+        <button class="chip" data-color="#27ae60" data-challenge="green" title="Green" data-say="Green exact path"></button>
+        <button class="chip" data-color="#ff69b4" data-challenge="pink" title="Pink" data-say="Pink exact path"></button>
+      </div>
+
+      <div class="legend-card">
+        <div><span class="legend-block obstacle"></span> Obstacle</div>
+        <div><span class="legend-block booster"></span> Booster</div>
+        <div><span class="legend-block path"></span> Path Taken</div>
+      </div>
+
+      <div class="command-grid">
+        <button id="btnForward" class="command-btn primary-action" data-say="Move forward">
+          <span class="btn-icon">⬆️</span>
+          <span class="btn-text">Forward</span>
+        </button>
+
+        <button id="btnLeft" class="command-btn" data-say="Turn left">
+          <span class="btn-icon">↩️</span>
+          <span class="btn-text">Turn Left</span>
+        </button>
+
+        <button id="btnRight" class="command-btn" data-say="Turn right">
+          <span class="btn-icon">↪️</span>
+          <span class="btn-text">Turn Right</span>
+        </button>
+
+        <button id="btnUndo" class="command-btn soft" data-say="Undo last move">
+          <span class="btn-icon">↶</span>
+          <span class="btn-text">Undo</span>
+        </button>
+
+        <button id="btnRun" class="command-btn run" data-say="Run my plan">
+          <span class="btn-icon">🚀</span>
+          <span class="btn-text">Run My Plan</span>
+        </button>
+
+        <button id="btnReset" class="command-btn soft" data-say="Reset plan">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-text">Reset</span>
+        </button>
+      </div>
+
+      <div class="sequence-panel">
+        <div class="sequence-title">
+          <span>My Exact Plan</span>
+          <small>Must be exactly 6 moves</small>
+        </div>
+
+        <div class="sequence-box" id="sequenceBox">
+          <span id="movesList" class="empty-sequence">No commands yet</span>
+        </div>
+      </div>
+
+      <div class="feedback-card" id="feedbackCard">
+        <span class="feedback-icon">💡</span>
+        <p>Stage 3 needs careful thinking. Build exactly six commands to help your explorer reach home.</p>
+      </div>
+
+    </aside>
+
+  </main>
+
+</div>
+
+<div class="modal hidden" id="winModal">
+  <div class="modal-content">
+    <div class="modal-icon">🏆</div>
+    <h2 id="winMessage">Fantastic! Stage 3 Complete!</h2>
+    <p id="winDetails">You completed the final exact path challenge.</p>
+
+    <div class="modal-actions">
+      <a href="{% url 'game3' %}" class="modal-link primary">Replay Stage 3</a>
+      <a href="{% url 'teacher_dashboard' %}" class="modal-link secondary">View Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.CYRUP_STAGE = 3;
+  window.CYRUP_PLAYER = "{{ profile.display_name|default:request.user.username|escapejs }}";
+
+  window.FIND_HOME_PROFILE = {
+    name: "{{ profile.display_name|default:request.user.username|escapejs }}",
+    avatarType: "{{ profile.avatar_type|default:'boy'|escapejs }}",
+    skinTone: "{{ profile.skin_tone|default:'tone_2'|escapejs }}",
+    totalStars: "{{ profile.total_stars|default:0 }}"
+  };
+</script>
+
+<script src="{% static 'find_home/js/game3.js' %}?v=22"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+# ============================================
+# FIND HOME — GIT EXCLUSIONS
+# ============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+find_env/
+venv/
+env/
+.venv/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+*.env
+
+# API / secret files
+secrets.json
+credentials.json
+*.pem
+*.key
+
+# Django local database
+db.sqlite3
+db.sqlite3-journal
+
+# Django / Python runtime
+*.log
+*.pot
+*.pyc
+
+# Static collection output
+staticfiles/
+
+# Test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+
+# Node if introduced later
+node_modules/
+
+# Local generated/cache data
+.cache/

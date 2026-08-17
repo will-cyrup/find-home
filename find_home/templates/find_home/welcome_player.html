@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Explorer Ready | Find Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/welcome_player.css' %}?v=27">
+    <script defer src="{% static 'find_home/js/welcome_player.js' %}?v=27"></script>
+</head>
+<body>
+<main class="ready-screen">
+    <div class="world-bg" aria-hidden="true"></div>
+    <div class="ready-decor decor-one" aria-hidden="true"></div>
+    <div class="ready-decor decor-two" aria-hidden="true"></div>
+    <div class="ready-decor decor-three" aria-hidden="true"></div>
+    <section class="ready-card">
+        <section class="ready-hero">
+            <a href="{% url 'home' %}" class="brand-area" aria-label="Find Home Home">
+                <img src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}" alt="" class="brand-house">
+                <div class="brand-text">
+                    <strong>Find <span>Home</span></strong>
+                    <small>Coding through play</small>
+                </div>
+            </a>
+            <div class="hero-copy">
+                <span class="ready-badge">🎉 Explorer Ready</span>
+                <h1>Hello <span>{{ active_player.name }}</span>!</h1>
+                <p>Your Find Home explorer is ready to think, move, debug, collect stars, and start the journey home.</p>
+            </div>
+            <div class="ready-actions">
+                <a href="{% url 'adventure_map' %}" class="start-btn" id="startAdventureBtn">Start Adventure <span>▶</span></a>
+                <a href="{% url 'learner_profile' %}" class="profile-btn">View Profile</a>
+            </div>
+        </section>
+        <section class="character-panel">
+            <div class="character-glow" aria-hidden="true"></div>
+            <div class="billy-bubble" id="billySpeech">
+                <strong>Billy says:</strong>
+                <span>Great job, {{ active_player.name }}! I’ll help when the path gets tricky.</span>
+            </div>
+            {% if active_player.avatar_type == "boy" %}
+                <img src="{% static 'find_home/img/characters/explorer_boy.png' %}" alt="{{ active_player.name }}" class="player-avatar">
+            {% else %}
+                <img src="{% static 'find_home/img/characters/explorer_girl.png' %}" alt="{{ active_player.name }}" class="player-avatar">
+            {% endif %}
+            <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy the Dog" class="billy-img">
+        </section>
+        <aside class="status-panel">
+            <article class="status-card purple-card"><span>🚩</span><small>Current Level</small><strong>{{ active_player.current_level }}</strong></article>
+            <article class="status-card yellow-card"><span>⭐</span><small>Total Stars</small><strong>{{ active_player.total_stars }}</strong></article>
+            <article class="status-card blue-card"><span>🗺️</span><small>Next Step</small><strong>Map</strong></article>
+        </aside>
+        <footer class="ready-footer">
+            <div class="footer-note">
+                <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy">
+                <div><strong>Every small step is a big win.</strong><span>Plan, test, debug, and try again.</span></div>
+            </div>
+            <div class="footer-stars" aria-hidden="true">⭐ ⭐ ⭐</div>
+        </footer>
+    </section>
+</main>
+</body>
+</html>
+

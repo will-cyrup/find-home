@@ -1,0 +1,269 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Find Home | Adventure Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/adventure_map.css' %}?v=25">
+    <script defer src="{% static 'find_home/js/adventure_map.js' %}?v=25"></script>
+</head>
+
+<body>
+
+<main class="map-screen">
+
+    <div class="world-bg" aria-hidden="true"></div>
+    <div class="map-decor decor-one" aria-hidden="true"></div>
+    <div class="map-decor decor-two" aria-hidden="true"></div>
+    <div class="map-decor decor-three" aria-hidden="true"></div>
+
+    <section class="map-card">
+
+        <header class="map-topbar">
+
+            <a href="{% url 'home' %}" class="brand-area" aria-label="Find Home Home">
+                <img
+                    src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}"
+                    alt=""
+                    class="brand-house"
+                >
+
+                <div class="brand-text">
+                    <strong>Find <span>Home</span></strong>
+                    <small>Coding through play</small>
+                </div>
+            </a>
+
+            <nav class="nav-actions" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'adventure_map' %}" class="active-link">Adventure Map</a>
+                <a href="{% url 'learner_profile' %}">My Profile</a>
+                <a href="{% url 'leaderboard' %}">Achievements</a>
+                <a href="{% url 'leaderboard' %}">Leaderboard</a>
+            </nav>
+
+            <div class="top-pills">
+                <div class="language-pill">
+                    <span>🇬🇧</span>
+                    <strong>English</strong>
+                </div>
+
+                <div class="learner-pill">
+                    {% if active_player.avatar_type == "boy" %}
+                        <img src="{% static 'find_home/img/characters/explorer_boy.png' %}" alt="Explorer avatar">
+                    {% else %}
+                        <img src="{% static 'find_home/img/characters/explorer_girl.png' %}" alt="Explorer avatar">
+                    {% endif %}
+
+                    <div>
+                        <strong>{{ active_player.name }}</strong>
+                        <small>Level {{ active_player.current_level }}</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="map-world">
+
+            <div class="text-mist" aria-hidden="true"></div>
+
+            <section class="map-intro">
+                <span class="world-chip">🌍 World 1</span>
+                <h1>Your <span>Adventure Map</span></h1>
+                <p>
+                    Follow the path, solve fun coding challenges,
+                    and help find the way home!
+                    <strong>⭐</strong>
+                </p>
+            </section>
+
+            <section class="level-summary">
+                <div class="level-copy">
+                    <span>Level 1</span>
+                    <h2>My Journey Home</h2>
+                    <p>Complete all 3 stages to finish Level 1 and earn your first big achievement!</p>
+                </div>
+
+                <div class="summary-card purple-summary">
+                    <strong>⭐</strong>
+                    <span>Stars Collected</span>
+                    <b>0 / 30</b>
+                </div>
+
+                <div class="summary-card green-summary">
+                    <strong>🛡️</strong>
+                    <span>Level Progress</span>
+                    <b>0%</b>
+                    <em><i></i></em>
+                </div>
+            </section>
+
+            <aside class="billy-panel">
+                <div class="billy-speech" id="billySpeech">
+                    <strong>Hi Explorer!</strong>
+                    <span>Let’s plan our journey! We’ll go step by step and help me find my way home.</span>
+                </div>
+
+                {% if profile.avatar_type == "boy" %}
+                    <img
+                        src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                        alt="Explorer Boy"
+                        class="map-explorer"
+                    >
+                {% else %}
+                    <img
+                        src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                        alt="Explorer Girl"
+                        class="map-explorer"
+                    >
+                {% endif %}
+
+                <img
+                    src="{% static 'find_home/img/characters/billy.png' %}"
+                    alt="Billy the Dog"
+                    class="map-billy"
+                >
+            </aside>
+
+            <div class="path-dots" aria-hidden="true">
+                <span class="dot dot-1"></span>
+                <span class="dot dot-2"></span>
+                <span class="dot dot-3"></span>
+                <span class="dot dot-4"></span>
+                <span class="dot dot-5"></span>
+                <span class="dot dot-6"></span>
+                <span class="dot dot-7"></span>
+                <span class="dot dot-8"></span>
+                <span class="dot dot-9"></span>
+                <span class="dot dot-10"></span>
+                <span class="dot dot-11"></span>
+                <span class="dot dot-12"></span>
+            </div>
+
+            <article class="stage-node stage-one active-stage">
+                <div class="stage-sparkle sparkle-a">✦</div>
+                <div class="stage-sparkle sparkle-b">✦</div>
+
+                <div class="stage-badge">Stage 1</div>
+
+                <div class="stage-circle">
+                    <img
+                        src="{% static 'find_home/img/game_assets/stage_1/buildings/school.png' %}"
+                        alt="School"
+                    >
+                </div>
+
+                <div class="stage-name">School → Home</div>
+
+                <p>Learn the basics of planning your path.</p>
+
+                <a href="{% url 'game' %}" class="stage-start">
+                    Start Stage <span>▶</span>
+                </a>
+
+                <div class="stage-stars">
+                    <span>☆</span>
+                    <span>☆</span>
+                    <span>☆</span>
+                </div>
+            </article>
+
+            <article class="stage-node stage-two locked-stage">
+                <div class="stage-badge purple-badge">Stage 2</div>
+
+                <div class="stage-circle">
+                    <img
+                        src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}"
+                        alt="Home"
+                    >
+                    <div class="lock-bubble">🔒</div>
+                </div>
+
+                <div class="stage-name">Home → Playground</div>
+
+                <p>Explore new paths and avoid obstacles.</p>
+
+                <div class="stage-stars">
+                    <span>☆</span>
+                    <span>☆</span>
+                    <span>☆</span>
+                </div>
+            </article>
+
+            <article class="stage-node stage-three locked-stage">
+                <div class="stage-badge purple-badge">Stage 3</div>
+
+                <div class="stage-circle playground-circle">
+                    <img
+                        src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}"
+                        alt="Playground placeholder"
+                    >
+                    <div class="lock-bubble">🔒</div>
+                </div>
+
+                <div class="stage-name">Playground → Library</div>
+
+                <p>Plan smarter routes and collect all the stars!</p>
+
+                <div class="stage-stars">
+                    <span>☆</span>
+                    <span>☆</span>
+                    <span>☆</span>
+                </div>
+            </article>
+
+            <section class="learn-panel">
+                <h2>What You’ll Learn</h2>
+
+                <div class="learn-items">
+                    <div class="learn-item">
+                        <span class="blue-icon">↑</span>
+                        <strong>Move Forward</strong>
+                    </div>
+
+                    <div class="learn-item">
+                        <span class="green-icon">↶</span>
+                        <strong>Turn Left</strong>
+                    </div>
+
+                    <div class="learn-item">
+                        <span class="orange-icon">↷</span>
+                        <strong>Turn Right</strong>
+                    </div>
+
+                    <div class="learn-item">
+                        <span class="yellow-icon">☑</span>
+                        <strong>Plan & Solve</strong>
+                    </div>
+
+                    <div class="learn-item">
+                        <span class="purple-icon">🐞</span>
+                        <strong>Debug Mistakes</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="motivation-panel">
+                <div class="medal-icon">⭐</div>
+
+                <div>
+                    <h2>Billy says: Every small step is a big win!</h2>
+                    <p>Keep learning, keep exploring, and you’ll help me get home!</p>
+                </div>
+
+                <div class="sparkles">✦ ✨</div>
+            </section>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="{% static 'find_home/js/find_home_audio.js' %}?v=1"></script>
+</body>
+</html>

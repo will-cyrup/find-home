@@ -1,0 +1,134 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Login | Find Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/login.css' %}?v=24">
+    <script defer src="{% static 'find_home/js/login.js' %}?v=24"></script>
+</head>
+
+<body>
+
+<main class="login-screen">
+
+    <div class="login-decor decor-one" aria-hidden="true"></div>
+    <div class="login-decor decor-two" aria-hidden="true"></div>
+    <div class="login-decor decor-three" aria-hidden="true"></div>
+    <div class="magic-stars" aria-hidden="true">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+    </div>
+
+    <section class="login-card">
+
+        <section class="login-brand-panel">
+
+            <a href="{% url 'welcome' %}" class="brand-area" aria-label="Cyrup Find Home">
+                <img
+                    src="{% static 'find_home/img/branding/cyrup_logo_black.png' %}"
+                    alt="Cyrup Logo"
+                    class="cyrup-logo"
+                >
+
+                <div class="brand-title">
+                    <strong>Find <span>Home</span></strong>
+                    <small>Coding through play</small>
+                </div>
+            </a>
+
+            <div class="character-stage">
+
+                <div class="character-glow" aria-hidden="true"></div>
+
+                <div class="billy-bubble" id="billySpeech">
+                    <strong>Welcome back!</strong>
+                    <span>Let’s continue your adventure.</span>
+                </div>
+
+                <img
+                    src="{% static 'find_home/img/characters/billy.png' %}"
+                    alt="Billy the Dog"
+                    class="billy-img"
+                >
+
+                <div class="mini-world-card">
+                    <span>⭐</span>
+                    <div>
+                        <strong>Level 1</strong>
+                        <small>My Journey Home</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="brand-note">
+                <strong>No One Will Be Left Behind.</strong>
+                <span>Every child can learn, play, and grow with confidence.</span>
+            </div>
+
+        </section>
+
+        <section class="login-form-panel">
+
+            <div class="form-header">
+                <span class="form-badge">🐶 Billy is ready</span>
+
+                <h1>Welcome Back</h1>
+
+                <p>
+                    Log in to continue helping your explorer find home.
+                </p>
+            </div>
+
+            <form method="post" class="auth-form" id="loginForm">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="field-error">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn-primary" id="loginButton">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">Continue Adventure</span>
+                </button>
+            </form>
+
+            <div class="login-links">
+                <p class="switch-link">
+                    New Explorer?
+                    <a href="{% url 'register' %}">Create your own adventure</a>
+                </p>
+
+                <a href="{% url 'home' %}" class="back-link">
+                    🏠 Return Home
+                </a>
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>

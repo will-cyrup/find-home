@@ -1,0 +1,921 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Stage 1 | Find Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/game.css' %}?v=205">
+    <!-- Find Home critical gameplay assets -->
+
+    {% if active_player.avatar_type == "boy" %}
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/characters/explorer_boy.png' %}"
+    >
+    {% else %}
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/characters/explorer_girl.png' %}"
+    >
+    {% endif %}
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/characters/billy.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/terrain/grass_tile.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/terrain/path_tile.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/terrain/water_tile.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/effects/footprints_two_blue.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/objects/bridge.png' %}"
+    >
+
+    <link
+            rel="preload"
+            as="image"
+            href="{% static 'find_home/img/game_assets/stage_1/objects/bridge_cross.png' %}"
+    >
+    <script defer src="{% static 'find_home/js/game.js' %}?v=212"></script>
+</head>
+
+<body>
+
+<main class="stage-screen">
+
+    <header class="stage-topbar">
+        <a href="{% url 'home' %}" class="brand-lockup" aria-label="Find Home Home">
+            <img src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}" alt="" class="brand-icon">
+            <div>
+                <small>Journey 1: From School</small>
+                <strong>Find <span>Home</span></strong>
+            </div>
+        </a>
+
+        <div class="journey-pill">⭐ Stage 1 · Level {{ active_player.current_level }}</div>
+
+        <strong class="journey-title">The First Journey Home</strong>
+
+        <section class="hud-stats" aria-label="Stage statistics">
+            <article>
+    <span>
+        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+             alt="Cyrup Coin"
+             class="hud-coin-icon">
+    </span>
+                <div>
+                    <small>Cyrup Coins</small>
+                    <strong id="coinCounter">0</strong>
+                </div>
+            </article>
+            <article><span>👣</span>
+                <div><small>Moves</small><strong id="movesCount">0</strong></div>
+            </article>
+            <article><span>🚩</span>
+                <small>Destination</small><strong id="destinationCount">1/5</strong>
+            </article>
+        </section>
+
+        <section class="learner-card" aria-label="Current learner">
+            {% if active_player.avatar_type == "boy" %}
+            <img src="{% static 'find_home/img/characters/explorer_boy.png' %}" alt="{{ active_player.name }}">
+            {% else %}
+            <img src="{% static 'find_home/img/characters/explorer_girl.png' %}" alt="{{ active_player.name }}">
+            {% endif %}
+            <div><small>Learner</small><strong>{{ active_player.name }}</strong></div>
+            <button type="button" class="gear-btn" aria-label="Open menu">☰</button>
+        </section>
+    </header>
+
+    <section class="stage-layout">
+
+        <aside class="left-panel">
+            <article class="mission-card panel-card">
+                <div class="panel-title"><span>🎯</span>
+                    <h2>Mission</h2></div>
+                <div class="mission-body">
+                    <h3>Let’s Get Home!</h3>
+                    <p>Help {{ active_player.name }} build a short puzzle plan from school to home.</p>
+
+                    <div class="route-box">
+                        <div><span>🏫</span><strong>School</strong></div>
+                        <b>→</b>
+                        <div><span>🏠</span><strong>Home</strong></div>
+                    </div>
+
+                    <div class="difficulty-box">
+                        <strong>Difficulty</strong>
+                        <span>⭐ ☆ ☆</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="billy-card panel-card">
+                <div class="panel-title billy-title">
+                    <span>🐶</span>
+                    <h2>Billy Says</h2>
+                    <button type="button" class="sound-dot" aria-label="Billy sound">🔊</button>
+                </div>
+                <div class="billy-wrap">
+                    <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy the Dog">
+                    <div class="billy-speech" id="billySpeech">
+                        <strong>Great!</strong>
+                        <span>Pick puzzle pieces to build your plan.</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="progress-card panel-card">
+                <div class="panel-title"><span>📊</span>
+                    <h2>Progress</h2></div>
+                <div class="progress-body">
+                    <div class="progress-row"><span>Blocks Used</span><strong><b id="blocksUsed">0</b> / 10</strong>
+                    </div>
+                    <div class="progress-track"><i id="blocksProgress"></i></div>
+                    <div class="progress-row"><span>Goal</span><strong>Reach Home</strong></div>
+                </div>
+            </article>
+        </aside>
+
+        <section class="game-world-card">
+            <div class="world-sign">
+                <span id="missionPanelLabel">TODAY'S MISSION</span>
+                <h3 id="missionPanelTitle">Go Home</h3>
+                <p id="missionPanelText">School is over. Let’s walk home together.</p>
+            </div>
+            <div class="world-sky-layer" aria-hidden="true">
+
+                <img src="{% static 'find_home/img/game_assets/stage_1/effects/cloud_01.png' %}"
+                     class="cloud cloud-one" alt="">
+
+                <img src="{% static 'find_home/img/game_assets/stage_1/effects/cloud_02.png' %}"
+                     class="cloud cloud-two" alt="">
+
+                <img src="{% static 'find_home/img/game_assets/stage_1/effects/cloud_03.png' %}"
+                     class="cloud cloud-three" alt="">
+
+                <img src="{% static 'find_home/img/game_assets/stage_1/effects/cloud_04.png' %}"
+                     class="cloud cloud-four" alt="">
+
+                <img src="{% static 'find_home/img/game_assets/stage_1/effects/cloud_01.png' %}"
+                     class="cloud cloud-five" alt="">
+
+            </div>
+
+            <div
+                    class="vision-status vision-status-connecting"
+                    id="visionStatus"
+                    role="status"
+                    aria-live="polite"
+            >
+                <span class="vision-status-dot"></span>
+
+                <div>
+                    <strong id="visionStatusTitle">Vision Coding</strong>
+                    <small id="visionStatusText">Connecting to camera…</small>
+                </div>
+            </div>
+
+            <div
+                    class="starting-direction-panel hidden"
+                    id="startingDirectionPanel"
+                    role="dialog"
+                    aria-labelledby="startingDirectionTitle"
+            >
+                <div class="starting-direction-card">
+                    <span class="starting-direction-sparkle">✨</span>
+
+                    <strong id="startingDirectionTitle">
+                        Which way should we face?
+                    </strong>
+
+                    <small>
+                        Choose the explorer’s starting direction.
+                    </small>
+
+                    <div
+                            class="starting-direction-options"
+                            id="startingDirectionOptions"
+                    ></div>
+                </div>
+            </div>
+
+            <div class="run-preview-ribbon hidden" id="runPreviewRibbon"></div>
+            <div class="mission-complete-panel hidden" id="missionCompletePanel">
+                <h3 id="missionCompleteTitle">Great job!</h3>
+                <p id="missionCompleteText">You reached the destination.</p>
+
+                <div class="mission-complete-actions">
+                    <button type="button" id="replayMissionBtn">↻ Replay</button>
+                    <button type="button" id="continueMissionBtn">Continue →</button>
+                </div>
+            </div>
+            <div class="billy-popup hidden" id="billyPopup">
+                <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy" class="billy-popup-img">
+
+                <div class="billy-popup-bubble" id="billyPopupBubble">
+                    Great job! Keep going.
+                </div>
+            </div>
+
+            <div class="journey-card">
+
+                <h3 class="journey-title">
+                    Journey
+                </h3>
+
+                <div class="journey-track">
+
+                    <div class="journey-stop completed" id="journey-school">
+                        <div class="journey-icon">🏫</div>
+                        <span>School</span>
+                    </div>
+
+                    <div class="journey-line"></div>
+
+                    <div class="journey-stop current" id="journey-home">
+                        <div class="journey-icon">🏠</div>
+                        <span>Home</span>
+                    </div>
+
+                    <div class="journey-line"></div>
+
+                    <div class="journey-stop" id="journey-grandma">
+                        <div class="journey-icon">🌼</div>
+                        <span>Grandma</span>
+                    </div>
+
+                    <div class="journey-line"></div>
+
+                    <div class="journey-stop" id="journey-bus">
+                        <div class="journey-icon">🚌</div>
+                        <span>Bus Stop</span>
+                    </div>
+
+                    <div class="journey-line"></div>
+
+                    <div class="journey-stop" id="journey-sarah">
+                        <div class="journey-icon">🏡</div>
+                        <span>Sarah</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="world-scroll-window" id="worldScrollWindow">
+                <section class="game-board" id="gameBoard" aria-label="Find Home world">
+
+                    <!-- ROW 0 -->
+                    <div class="tile grass deco-tree" style="--x:0; --y:0;"></div>
+                    <div class="tile grass" style="--x:1; --y:0;"></div>
+                    <div class="tile grass" style="--x:2; --y:0;"></div>
+                    <div class="tile path" style="--x:3; --y:0;"></div>
+                    <div class="tile path" style="--x:4; --y:0;"></div>
+                    <div class="tile grass deco-flower" style="--x:5; --y:0;"></div>
+                    <div class="tile grass" style="--x:6; --y:0;"></div>
+                    <div class="tile grass" style="--x:7; --y:0;"></div>
+                    <div class="tile grass deco-rock" style="--x:8; --y:0;"></div>
+                    <div class="tile grass" style="--x:9; --y:0;"></div>
+                    <div class="tile grass" style="--x:10; --y:0;"></div>
+                    <div class="tile grass" style="--x:11; --y:0;"></div>
+
+                    <!-- ROW 1 -->
+                    <div class="tile grass" style="--x:0; --y:1;"></div>
+                    <div class="tile grass" style="--x:1; --y:1;"></div>
+                    <div class="tile grass" style="--x:2; --y:1;"></div>
+                    <div class="tile path" style="--x:3; --y:1;"></div>
+                    <div class="tile path valid-path cyrup-coin"
+                         data-coin="true"
+                         data-collected="false"
+                         style="--x:4; --y:1;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+                             alt="Cyrup Coin">
+                    </div>
+                    <div class="tile path" style="--x:5; --y:1;"></div>
+                    <div class="tile grass" style="--x:6; --y:1;"></div>
+                    <div class="tile grass deco-tree" style="--x:7; --y:1;"></div>
+                    <div class="tile path" style="--x:8; --y:1;"></div>
+                    <div class="tile path" style="--x:9; --y:1;"></div>
+                    <div class="tile grass" style="--x:10; --y:1;"></div>
+                    <div class="tile grass" style="--x:11; --y:1;"></div>
+
+                    <!-- ROW 2: SCHOOL -->
+                    <div class="tile grass" style="--x:0; --y:2;"></div>
+                    <div class="tile grass" style="--x:1; --y:2;"></div>
+
+                    <div class="tile grass school-tile" style="--x:2; --y:2;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/buildings/school.png' %}" alt="School">
+                        <span class="place-label school-label">School</span>
+                    </div>
+
+                    <div class="tile path" style="--x:3; --y:2;"></div>
+                    <div class="tile grass" style="--x:4; --y:2;"></div>
+                    <div class="tile path valid-path" style="--x:5; --y:2;"></div>
+                    <div class="tile grass deco-bush" style="--x:6; --y:2;"></div>
+                    <div class="tile grass" style="--x:7; --y:2;"></div>
+                    <div class="tile path" style="--x:8; --y:2;"></div>
+                    <div class="tile grass" style="--x:9; --y:2;"></div>
+                    <div class="tile grass" style="--x:10; --y:2;"></div>
+                    <div class="tile grass deco-flower" style="--x:11; --y:2;"></div>
+
+                    <!-- ROW 3: EXPLORER TO HOME -->
+                    <div class="tile grass" style="--x:0; --y:3;"></div>
+                    <div class="tile grass deco-flower" style="--x:1; --y:3;"></div>
+
+                    <div class="tile path start-tile valid-path" style="--x:2; --y:3;" data-start="true">
+                        {% if active_player.avatar_type == "boy" %}
+                        <img src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                             alt="{{ active_player.name }}"
+                             class="player-token"
+                             id="playerToken">
+                        {% else %}
+                        <img src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                             alt="{{ active_player.name }}"
+                             class="player-token"
+                             id="playerToken">
+                        {% endif %}
+                        <span class="direction-badge" id="directionBadge">→</span>
+                    </div>
+
+                    <div class="tile path valid-path" style="--x:3; --y:3;"></div>
+                    <div class="tile path valid-path cyrup-coin"
+                         data-coin="true"
+                         data-collected="false"
+                         style="--x:4; --y:3;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+                             alt="Cyrup Coin">
+                    </div>
+
+                    <div class="tile grass home-tile" style="--x:5; --y:3;" data-goal="true">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}" alt="Home">
+                        <span class="place-label home-label">Home</span>
+                    </div>
+
+                    <div class="tile path" style="--x:6; --y:3;"></div>
+                    <div class="tile path" style="--x:7; --y:3;"></div>
+                    <div class="tile path" style="--x:8; --y:3;"></div>
+                    <div class="tile grass" style="--x:9; --y:3;"></div>
+                    <div class="tile grass deco-tree" style="--x:10; --y:3;"></div>
+                    <div class="tile grass" style="--x:11; --y:3;"></div>
+
+                    <!-- ROW 4 -->
+                    <div class="tile grass" style="--x:0; --y:4;"></div>
+                    <div class="tile path" style="--x:1; --y:4;"></div>
+                    <div class="tile path" style="--x:2; --y:4;"></div>
+                    <div class="tile path" style="--x:3; --y:4;"></div>
+                    <div class="tile grass deco-rock" style="--x:4; --y:4;"></div>
+                    <div class="tile path valid-path" style="--x:5; --y:4;"></div>
+                    <div class="tile path valid-path cyrup-coin"
+                         data-coin="true"
+                         data-collected="false"
+                         style="--x:6; --y:4;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+                             alt="Cyrup Coin">
+                    </div>
+                    <div class="tile path" style="--x:7; --y:4;"></div>
+                    <div class="tile grass" style="--x:8; --y:4;"></div>
+                    <div class="tile grass" style="--x:9; --y:4;"></div>
+                    <div class="tile grass" style="--x:10; --y:4;"></div>
+                    <div class="tile grass" style="--x:11; --y:4;"></div>
+
+                    <!-- ROW 5: BRIDGE -->
+                    <div class="tile grass deco-tree" style="--x:0; --y:5;"></div>
+                    <div class="tile path" style="--x:1; --y:5;"></div>
+                    <div class="tile grass" style="--x:2; --y:5;"></div>
+                    <div class="tile path" style="--x:3; --y:5;"></div>
+                    <div class="tile path" style="--x:4; --y:5;"></div>
+                    <div class="tile path valid-path" style="--x:5; --y:5;"></div>
+                    <div class="tile bridge bridge-horizontal valid-path"
+                         style="--x:6; --y:5;"></div>
+
+                    <div class="tile bridge bridge-horizontal bridge-cross valid-path"
+                         style="--x:7; --y:5;"></div>
+                    <div class="tile path valid-path" style="--x:8; --y:5;"></div>
+                    <div class="tile path" style="--x:9; --y:5;"></div>
+                    <div class="tile grass deco-flower" style="--x:10; --y:5;"></div>
+                    <div class="tile grass" style="--x:11; --y:5;"></div>
+
+                    <!-- ROW 6: GRANDMA -->
+                    <div class="tile grass" style="--x:0; --y:6;"></div>
+                    <div class="tile path" style="--x:1; --y:6;"></div>
+                    <div class="tile grass deco-bush" style="--x:2; --y:6;"></div>
+                    <div class="tile grass" style="--x:3; --y:6;"></div>
+                    <div class="tile path" style="--x:4; --y:6;"></div>
+                    <div class="tile grass" style="--x:5; --y:6;"></div>
+                    <div class="tile path valid-path" style="--x:6; --y:6;"></div>
+
+                    <div class="tile grass stage2-destination" style="--x:7; --y:6;" data-stage2-goal="true">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/buildings/grandma_garden.png' %}"
+                             alt="Grandma Garden"
+                             class="destination-img">
+                        <span class="place-label home-label">Grandma</span>
+                    </div>
+
+                    <div class="tile grass" style="--x:8; --y:6;"></div>
+                    <div class="tile path" style="--x:9; --y:6;"></div>
+                    <div class="tile path" style="--x:10; --y:6;"></div>
+                    <div class="tile grass" style="--x:11; --y:6;"></div>
+
+                    <!-- ROW 7: FILLED LOWER AREA SO THERE ARE NO GREEN PATCHES -->
+                    <div class="tile grass" style="--x:0; --y:7;"></div>
+                    <div class="tile grass" style="--x:1; --y:7;"></div>
+                    <div class="tile grass" style="--x:2; --y:7;"></div>
+                    <div class="tile grass deco-tree" style="--x:3; --y:7;"></div>
+                    <div class="tile path" style="--x:4; --y:7;"></div>
+                    <div class="tile path" style="--x:5; --y:7;"></div>
+                    <div class="tile path" style="--x:6; --y:7;"></div>
+                    <div class="tile path" style="--x:7; --y:7;"></div>
+                    <div class="tile grass" style="--x:8; --y:7;"></div>
+                    <div class="tile grass" style="--x:9; --y:7;"></div>
+                    <div class="tile grass deco-rock" style="--x:10; --y:7;"></div>
+                    <div class="tile grass" style="--x:11; --y:7;"></div>
+
+                    <!-- ROW 8: PATH TO BUS STOP -->
+                    <div class="tile grass" style="--x:0; --y:8;"></div>
+                    <div class="tile grass deco-flower" style="--x:1; --y:8;"></div>
+                    <div class="tile grass" style="--x:2; --y:8;"></div>
+                    <div class="tile grass" style="--x:3; --y:8;"></div>
+                    <div class="tile path" style="--x:4; --y:8;"></div>
+                    <div class="tile path valid-path cyrup-coin"
+                         data-coin="true"
+                         data-collected="false"
+                         style="--x:5; --y:8;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+                             alt="Cyrup Coin">
+                    </div>
+                    <div class="tile path" style="--x:6; --y:8;"></div>
+                    <div class="tile path" style="--x:7; --y:8;"></div>
+                    <div class="tile grass" style="--x:8; --y:8;"></div>
+                    <div class="tile grass deco-tree" style="--x:9; --y:8;"></div>
+                    <div class="tile grass" style="--x:10; --y:8;"></div>
+                    <div class="tile grass" style="--x:11; --y:8;"></div>
+
+                    <!-- ROW 9: BUS STOP DESTINATION -->
+                    <div class="tile grass" style="--x:0; --y:9;"></div>
+                    <div class="tile path" style="--x:1; --y:9;"></div>
+                    <div class="tile path" style="--x:2; --y:9;"></div>
+                    <div class="tile path" style="--x:3; --y:9;"></div>
+                    <div class="tile grass" style="--x:4; --y:9;"></div>
+                    <div class="tile grass" style="--x:5; --y:9;"></div>
+                    <div class="tile grass deco-rock" style="--x:6; --y:9;"></div>
+                    <div class="tile path valid-path" style="--x:7; --y:9;"></div>
+                    <div class="tile path valid-path" style="--x:8; --y:9;"></div>
+                    <div class="tile grass stage3-destination"
+                         style="--x:9; --y:9;"
+                         data-stage3-goal="true">
+
+                        <img src="{% static 'find_home/img/game_assets/stage_1/buildings/bus_stop.png' %}"
+                             alt="Bus Stop"
+                             class="destination-img">
+
+                        <span class="place-label home-label">
+                            Bus Stop
+                        </span>
+
+                    </div>
+                    <div class="tile grass" style="--x:10; --y:9;"></div>
+                    <div class="tile grass deco-flower" style="--x:11; --y:9;"></div>
+
+                    <!-- ROW 10: PATH TO SARAH'S HOUSE -->
+                    <div class="tile grass deco-tree" style="--x:0; --y:10;"></div>
+                    <div class="tile grass" style="--x:1; --y:10;"></div>
+                    <div class="tile grass" style="--x:2; --y:10;"></div>
+                    <div class="tile path" style="--x:3; --y:10;"></div>
+                    <div class="tile path" style="--x:4; --y:10;"></div>
+                    <div class="tile path valid-path cyrup-coin"
+                         data-coin="true"
+                         data-collected="false"
+                         style="--x:5; --y:10;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+                             alt="Cyrup Coin">
+                    </div>
+                    <div class="tile path" style="--x:6; --y:10;"></div>
+                    <div class="tile grass" style="--x:7; --y:10;"></div>
+                    <div class="tile grass" style="--x:8; --y:10;"></div>
+                    <div class="tile path valid-path" style="--x:9; --y:10;"></div>
+                    <div class="tile grass" style="--x:10; --y:10;"></div>
+                    <div class="tile grass" style="--x:11; --y:10;"></div>
+
+                    <!-- ROW 11: RIVER / BRIDGE -->
+                    <div class="tile grass" style="--x:0; --y:11;"></div>
+                    <div class="tile grass deco-bush" style="--x:1; --y:11;"></div>
+                    <div class="tile path" style="--x:2; --y:11;"></div>
+                    <div class="tile path" style="--x:3; --y:11;"></div>
+                    <div class="tile water" style="--x:4; --y:11;"></div>
+                    <div class="tile bridge bridge-horizontal valid-path" style="--x:5; --y:11;"></div>
+                    <div class="tile bridge bridge-horizontal valid-path" style="--x:6; --y:11;"></div>
+                    <div class="tile path valid-path" style="--x:7; --y:11;"></div>
+                    <div class="tile path valid-path" style="--x:8; --y:11;"></div>
+                    <div class="tile path valid-path" style="--x:9; --y:11;"></div>
+                    <div class="tile grass deco-tree" style="--x:10; --y:11;"></div>
+                    <div class="tile grass" style="--x:11; --y:11;"></div>
+
+                    <!-- ROW 12: SARAH'S HOUSE DESTINATION -->
+                    <div class="tile grass" style="--x:0; --y:12;"></div>
+                    <div class="tile grass" style="--x:1; --y:12;"></div>
+                    <div class="tile path" style="--x:2; --y:12;"></div>
+                    <div class="tile grass" style="--x:3; --y:12;"></div>
+                    <div class="tile grass deco-flower" style="--x:4; --y:12;"></div>
+                    <div class="tile path" style="--x:5; --y:12;"></div>
+                    <div class="tile path" style="--x:6; --y:12;"></div>
+                    <div class="tile path valid-path cyrup-coin"
+                         data-coin="true"
+                         data-collected="false"
+                         style="--x:7; --y:12;">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/effects/cyrup_coin.png' %}"
+                             alt="Cyrup Coin">
+                    </div>
+                    <div class="tile path valid-path" style="--x:8; --y:12;"></div>
+                    <div class="tile grass stage4-destination"
+                         style="--x:9; --y:12;"
+                         data-stage4-goal="true">
+
+                        <img src="{% static 'find_home/img/game_assets/stage_1/buildings/sarah_house.png' %}"
+                             alt="Sarah's House"
+                             class="destination-img">
+
+                        <span class="place-label home-label">
+                            Sarah
+                        </span>
+
+                    </div>
+                    <div class="tile grass" style="--x:10; --y:12;"></div>
+                    <div class="tile grass deco-rock" style="--x:11; --y:12;"></div>
+
+                    <!-- ROW 13: LOWER BUFFER -->
+                    <div class="tile grass" style="--x:0; --y:13;"></div>
+                    <div class="tile grass" style="--x:1; --y:13;"></div>
+                    <div class="tile grass deco-tree" style="--x:2; --y:13;"></div>
+                    <div class="tile path" style="--x:3; --y:13;"></div>
+                    <div class="tile path" style="--x:4; --y:13;"></div>
+                    <div class="tile grass" style="--x:5; --y:13;"></div>
+                    <div class="tile grass" style="--x:6; --y:13;"></div>
+                    <div class="tile grass deco-flower" style="--x:7; --y:13;"></div>
+                    <div class="tile path" style="--x:8; --y:13;"></div>
+                    <div class="tile path" style="--x:9; --y:13;"></div>
+                    <div class="tile grass" style="--x:10; --y:13;"></div>
+                    <div class="tile grass" style="--x:11; --y:13;"></div>
+
+
+                    <!-- ROW 14: SARAH VISIBILITY BUFFER -->
+                    <div class="tile grass" style="--x:0; --y:14;"></div>
+                    <div class="tile grass deco-flower" style="--x:1; --y:14;"></div>
+                    <div class="tile grass" style="--x:2; --y:14;"></div>
+                    <div class="tile path" style="--x:3; --y:14;"></div>
+                    <div class="tile path" style="--x:4; --y:14;"></div>
+                    <div class="tile grass" style="--x:5; --y:14;"></div>
+                    <div class="tile grass deco-bush" style="--x:6; --y:14;"></div>
+                    <div class="tile grass" style="--x:7; --y:14;"></div>
+                    <div class="tile path" style="--x:8; --y:14;"></div>
+                    <div class="tile path" style="--x:9; --y:14;"></div>
+                    <div class="tile grass" style="--x:10; --y:14;"></div>
+                    <div class="tile grass deco-tree" style="--x:11; --y:14;"></div>
+
+                    <!-- ROW 15: LOWER WORLD FINISH -->
+                    <div class="tile grass deco-tree" style="--x:0; --y:15;"></div>
+                    <div class="tile grass" style="--x:1; --y:15;"></div>
+                    <div class="tile grass" style="--x:2; --y:15;"></div>
+                    <div class="tile grass deco-rock" style="--x:3; --y:15;"></div>
+                    <div class="tile grass" style="--x:4; --y:15;"></div>
+                    <div class="tile grass deco-flower" style="--x:5; --y:15;"></div>
+                    <div class="tile grass" style="--x:6; --y:15;"></div>
+                    <div class="tile grass" style="--x:7; --y:15;"></div>
+                    <div class="tile grass deco-bush" style="--x:8; --y:15;"></div>
+                    <div class="tile grass" style="--x:9; --y:15;"></div>
+                    <div class="tile grass deco-flower" style="--x:10; --y:15;"></div>
+                    <div class="tile grass" style="--x:11; --y:15;"></div>
+
+                </section>
+            </div>
+            <div class="floating-game-controls" id="floatingGameControls">
+                <button type="button" class="floating-control-btn scroll-up-btn" id="worldScrollUp"
+                        aria-label="Scroll up">
+                    <img src="{% static 'find_home/img/game_assets/stage_1/controls/control_previous.png' %}"
+                         alt="Scroll up">
+                </button>
+
+                <div class="floating-palette" id="floatingPalette">
+                    <p>Tap or drag to sequence your moves</p>
+
+                    <div class="primary-blocks" id="primaryBlocks">
+                        <button type="button" class="floating-block-pick" draggable="true" data-piece-type="block"
+                                data-command="forward">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_forward.png' %}"
+                                 alt="Forward">
+                        </button>
+                        <button type="button" class="floating-block-pick" draggable="true" data-piece-type="block"
+                                data-command="right">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_turn_right.png' %}"
+                                 alt="Turn Right">
+                        </button>
+                        <button type="button" class="floating-block-pick" draggable="true" data-piece-type="block"
+                                data-command="left">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_turn_left.png' %}"
+                                 alt="Turn Left">
+                        </button>
+                        <button type="button" class="floating-block-pick" draggable="true" data-piece-type="block"
+                                data-command="back">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_back.png' %}"
+                                 alt="Back">
+                        </button>
+                    </div>
+
+                    <div class="secondary-blocks hidden" id="secondaryBlocks">
+                        <button type="button" class="floating-block-pick" draggable="true" data-piece-type="block"
+                                data-command="repeat">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_repeat.png' %}"
+                                 alt="Repeat">
+                        </button>
+                        <button type="button" class="floating-block-pick" data-action="undo">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_undo.png' %}"
+                                 alt="Undo">
+                        </button>
+                        <button type="button" class="floating-block-pick" data-action="reset">
+                            <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_reset.png' %}"
+                                 alt="Reset">
+                        </button>
+                    </div>
+
+                    <button type="button" class="palette-expand-btn" id="paletteExpandBtn"
+                            aria-label="Show secondary controls">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/controls/control_expand.png' %}"
+                             alt="More controls">
+                    </button>
+                </div>
+
+                <button type="button" class="floating-control-btn hint-float-btn" id="floatingHintBtn"
+                        aria-label="Hint">
+                    <img src="{% static 'find_home/img/game_assets/stage_1/controls/control_hint.png' %}" alt="Hint">
+                </button>
+
+                <button type="button" class="floating-control-btn scroll-down-btn" id="worldScrollDown"
+                        aria-label="Scroll down">
+                    <img src="{% static 'find_home/img/game_assets/stage_1/controls/control_next.png' %}"
+                         alt="Scroll down">
+                </button>
+            </div>
+        </section>
+
+        <aside class="puzzle-column drag-planner-column">
+            <article class="drag-plan-card panel-card">
+                <div class="panel-title">
+                    <span>🧩</span>
+                    <h2>My Puzzle Plan</h2>
+                </div>
+
+                <p class="planner-instruction">
+                    Drag puzzle blocks and connectors into the empty spaces.
+                </p>
+
+                <div class="drag-plan-grid" id="dragPlanGrid">
+
+                    <!-- Row 1: Blocks 1–4 -->
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="0"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="1"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="2"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="3"></div>
+
+                    <!-- Connectors under Row 1 -->
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="0"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="1"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="2"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="3"></div>
+
+                    <!-- Row 2: Blocks 5–8 -->
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="4"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="5"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="6"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="7"></div>
+
+                    <!-- Connectors under Row 2 -->
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="4"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="5"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="6"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="7"></div>
+
+                    <!-- Row 3: Blocks 9–12 -->
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="8"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="9"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="10"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="11"></div>
+
+                    <!-- Connectors under Row 3 -->
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="8"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="9"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="10"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="11"></div>
+
+                    <!-- Row 4: Blocks 13–16 -->
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="12"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="13"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="14"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="15"></div>
+
+                    <!-- Connectors under Row 4 -->
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="12"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="13"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="14"></div>
+                    <div class="drop-slot connector-slot" data-slot-type="connector" data-index="15"></div>
+
+                    <!-- Row 5: Blocks 17–20, no connectors below -->
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="16"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="17"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="18"></div>
+                    <div class="drop-slot block-slot" data-slot-type="block" data-index="19"></div>
+
+                </div>
+
+                <div class="connector-tray">
+                    <strong>Connectors</strong>
+                    <button type="button" class="connector-pick" draggable="true" data-piece-type="connector"
+                            data-connector="green">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/connectors/connector_green.png' %}"
+                             alt="Green connector">
+                    </button>
+                    <button type="button" class="connector-pick" draggable="true" data-piece-type="connector"
+                            data-connector="blue">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/connectors/connector_blue.png' %}"
+                             alt="Blue connector">
+                    </button>
+                    <button type="button" class="connector-pick" draggable="true" data-piece-type="connector"
+                            data-connector="purple">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/connectors/connector_purple.png' %}"
+                             alt="Purple connector">
+                    </button>
+                    <button type="button" class="connector-pick" draggable="true" data-piece-type="connector"
+                            data-connector="yellow">
+                        <img src="{% static 'find_home/img/game_assets/stage_1/connectors/connector_yellow.png' %}"
+                             alt="Yellow connector">
+                    </button>
+                </div>
+
+                <button type="button" class="planner-run-btn" id="runPlanBtn">
+                    <img src="{% static 'find_home/img/game_assets/stage_1/puzzle_blocks/block_run.png' %}" alt="">
+                    <span>Run</span>
+                </button>
+            </article>
+        </aside>
+
+
+    </section>
+
+    <nav class="stage-dock" aria-label="Game navigation">
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'adventure_map' %}" class="active-dock">🗺️ Adventure</a>
+        <a href="{% url 'learner_profile' %}">👤 Profile</a>
+        <div class="sound-control">
+            <button type="button" id="soundToggle" aria-label="Sound toggle">🔊</button>
+            <input type="range" min="0" max="100" value="70" id="soundSlider" aria-label="Sound volume">
+        </div>
+    </nav>
+
+</main>
+
+<div id="playerData" data-name="{{ active_player.name }}" data-avatar="{{ active_player.avatar_type }}"
+     data-level="{{ active_player.current_level }}" data-stars="{{ active_player.total_stars }}"></div>
+
+<div class="success-pop hidden" id="successPop">
+    <div>
+        <span>⭐</span>
+        <h2>You found home!</h2>
+        <p>Great sequencing. Billy is proud of your puzzle plan.</p>
+        <button type="button" id="closeSuccess">Continue</button>
+    </div>
+</div>
+
+<script>
+
+    const learnerId = "{{ learner.user_id }}";
+
+    async function refreshLearnerProfile() {
+
+        try {
+
+            const response = await fetch(
+                `/teacher/learners/${learnerId}/live/`
+            );
+
+            if (!response.ok) {
+                return;
+            }
+
+            const data = await response.json();
+
+            updateBillySummary(data);
+
+            updateLearningSnapshot(data);
+
+            updateRecentAttempts(data);
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+    setInterval(refreshLearnerProfile,10000);
+
+</script>
+
+<script>
+
+    function updateBillySummary(data){
+
+        const heading =
+            document.querySelector(".billy-content h2");
+
+        const summary =
+            document.querySelector(".billy-summary");
+
+        if(heading){
+
+            heading.textContent =
+                data.summary.opening;
+
+        }
+
+        if(summary){
+
+            summary.textContent =
+                data.summary.summary;
+
+        }
+
+    }
+
+    function updateLearningSnapshot(data){
+
+        const cards =
+            document.querySelectorAll(".hub-card strong");
+
+        if(cards.length<4){
+
+            return;
+
+        }
+
+        cards[0].textContent =
+            data.snapshot.readiness;
+
+        cards[2].textContent =
+            data.snapshot.teaching_focus;
+
+        cards[3].textContent =
+            data.summary.next_action;
+
+    }
+
+    function updateRecentAttempts(data){
+
+        console.log(
+            "Learner refreshed",
+            data.recent_attempts.length
+        );
+
+    }
+
+</script>
+
+</body>
+</html>

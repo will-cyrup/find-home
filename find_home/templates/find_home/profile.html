@@ -1,0 +1,267 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>My Profile | Find Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/profile.css' %}?v=25">
+    <script defer src="{% static 'find_home/js/profile.js' %}?v=25"></script>
+</head>
+
+<body>
+
+<main class="profile-screen">
+
+    <div class="world-bg" aria-hidden="true"></div>
+    <div class="profile-decor decor-one" aria-hidden="true"></div>
+    <div class="profile-decor decor-two" aria-hidden="true"></div>
+    <div class="profile-decor decor-three" aria-hidden="true"></div>
+
+    <section class="profile-card">
+
+        <header class="profile-topbar">
+
+            <a href="{% url 'home' %}" class="brand-area" aria-label="Find Home Home">
+                <img
+                    src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}"
+                    alt=""
+                    class="brand-house"
+                >
+
+                <div class="brand-text">
+                    <strong>Find <span>Home</span></strong>
+                    <small>Coding through play</small>
+                </div>
+            </a>
+
+            <nav class="nav-actions" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'adventure_map' %}">Adventure Map</a>
+                <a href="{% url 'learner_profile' %}" class="active-link">My Profile</a>
+                <a href="{% url 'leaderboard' %}">Achievements</a>
+                <a href="{% url 'leaderboard' %}">Leaderboard</a>
+            </nav>
+
+            <div class="top-pills">
+                <div class="language-pill">
+                    <span>🇬🇧</span>
+                    <strong>English</strong>
+                </div>
+
+                <div class="learner-pill">
+                    {% if active_player.avatar_type == "boy" %}
+                         <img
+                            src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                            alt="{{ active_player.name }}"
+                            class="profile-avatar"
+                         >
+                    {% else %}
+                        <img
+                            src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                            alt="{{ active_player.name }}"
+                            class="profile-avatar"
+                        >
+                    {% endif %}
+                    <div>
+                        <strong>{{ active_player.name }}</strong>
+                        <small>Level {{ profile.current_level|default:1 }}</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="profile-main">
+
+            <section class="hero-profile">
+
+                <div class="hero-copy">
+                    <span class="profile-badge">🏠 My Explorer Profile</span>
+
+                    <p class="welcome-small">Hello,</p>
+
+                    <h1>{{ active_player.name }}</h1>
+
+                    <p class="profile-text">
+                        This is your Find Home explorer card. It remembers your avatar, stars,
+                        level, badges, and learning journey.
+                    </p>
+
+                    <div class="profile-actions">
+                        <a href="{% url 'adventure_map' %}" class="btn-primary">
+                            Continue Adventure
+                        </a>
+
+                        <a href="{% url 'onboarding' %}" class="btn-secondary">
+                            Change Explorer
+                        </a>
+                    </div>
+                </div>
+
+                <div class="avatar-stage">
+
+                    <div class="avatar-glow" aria-hidden="true"></div>
+
+                    <div class="billy-bubble" id="billySpeech">
+                        <strong>Billy says:</strong>
+                        <span>Keep going! Every plan you build helps your brain grow.</span>
+                    </div>
+
+                    {% if profile.avatar_type == "girl" %}
+                        <img
+                            src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                            alt="Explorer Girl"
+                            class="profile-avatar"
+                        >
+                    {% else %}
+                        <img
+                            src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                            alt="Explorer Boy"
+                            class="profile-avatar"
+                        >
+                    {% endif %}
+
+                    <img
+                        src="{% static 'find_home/img/characters/billy.png' %}"
+                        alt="Billy the Dog"
+                        class="profile-billy"
+                    >
+
+                </div>
+
+            </section>
+
+            <aside class="profile-dashboard">
+
+                <section class="stats-grid">
+
+                    <article class="stat-card purple-card">
+                        <span>🚩</span>
+                        <small>Current Level</small>
+                        <strong>{{ active_player.current_level }}</strong>
+                        <em>Your learning stage</em>
+                    </article>
+
+                    <article class="stat-card yellow-card">
+                        <span>⭐</span>
+                        <small>Total Stars</small>
+                        <strong>{{ active_player.total_stars }}</strong>
+                        <em>Rewards collected</em>
+                    </article>
+
+                    <article class="stat-card blue-card">
+                        <span>🎒</span>
+                        <small>Avatar</small>
+                        <strong>
+                            {% if profile.avatar_type == "girl" %}
+                                Girl
+                            {% else %}
+                                Boy
+                            {% endif %}
+                        </strong>
+                        <em>Your explorer type</em>
+                    </article>
+
+                    <article class="stat-card green-card">
+                        <span>🎨</span>
+                        <small>Colour</small>
+
+                        {% if profile.skin_tone == "tone_1" %}
+                            <strong class="tone-dot" style="--tone:#F6D7C3;"></strong>
+                        {% elif profile.skin_tone == "tone_2" %}
+                            <strong class="tone-dot" style="--tone:#E8BC95;"></strong>
+                        {% elif profile.skin_tone == "tone_3" %}
+                            <strong class="tone-dot" style="--tone:#C98A5A;"></strong>
+                        {% elif profile.skin_tone == "tone_4" %}
+                            <strong class="tone-dot" style="--tone:#8D5524;"></strong>
+                        {% else %}
+                            <strong class="tone-dot" style="--tone:#F6D7C3;"></strong>
+                        {% endif %}
+
+                        <em>Saved choice</em>
+                    </article>
+
+                </section>
+
+                <section class="journey-card">
+                    <div class="card-title-row">
+                        <span>🗺️</span>
+                        <h2>Level {{ active_player.current_level }} Journey</h2>
+                    </div>
+
+                    <div class="journey-line">
+                        <div class="journey-node active">
+                            <strong>1</strong>
+                            <span>School → Home</span>
+                        </div>
+
+                        <div class="journey-node locked">
+                            <strong>2</strong>
+                            <span>Home → Playground</span>
+                        </div>
+
+                        <div class="journey-node locked">
+                            <strong>3</strong>
+                            <span>Playground → Library</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="powers-card">
+                    <div class="card-title-row">
+                        <span>🧠</span>
+                        <h2>Learning Powers</h2>
+                    </div>
+
+                    <div class="power-tags">
+                        <span>Sequencing</span>
+                        <span>Debugging</span>
+                        <span>Decomposition</span>
+                        <span>Loops</span>
+                        <span>Conditionals</span>
+                    </div>
+                </section>
+
+                <section class="badge-card">
+                    <div class="card-title-row">
+                        <span>🏆</span>
+                        <h2>Next Badge</h2>
+                    </div>
+
+                    <div class="badge-preview">
+                        <div class="badge-icon">⭐</div>
+                        <div>
+                            <strong>First Steps</strong>
+                            <small>Complete Stage 1 and collect your first badge.</small>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+
+            <footer class="profile-footer">
+                <div class="footer-note">
+                    <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy">
+                    <div>
+                        <strong>Every explorer grows one step at a time.</strong>
+                        <span>Plan, test, debug, and try again.</span>
+                    </div>
+                </div>
+
+                <div class="footer-actions">
+                    <a href="{% url 'leaderboard' %}" class="footer-btn purple-footer">Leaderboard</a>
+                    <a href="{% url 'home' %}" class="footer-btn blue-footer">Home Hub</a>
+                </div>
+            </footer>
+
+        </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>

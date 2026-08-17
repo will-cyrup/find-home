@@ -1,0 +1,106 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Explorer Account | Find Home</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'find_home/css/register.css' %}?v=3">
+</head>
+
+<body>
+
+<div class="auth-bg"></div>
+
+<main class="auth-shell">
+
+  <section class="auth-card">
+
+    <div class="brand-row">
+      <div class="brand-icon">🏠</div>
+      <div>
+        <strong>Find Home</strong>
+        <span>Coding through play</span>
+      </div>
+    </div>
+
+    <div class="character-row">
+      <div class="character-stack">
+        <img
+          src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+          alt="Explorer"
+          class="explorer-img"
+        >
+
+        <img
+          src="{% static 'find_home/img/characters/billy.png' %}"
+          alt="Billy the Dog"
+          class="billy-img"
+        >
+      </div>
+
+      <div class="speech-bubble">
+        Hi Explorer! Create your account and I’ll help you find home.
+      </div>
+    </div>
+
+    <h1>Start Your Adventure</h1>
+
+    <p class="subtitle">
+      Create your explorer account and begin learning coding through play.
+    </p>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+            <small class="helptext">
+              {{ field.help_text|safe }}
+            </small>
+          {% endif %}
+
+          {% if field.errors %}
+            <div class="field-error">
+              {{ field.errors }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <small class="password-hint">
+        Your password should be safe and easy for your teacher or parent to remember.
+      </small>
+
+      <button type="submit" class="btn-primary">
+        🚀 Create Explorer Account
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account?
+      <a href="{% url 'login' %}">Log in</a>
+    </p>
+
+    <a href="{% url 'home' %}" class="back-link">
+      ← Back to Home
+    </a>
+
+  </section>
+
+</main>
+
+</body>
+</html>
+

@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Find Home by Cyrup</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/welcome.css' %}?v=4">
+    <script defer src="{% static 'find_home/js/welcome.js' %}?v=4"></script>
+</head>
+
+<body>
+
+    <main class="welcome-screen">
+
+        <div class="welcome-decor decor-one"></div>
+        <div class="welcome-decor decor-two"></div>
+        <div class="welcome-decor decor-three"></div>
+
+        <section class="welcome-card">
+
+            <header class="brand-area">
+                <img
+                    src="{% static 'find_home/img/branding/cyrup_logo_white.png' %}"
+                    alt="Cyrup Logo"
+                    class="cyrup-logo"
+                >
+                <p class="brand-tagline">No One Will Be Left Behind.</p>
+            </header>
+
+            <section class="hero-layout">
+
+                <div class="hero-copy">
+                    <span class="product-badge">Creative Cyrup presents</span>
+
+                    <h1>Find Home</h1>
+
+                    <h2>Learn Coding Through Play</h2>
+
+                    <p class="hero-text">
+                        Join Billy and the explorers on a colourful coding adventure.
+                        Build simple plans, follow steps, fix mistakes, and help your explorer find home.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <a href="{% url 'home' %}" class="btn-primary">
+                            Start Adventure
+                        </a>
+
+                        <a href="{% url 'login' %}" class="btn-secondary">
+                            Login
+                        </a>
+                    </div>
+
+                    <div class="skill-strip">
+                        <span>🧠 Sequencing</span>
+                        <span>🧩 Debugging</span>
+                        <span>🎯 Problem Solving</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="character-glow"></div>
+
+                    <img
+                        src="{% static 'find_home/img/characters/hero_characters.png' %}"
+                        alt="Find Home explorers and Billy the Dog"
+                        class="hero-characters"
+                    >
+
+                    <div class="speech-bubble">
+                        <strong>Hi Explorer!</strong>
+                        <span>Let’s find home together.</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="welcome-footer">
+                <span>Designed for ages 4–8</span>
+                <span>Built by Cyrup</span>
+                <span>Computational Thinking for Early Learners</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

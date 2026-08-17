@@ -1,0 +1,220 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Choose Explorer | Find Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/onboarding.css' %}?v=26">
+    <script defer src="{% static 'find_home/js/onboarding.js' %}?v=26"></script>
+</head>
+
+<body>
+
+<main class="onboarding-screen">
+
+    <div class="world-bg" aria-hidden="true"></div>
+    <div class="onboarding-decor decor-one" aria-hidden="true"></div>
+    <div class="onboarding-decor decor-two" aria-hidden="true"></div>
+    <div class="onboarding-decor decor-three" aria-hidden="true"></div>
+
+    <section class="onboarding-card">
+
+        <header class="onboarding-topbar">
+
+            <a href="{% url 'home' %}" class="brand-area" aria-label="Find Home Home">
+                <img src="{% static 'find_home/img/game_assets/stage_1/buildings/home.png' %}" alt="" class="brand-house">
+
+                <div class="brand-text">
+                    <strong>Find <span>Home</span></strong>
+                    <small>Coding through play</small>
+                </div>
+            </a>
+
+            <nav class="nav-actions" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'adventure_map' %}">Adventure Map</a>
+                <a href="{% url 'learner_profile' %}">My Profile</a>
+                <a href="{% url 'leaderboard' %}">Achievements</a>
+            </nav>
+
+        </header>
+
+        <section class="onboarding-main">
+
+            <section class="setup-panel">
+
+                <div class="setup-copy">
+                    <span class="setup-badge">🎒 Explorer Setup</span>
+
+                    <h1>Choose Your <span>Explorer</span></h1>
+
+                    <p>
+                        Pick the explorer that represents you. Your profile will remember your name,
+                        avatar, stars, and Find Home progress.
+                    </p>
+                </div>
+
+                <form method="post" id="onboardingForm" class="setup-form">
+                    {% csrf_token %}
+
+                    <section class="choice-section">
+                        <div class="section-title">
+                            <span>🧒</span>
+                            <h2>Choose an Avatar</h2>
+                        </div>
+
+                        <div class="avatar-grid">
+
+                            <label class="avatar-option {% if active_player.avatar_type == 'boy' %}selected{% endif %}" data-avatar-card>
+                                <input class="hidden-radio" type="radio" name="avatar_type" value="boy" {% if active_player.avatar_type == "boy" %}checked{% endif %} required>
+
+                                <div class="avatar-art">
+                                    <img src="{% static 'find_home/img/characters/explorer_boy.png' %}" alt="Boy Explorer">
+                                </div>
+
+                                <strong>Boy Explorer</strong>
+                                <small>Ready to code</small>
+                            </label>
+
+                            <label class="avatar-option {% if active_player.avatar_type != 'boy' %}selected{% endif %}" data-avatar-card>
+                                <input class="hidden-radio" type="radio" name="avatar_type" value="girl" {% if active_player.avatar_type != "boy" %}checked{% endif %} required>
+
+                                <div class="avatar-art">
+                                    <img src="{% static 'find_home/img/characters/explorer_girl.png' %}" alt="Girl Explorer">
+                                </div>
+
+                                <strong>Girl Explorer</strong>
+                                <small>Ready to explore</small>
+                            </label>
+
+                        </div>
+                    </section>
+
+                    <section class="choice-section">
+                        <div class="section-title">
+                            <span>🎨</span>
+                            <h2>Choose Your Colour</h2>
+                        </div>
+
+                        <div class="skin-grid">
+
+                            <label class="skin-card">
+                                <input class="hidden-radio" type="radio" name="skin_tone" value="tone_1" {% if active_player.skin_tone == "tone_1" %}checked{% endif %} required>
+                                <span class="skin-option" style="--tone:#F6D7C3;"></span>
+                            </label>
+
+                            <label class="skin-card">
+                                <input class="hidden-radio" type="radio" name="skin_tone" value="tone_2" {% if active_player.skin_tone == "tone_2" %}checked{% endif %}>
+                                <span class="skin-option" style="--tone:#E8BC95;"></span>
+                            </label>
+
+                            <label class="skin-card">
+                                <input class="hidden-radio" type="radio" name="skin_tone" value="tone_3" {% if active_player.skin_tone == "tone_3" %}checked{% endif %}>
+                                <span class="skin-option" style="--tone:#C98A5A;"></span>
+                            </label>
+
+                            <label class="skin-card">
+                                <input class="hidden-radio" type="radio" name="skin_tone" value="tone_4" {% if active_player.skin_tone == "tone_4" %}checked{% endif %}>
+                                <span class="skin-option" style="--tone:#8D5524;"></span>
+                            </label>
+
+                        </div>
+                    </section>
+
+                    <section class="choice-section name-section">
+                        <div class="section-title">
+                            <span>✍️</span>
+                            <h2>Your Explorer Name</h2>
+                        </div>
+
+                        <p class="name-helper">
+                            Keep your current name or update it. This is the name Billy will use in the game.
+                        </p>
+
+                        <input
+                            type="text"
+                            name="display_name"
+                            id="displayNameInput"
+                            value="{{ active_player.name }}"
+                            placeholder="Type your name here..."
+                            maxlength="24"
+                            required
+                        >
+                    </section>
+
+                    <button type="submit" class="save-btn" id="saveButton">
+                        <span>🚀</span>
+                        Save Explorer
+                    </button>
+                </form>
+
+            </section>
+
+            <aside class="preview-panel">
+
+                <div class="preview-card">
+                    <span class="preview-kicker">My Explorer Preview</span>
+
+                    <div class="preview-stage">
+
+                        <div class="preview-glow" aria-hidden="true"></div>
+
+                        {% if active_player.avatar_type == "boy" %}
+                            <img
+                                src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                                alt="{{ active_player.name }}"
+                                class="preview-avatar"
+                                id="previewAvatar"
+                                data-boy-src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                                data-girl-src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                            >
+                        {% else %}
+                            <img
+                                src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                                alt="{{ active_player.name }}"
+                                class="preview-avatar"
+                                id="previewAvatar"
+                                data-boy-src="{% static 'find_home/img/characters/explorer_boy.png' %}"
+                                data-girl-src="{% static 'find_home/img/characters/explorer_girl.png' %}"
+                            >
+                        {% endif %}
+
+                        <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy the Dog" class="preview-billy">
+
+                    </div>
+
+                    <h2 id="previewName">Hello {{ active_player.name }}!</h2>
+
+                    <p>
+                        Your profile will save your avatar, colour, stars, level, and learning journey.
+                    </p>
+                </div>
+
+                <div class="billy-card">
+                    <img src="{% static 'find_home/img/characters/billy.png' %}" alt="Billy">
+                    <div>
+                        <strong>Billy says:</strong>
+                        <p id="billyMessage">
+                            Choose your explorer and save your profile. Then we can continue the adventure!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="profile-note">
+                    <strong>Important:</strong>
+                    <span>You only need onboarding when creating or changing an explorer.</span>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cyrup — Find Home{% endblock %}</title>
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="{% static 'find_home/css/welcome.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% block content %}{% endblock %}
+
+  <!-- Common JS -->
+  <script src="{% static 'find_home/js/welcome.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

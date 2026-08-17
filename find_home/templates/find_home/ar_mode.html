@@ -1,0 +1,77 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Find Home | AR Mode</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'find_home/css/ar_mode.css' %}?v=9">
+</head>
+
+<body>
+
+<div class="ar-shell">
+
+  <video id="cameraFeed" autoplay playsinline muted></video>
+  <div class="scan-lines"></div>
+
+  <div class="ar-hud">
+    <div>
+      <span>AR MODE</span>
+      <strong>Find Home</strong>
+    </div>
+    <a href="{% url 'home' %}">Exit</a>
+  </div>
+
+  <div class="stage-dock">
+    <button id="stageOneBtn" class="active">Stage 1</button>
+    <button id="stageTwoBtn">Stage 2</button>
+  </div>
+
+  <div class="surface-guide" id="surfaceGuide">
+    📱 Point at a flat surface, then tap <strong>Lock Surface</strong>
+  </div>
+
+  <main class="world-space">
+    <div class="surface-shadow"></div>
+    <div class="ar-grid" id="arGrid"></div>
+  </main>
+
+  <section class="ar-status">
+    <span id="stageLabel">AR Stage 1</span>
+    <strong id="challengeTitle">Projected Grid Challenge</strong>
+    <p id="challengeText">Build a command sequence and guide the arrow home on the projected surface.</p>
+  </section>
+
+  <section class="command-dock">
+    <div class="sequence-readout">
+      <span>Sequence</span>
+      <strong id="movesList">No commands yet</strong>
+    </div>
+
+    <div class="command-buttons">
+      <button id="btnForward" class="move-btn forward">↑</button>
+      <button id="btnLeft" class="move-btn left">↺</button>
+      <button id="btnRight" class="move-btn right">↻</button>
+      <button id="btnUndo" class="utility-btn">Undo</button>
+      <button id="btnRun" class="run">Run</button>
+      <button id="btnReset" class="utility-btn">Reset</button>
+    </div>
+
+    <button id="lockSurfaceBtn" class="lock-surface-btn">✨ Lock Surface</button>
+  </section>
+
+  <div class="permission-card" id="permissionCard">
+    <h2>Launch AR Mode</h2>
+    <p>Allow camera access, point your phone at a flat table or floor, then guide the arrow home.</p>
+    <button id="startCameraBtn">Open Camera</button>
+    <small>Use Chrome on your Samsung Galaxy S10+ for best results.</small>
+  </div>
+
+</div>
+
+<script src="{% static 'find_home/js/ar_mode.js' %}?v=9"></script>
+</body>
+</html>

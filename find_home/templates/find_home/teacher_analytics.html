@@ -1,0 +1,1914 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <title>
+        Analytics | Find Home
+    </title>
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+    >
+
+    <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+    >
+
+    <link
+            rel="stylesheet"
+            href="{% static 'find_home/css/teacher_dashboard.css' %}?v=45"
+    >
+</head>
+
+<body>
+
+<div class="teacher-workspace">
+
+    <aside class="workspace-sidebar">
+
+        <div class="workspace-brand">
+
+            <div class="brand-symbol">
+                <span>C</span>
+            </div>
+
+            <div class="brand-copy">
+                <strong>Cyrup</strong>
+                <small>Teacher Workspace</small>
+            </div>
+
+        </div>
+
+        <nav class="workspace-navigation">
+
+            <p class="navigation-label">
+                Workspace
+            </p>
+
+            <a
+                    href="{% url 'teacher_dashboard' %}"
+                    class="workspace-nav-item"
+            >
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+                    </svg>
+                </span>
+
+                <span>Overview</span>
+            </a>
+
+            <a
+                    href="{% url 'teacher_dashboard' %}#today-lesson"
+                    class="workspace-nav-item"
+            >
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h11a3 3 0 0 1 3 3v15H7a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2Zm2 14a2 2 0 0 0-2 2h12V6a1 1 0 0 0-1-1H5v10.54A4 4 0 0 1 7 15h8v2H7Z"/>
+                    </svg>
+                </span>
+
+                <span>Teaching</span>
+            </a>
+
+            <a
+                    href="{% url 'teacher_dashboard' %}#learner-records"
+                    class="workspace-nav-item"
+            >
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-9 9a9 9 0 0 1 18 0H3Z"/>
+                    </svg>
+                </span>
+
+                <span>Learners</span>
+            </a>
+
+            <a
+                    href="{% url 'teacher_analytics' %}"
+                    class="workspace-nav-item active"
+            >
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19h14v2H5v-2Zm1-2V9h3v8H6Zm5 0V3h3v14h-3Zm5 0v-6h3v6h-3Z"/>
+                    </svg>
+                </span>
+
+                <span>Analytics</span>
+            </a>
+
+            <a
+                    href="{% url 'teacher_dashboard' %}#curriculum"
+                    class="workspace-nav-item"
+            >
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-6 9v4l6 3 6-3v-4l-6 3-6-3Z"/>
+                    </svg>
+                </span>
+
+                <span>Curriculum</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-support-card">
+
+            <span class="support-label">
+                Cyrup Intelligence
+            </span>
+
+            <strong>
+                Classroom evidence is ready
+            </strong>
+
+            <p>
+                Learning activity is organised into
+                teacher-ready patterns and decisions.
+            </p>
+
+            <span class="support-status">
+                <span></span>
+                Analytics active
+            </span>
+
+        </div>
+
+        <div class="sidebar-profile">
+
+            <div class="profile-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>{{ request.user.username }}</strong>
+                <small>Teacher account</small>
+            </div>
+
+            <a
+                    href="{% url 'logout' %}"
+                    class="profile-logout"
+                    aria-label="Log out"
+            >
+                →
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="workspace-main analytics-workspace">
+
+        <div class="dashboard-shell">
+
+            <section class="analytics-hero">
+
+                <div class="analytics-hero-copy">
+
+                    <div class="analytics-hero-topline">
+
+                        <span class="analytics-kicker">
+                            Classroom Intelligence
+                        </span>
+
+                        <span class="analytics-live">
+                            <span></span>
+                            Evidence active
+                        </span>
+
+                    </div>
+
+                    <h1>
+                        Learning Analytics
+                    </h1>
+
+                    <p>
+                        Explore participation, mission success, planning
+                        efficiency and support needs across your classroom.
+                    </p>
+
+                    <div class="analytics-hero-actions">
+
+                        <a
+                                href="{% url 'teacher_dashboard' %}"
+                                class="analytics-secondary-action"
+                        >
+                            Return to Overview
+                        </a>
+
+                        <a
+                                href="#daily-learning-pulse"
+                                class="analytics-primary-action"
+                        >
+                            View Daily Evidence →
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-hero-visual"
+                     aria-hidden="true">
+
+                    <div class="analytics-orbit orbit-one"></div>
+                    <div class="analytics-orbit orbit-two"></div>
+
+                    <img
+                            src="{% static 'find_home/images/storyset/classrom_03.svg' %}"
+                            alt=""
+                    >
+
+                </div>
+
+            </section>
+
+            <section class="analytics-index-bar">
+
+                <div class="analytics-index-intro">
+
+        <span class="analytics-index-kicker">
+            Classroom Snapshot
+        </span>
+
+                    <p>
+                        Current evidence across learners,
+                        sessions and mission outcomes.
+                    </p>
+
+                </div>
+
+                <div class="analytics-index-metric">
+
+        <span>
+            Learners
+        </span>
+
+                    <strong>
+                        {{ dashboard_summary.total_learners }}
+                    </strong>
+
+                    <small>
+                        currently represented
+                    </small>
+
+                </div>
+
+                <div class="analytics-index-divider"></div>
+
+                <div class="analytics-index-metric">
+
+        <span>
+            Sessions
+        </span>
+
+                    <strong>
+                        {{ dashboard_summary.total_sessions }}
+                    </strong>
+
+                    <small>
+                        recorded interactions
+                    </small>
+
+                </div>
+
+                <div class="analytics-index-divider"></div>
+
+                <div class="analytics-index-metric analytics-index-primary">
+
+        <span>
+            Class Completion
+        </span>
+
+                    <strong>
+                        {{ dashboard_summary.completion_rate }}%
+                    </strong>
+
+                    <small>
+                        successful missions
+                    </small>
+
+                </div>
+
+                <div class="analytics-index-divider"></div>
+
+                <div class="analytics-index-metric analytics-index-alert">
+
+        <span>
+            Review Opportunities
+        </span>
+
+                    <strong>
+                        {{ support_days_count }}
+                    </strong>
+
+                    <small>
+                        records needing attention
+                    </small>
+
+                </div>
+
+            </section>
+
+            <section class="analytics-content-grid">
+
+                <div class="analytics-main-column">
+
+                    <section class="analytics-panel weekly-trend-panel">
+
+                        <header class="analytics-panel-header weekly-trend-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Weekly Evidence
+                                </p>
+
+                                <h2>
+                                    Activity and Mission Success
+                                </h2>
+
+                                <p>
+                                    Compare classroom participation with successful mission
+                                    completion across the latest seven recorded learning days.
+                                </p>
+
+                            </div>
+
+                            <div class="weekly-chart-legend">
+
+            <span>
+                <i class="weekly-legend-column"></i>
+                Sessions
+            </span>
+
+                                <span>
+                <i class="weekly-legend-marker"></i>
+                Success rate
+            </span>
+
+                            </div>
+
+                        </header>
+
+                        <div class="weekly-evidence-chart">
+
+                            <div class="weekly-scale"
+                                 aria-hidden="true">
+
+                                <span>100%</span>
+                                <span>75%</span>
+                                <span>50%</span>
+                                <span>25%</span>
+                                <span>0%</span>
+
+                            </div>
+
+                            <div class="weekly-plot">
+
+                                <div class="weekly-grid-line line-100"></div>
+                                <div class="weekly-grid-line line-75"></div>
+                                <div class="weekly-grid-line line-50"></div>
+                                <div class="weekly-grid-line line-25"></div>
+                                <div class="weekly-grid-line line-0"></div>
+
+                                {% for day in weekly_trend %}
+
+                                <article class="weekly-day-column">
+
+                                    <div class="weekly-column-stage">
+
+                                        <div
+                                                class="weekly-session-column"
+                                                style="height: {{ day.session_height }}%;"
+                                        >
+                        <span>
+                            {{ day.sessions }}
+                        </span>
+                                        </div>
+
+                                        <div
+                                                class="weekly-success-marker"
+                                                style="bottom: {{ day.success_rate }}%;"
+                                                title="{{ day.success_rate }}% mission success"
+                                        >
+                        <span>
+                            {{ day.success_rate }}%
+                        </span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="weekly-day-label">
+
+                                        <strong>
+                                            {{ day.day }}
+                                        </strong>
+
+                                        <small>
+                                            {{ day.date_label }}
+                                        </small>
+
+                                    </div>
+
+                                </article>
+
+                                {% empty %}
+
+                                <div class="weekly-no-evidence">
+                                    No weekly evidence has been recorded yet.
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                        <footer class="weekly-insight-strip">
+
+                            <div class="weekly-insight-lead">
+
+            <span>
+                Weekly Reading
+            </span>
+
+                                <strong>
+                                    {{ weekly_summary.total_sessions }} recorded sessions
+                                </strong>
+
+                                <p>
+                                    The busiest learning day was
+                                    <b>{{ weekly_summary.busiest_day }}</b>
+                                    with
+                                    <b>{{ weekly_summary.busiest_day_sessions }}</b>
+                                    sessions.
+                                </p>
+
+                            </div>
+
+                            <dl class="weekly-insight-metrics">
+
+                                <div>
+                                    <dt>Mission success</dt>
+                                    <dd>{{ weekly_summary.average_success }}%</dd>
+                                </div>
+
+                                <div>
+                                    <dt>Average plan</dt>
+                                    <dd>{{ weekly_summary.average_moves }}</dd>
+                                    <small>commands</small>
+                                </div>
+
+                                <div>
+                                    <dt>Average time</dt>
+                                    <dd>{{ weekly_summary.average_time|floatformat:0 }}</dd>
+                                    <small>seconds</small>
+                                </div>
+
+                            </dl>
+
+                        </footer>
+
+                    </section>
+
+                    <section class="analytics-intelligence-row">
+
+                        <article class="analytics-panel success-distribution-panel">
+
+                            <header class="intelligence-panel-heading">
+
+                                <div>
+                                    <p class="section-label">
+                                        Class Distribution
+                                    </p>
+
+                                    <h2>
+                                        Current Learning States
+                                    </h2>
+
+                                    <p>
+                                        See how learners are distributed across readiness,
+                                        development and support states.
+                                    </p>
+                                </div>
+
+                                <span class="distribution-total">
+                {{ success_distribution.total_learners }}
+                learners
+            </span>
+
+                            </header>
+
+                            <div class="distribution-spectrum"
+                                 aria-label="Class learning-state distribution">
+
+                                {% if success_distribution.ready_percentage > 0 %}
+                                <span
+                                        class="distribution-band ready"
+                                        style="width: {{ success_distribution.ready_percentage }}%;"
+                                        title="{{ success_distribution.ready_count }} ready for challenge"
+                                ></span>
+                                {% endif %}
+
+                                {% if success_distribution.developing_percentage > 0 %}
+                                <span
+                                        class="distribution-band developing"
+                                        style="width: {{ success_distribution.developing_percentage }}%;"
+                                        title="{{ success_distribution.developing_count }} developing"
+                                ></span>
+                                {% endif %}
+
+                                {% if success_distribution.support_percentage > 0 %}
+                                <span
+                                        class="distribution-band support"
+                                        style="width: {{ success_distribution.support_percentage }}%;"
+                                        title="{{ success_distribution.support_count }} need support"
+                                ></span>
+                                {% endif %}
+
+                                {% if success_distribution.not_started_percentage > 0 %}
+                                <span
+                                        class="distribution-band not-started"
+                                        style="width: {{ success_distribution.not_started_percentage }}%;"
+                                        title="{{ success_distribution.not_started_count }} not started"
+                                ></span>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="distribution-reading-list">
+
+                                <div class="distribution-reading ready">
+
+                                    <span class="distribution-marker"></span>
+
+                                    <div>
+                                        <strong>
+                                            Ready for challenge
+                                        </strong>
+
+                                        <small>
+                                            Strong and consistent mission completion
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ success_distribution.ready_count }}
+                                    </b>
+
+                                    <em>
+                                        {{ success_distribution.ready_percentage }}%
+                                    </em>
+
+                                </div>
+
+                                <div class="distribution-reading developing">
+
+                                    <span class="distribution-marker"></span>
+
+                                    <div>
+                                        <strong>
+                                            Building consistency
+                                        </strong>
+
+                                        <small>
+                                            Learning is developing with guided practice
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ success_distribution.developing_count }}
+                                    </b>
+
+                                    <em>
+                                        {{ success_distribution.developing_percentage }}%
+                                    </em>
+
+                                </div>
+
+                                <div class="distribution-reading support">
+
+                                    <span class="distribution-marker"></span>
+
+                                    <div>
+                                        <strong>
+                                            Support opportunity
+                                        </strong>
+
+                                        <small>
+                                            Recent evidence suggests teacher review
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ success_distribution.support_count }}
+                                    </b>
+
+                                    <em>
+                                        {{ success_distribution.support_percentage }}%
+                                    </em>
+
+                                </div>
+
+                                <div class="distribution-reading not-started">
+
+                                    <span class="distribution-marker"></span>
+
+                                    <div>
+                                        <strong>
+                                            No evidence yet
+                                        </strong>
+
+                                        <small>
+                                            Learners have not started a recorded mission
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ success_distribution.not_started_count }}
+                                    </b>
+
+                                    <em>
+                                        {{ success_distribution.not_started_percentage }}%
+                                    </em>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <article class="analytics-panel planning-efficiency-panel">
+
+                            <header class="intelligence-panel-heading">
+
+                                <div>
+                                    <p class="section-label">
+                                        Computational Thinking
+                                    </p>
+
+                                    <h2>
+                                        Planning Efficiency
+                                    </h2>
+
+                                    <p>
+                                        Examine the command length of successful plans,
+                                        not simply whether learners reached the destination.
+                                    </p>
+                                </div>
+
+                                <span class="planning-average">
+
+                <small>
+                    Average plan
+                </small>
+
+                <strong>
+                    {{ planning_efficiency.average_plan }}
+                </strong>
+
+                <em>
+                    commands
+                </em>
+
+            </span>
+
+                            </header>
+
+                            <div class="planning-route">
+
+                                <div class="planning-route-line"></div>
+
+                                <article class="planning-stop efficient">
+
+                <span class="planning-stop-node">
+                    01
+                </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Efficient
+                                        </strong>
+
+                                        <small>
+                                            5 commands or fewer
+                                        </small>
+
+                                        <div class="planning-volume">
+
+                        <span
+                                style="width: {{ planning_efficiency.efficient_percentage }}%;"
+                        ></span>
+
+                                        </div>
+
+                                        <p>
+                                            {{ planning_efficiency.efficient_count }}
+                                            successful plans
+                                        </p>
+
+                                    </div>
+
+                                </article>
+
+                                <article class="planning-stop developing">
+
+                <span class="planning-stop-node">
+                    02
+                </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Developing
+                                        </strong>
+
+                                        <small>
+                                            6–8 commands
+                                        </small>
+
+                                        <div class="planning-volume">
+
+                        <span
+                                style="width: {{ planning_efficiency.developing_percentage }}%;"
+                        ></span>
+
+                                        </div>
+
+                                        <p>
+                                            {{ planning_efficiency.developing_count }}
+                                            successful plans
+                                        </p>
+
+                                    </div>
+
+                                </article>
+
+                                <article class="planning-stop extended">
+
+                <span class="planning-stop-node">
+                    03
+                </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Extended
+                                        </strong>
+
+                                        <small>
+                                            9 commands or more
+                                        </small>
+
+                                        <div class="planning-volume">
+
+                        <span
+                                style="width: {{ planning_efficiency.extended_percentage }}%;"
+                        ></span>
+
+                                        </div>
+
+                                        <p>
+                                            {{ planning_efficiency.extended_count }}
+                                            successful plans
+                                        </p>
+
+                                    </div>
+
+                                </article>
+
+                            </div>
+
+                            <footer class="planning-reading">
+
+                                <div>
+                <span>
+                    Shortest successful plan
+                </span>
+
+                                    <strong>
+                                        {{ planning_efficiency.shortest_plan }}
+                                    </strong>
+
+                                    <small>
+                                        commands
+                                    </small>
+                                </div>
+
+                                <div class="planning-reading-line"></div>
+
+                                <div>
+                <span>
+                    Longest successful plan
+                </span>
+
+                                    <strong>
+                                        {{ planning_efficiency.longest_plan }}
+                                    </strong>
+
+                                    <small>
+                                        commands
+                                    </small>
+                                </div>
+
+                                <p>
+                                    Shorter is not always better. The teacher should look for
+                                    purposeful planning, correct sequencing and fewer repeated
+                                    corrections.
+                                </p>
+
+                            </footer>
+
+                        </article>
+
+                    </section>
+
+                    <section class="analytics-behaviour-row">
+
+                        <article class="analytics-panel time-on-task-panel">
+
+                            <header class="intelligence-panel-heading">
+
+                                <div>
+                                    <p class="section-label">
+                                        Learning Behaviour
+                                    </p>
+
+                                    <h2>
+                                        Time on Task
+                                    </h2>
+
+                                    <p>
+                                        Compare quick, focused and extended activity without
+                                        treating time alone as a measure of ability.
+                                    </p>
+                                </div>
+
+                                <div class="time-average-reading">
+
+                                    <small>
+                                        Average session
+                                    </small>
+
+                                    <strong>
+                                        {{ time_on_task.average_time|floatformat:0 }}
+                                    </strong>
+
+                                    <em>
+                                        seconds
+                                    </em>
+
+                                </div>
+
+                            </header>
+
+                            <div class="time-spectrum">
+
+                                <div class="time-spectrum-track">
+
+                <span
+                        class="time-band quick"
+                        style="width: {{ time_on_task.quick_percentage }}%;"
+                ></span>
+
+                                    <span
+                                            class="time-band focused"
+                                            style="width: {{ time_on_task.focused_percentage }}%;"
+                                    ></span>
+
+                                    <span
+                                            class="time-band extended"
+                                            style="width: {{ time_on_task.extended_percentage }}%;"
+                                    ></span>
+
+                                </div>
+
+                                <div class="time-spectrum-labels">
+
+                <span>
+                    Quick
+                    <b>{{ time_on_task.quick_percentage }}%</b>
+                </span>
+
+                                    <span>
+                    Focused
+                    <b>{{ time_on_task.focused_percentage }}%</b>
+                </span>
+
+                                    <span>
+                    Extended
+                    <b>{{ time_on_task.extended_percentage }}%</b>
+                </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="time-reading-list">
+
+                                <article class="time-reading quick">
+
+                                    <span class="time-reading-node"></span>
+
+                                    <div>
+                                        <strong>
+                                            Quick activity
+                                        </strong>
+
+                                        <small>
+                                            Less than 45 seconds
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ time_on_task.quick_count }}
+                                    </b>
+
+                                    <p>
+                                        May show confidence, familiarity or rushed interaction.
+                                    </p>
+
+                                </article>
+
+                                <article class="time-reading focused">
+
+                                    <span class="time-reading-node"></span>
+
+                                    <div>
+                                        <strong>
+                                            Focused activity
+                                        </strong>
+
+                                        <small>
+                                            45–120 seconds
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ time_on_task.focused_count }}
+                                    </b>
+
+                                    <p>
+                                        Represents the expected planning and execution range.
+                                    </p>
+
+                                </article>
+
+                                <article class="time-reading extended">
+
+                                    <span class="time-reading-node"></span>
+
+                                    <div>
+                                        <strong>
+                                            Extended activity
+                                        </strong>
+
+                                        <small>
+                                            More than 120 seconds
+                                        </small>
+                                    </div>
+
+                                    <b>
+                                        {{ time_on_task.extended_count }}
+                                    </b>
+
+                                    <p>
+                                        May indicate persistence, exploration or a support need.
+                                    </p>
+
+                                </article>
+
+                            </div>
+
+                            <footer class="time-range-reading">
+
+            <span>
+                Shortest
+                <strong>{{ time_on_task.shortest_time|floatformat:0 }}s</strong>
+            </span>
+
+                                <i></i>
+
+                                <span>
+                Longest
+                <strong>{{ time_on_task.longest_time|floatformat:0 }}s</strong>
+            </span>
+
+                                <p>
+                                    Time becomes meaningful when interpreted alongside success,
+                                    command choices and repeated behaviour.
+                                </p>
+
+                            </footer>
+
+                        </article>
+
+                        <article class="analytics-panel destination-progress-panel">
+
+                            <header class="intelligence-panel-heading">
+
+                                <div>
+                                    <p class="section-label">
+                                        Learning Journey
+                                    </p>
+
+                                    <h2>
+                                        Destination Progress
+                                    </h2>
+
+                                    <p>
+                                        Follow participation and mission completion across the
+                                        Find Home learning journey.
+                                    </p>
+                                </div>
+
+                            </header>
+
+                            <div class="destination-route">
+
+                                <div class="destination-route-line"></div>
+
+                                {% for destination in destination_progress %}
+
+                                <article class="destination-stop {{ destination.state_code }}">
+
+                                    <div class="destination-node">
+                                        {{ destination.stage|stringformat:"02d" }}
+                                    </div>
+
+                                    <div class="destination-content">
+
+                                        <div class="destination-heading">
+
+                                            <div>
+                                                <strong>
+                                                    {{ destination.destination }}
+                                                </strong>
+
+                                                <small>
+                                                    {{ destination.learner_count }}
+                                                    learner{{ destination.learner_count|pluralize }}
+                                                    participated
+                                                </small>
+                                            </div>
+
+                                            <span>
+                            {{ destination.completion_rate }}%
+                        </span>
+
+                                        </div>
+
+                                        <div class="destination-progress-track">
+
+                        <span
+                                class="{{ destination.state_code }}"
+                                style="width: {{ destination.completion_rate }}%;"
+                        ></span>
+
+                                        </div>
+
+                                        <div class="destination-reading">
+
+                                            <small>
+                                                {{ destination.successful_attempts }}
+                                                of
+                                                {{ destination.total_attempts }}
+                                                attempts completed
+                                            </small>
+
+                                            <b>
+                                                {{ destination.state_label }}
+                                            </b>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </article>
+
+                    </section>
+
+                    <section class="analytics-panel computational-signal-panel">
+
+                        <header class="analytics-panel-header computational-signal-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Computational Thinking
+                                </p>
+
+                                <h2>
+                                    Signal Map
+                                </h2>
+
+                                <p>
+                                    Each signal connects recorded gameplay evidence to a future
+                                    adaptive learning decision.
+                                </p>
+
+                            </div>
+
+                            <span class="computational-signal-count">
+            {{ computational_thinking_indicators|length }}
+            indicators
+        </span>
+
+                        </header>
+
+                        <div class="computational-signal-map">
+
+                            {% for indicator in computational_thinking_indicators %}
+
+                            <article class="computational-signal {{ indicator.state_code }}">
+
+                                <div class="computational-signal-top">
+
+                                    <div class="computational-signal-identity">
+
+                    <span class="computational-signal-number">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+
+                                        <div>
+
+                                            <small>
+                                                {{ indicator.state_label }}
+                                            </small>
+
+                                            <h3>
+                                                {{ indicator.title }}
+                                            </h3>
+
+                                        </div>
+
+                                    </div>
+
+                                    <strong class="computational-signal-score">
+                                        {{ indicator.score }}%
+                                    </strong>
+
+                                </div>
+
+                                <div class="computational-signal-track">
+
+                <span
+                        class="{{ indicator.state_code }}"
+                        style="width: {{ indicator.score }}%;"
+                ></span>
+
+                                </div>
+
+                                <div class="computational-signal-evidence">
+
+                                    <div>
+
+                    <span>
+                        Evidence
+                    </span>
+
+                                        <p>
+                                            {{ indicator.evidence }}
+                                        </p>
+
+                                    </div>
+
+                                    <div>
+
+                    <span>
+                        Adaptive use
+                    </span>
+
+                                        <p>
+                                            {{ indicator.adaptive_signal }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                            {% empty %}
+
+                            <div class="analytics-empty-state">
+
+                                <strong>
+                                    No computational-thinking signals yet
+                                </strong>
+
+                                <p>
+                                    Signals will appear after learners begin completing
+                                    Find Home missions.
+                                </p>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <footer class="computational-signal-footer">
+
+        <span class="computational-signal-footer-label">
+            How this supports CLIP
+        </span>
+
+                            <div class="computational-pipeline">
+
+                                <span>Gameplay</span>
+                                <i>→</i>
+                                <span>Evidence</span>
+                                <i>→</i>
+                                <span>Learning State</span>
+                                <i>→</i>
+                                <span>Adaptive Decision</span>
+
+                            </div>
+
+                            <p>
+                                These class-level indicators support teacher interpretation now.
+                                The learner-level versions will later feed personalised mission
+                                generation, hint timing and progression decisions.
+                            </p>
+
+                        </footer>
+
+                    </section>
+
+                    <section class="analytics-panel classroom-insight-panel">
+
+                        <header class="analytics-panel-header classroom-insight-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Classroom Intelligence
+                                </p>
+
+                                <h2>
+                                    Billy's Classroom Insight
+                                </h2>
+
+                                <p>
+                                    A classroom interpretation generated from recorded learner
+                                    evidence. Every conclusion below can be traced back to
+                                    observable gameplay.
+                                </p>
+
+                            </div>
+
+                            <div class="insight-status {{ classroom_insight.state_code }}">
+
+                                <strong>
+                                    {{ classroom_insight.state_label }}
+                                </strong>
+
+                                <small>
+                                    {{ classroom_insight.confidence_label }}
+                                </small>
+
+                            </div>
+
+                        </header>
+
+                        <div class="billy-classroom-message">
+
+                            <div class="billy-message-identity">
+
+                                <div class="billy-message-avatar">
+                                    B
+                                </div>
+
+                                <div>
+
+                                    <small>
+                                        Billy · Classroom Learning Guide
+                                    </small>
+
+                                    <strong>
+                                        Here is what I can see in the learning evidence
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <blockquote>
+                                {{ billy_classroom_message.teacher_message }}
+                            </blockquote>
+
+                            <div class="billy-message-focus">
+
+        <span>
+            Current focus
+        </span>
+
+                                <strong>
+                                    {{ billy_classroom_message.focus }}
+                                </strong>
+
+                                <p>
+                                    {{ billy_classroom_message.learner_message }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <section class="teacher-next-action">
+
+                            <div class="teacher-next-action-label">
+
+        <span>
+            Suggested next learning experience
+        </span>
+
+                                <strong>
+                                    {{ classroom_insight.adaptive_focus }}
+                                </strong>
+
+                            </div>
+
+                            <p>
+                                {{ classroom_insight.next_experience }}
+                            </p>
+
+                        </section>
+
+                        <details class="insight-reasoning-details">
+
+                            <summary>
+
+        <span>
+            View the evidence behind this insight
+        </span>
+
+                                <small>
+                                    Observation, interpretation and recorded evidence
+                                </small>
+
+                            </summary>
+
+                            <div class="insight-reasoning-content">
+
+                                <div class="classroom-insight-grid">
+
+                                    <article class="insight-card observation-card">
+
+                <span class="insight-tag">
+                    Recorded Observation
+                </span>
+
+                                        <p>
+                                            {{ classroom_insight.observation }}
+                                        </p>
+
+                                    </article>
+
+                                    <article class="insight-card interpretation-card">
+
+                <span class="insight-tag">
+                    Educational Interpretation
+                </span>
+
+                                        <p>
+                                            {{ classroom_insight.interpretation }}
+                                        </p>
+
+                                    </article>
+
+                                </div>
+
+                                <section class="insight-evidence-section">
+
+                                    <h3>
+                                        Evidence used
+                                    </h3>
+
+                                    <ul class="insight-evidence-list">
+
+                                        {% for item in classroom_insight.evidence %}
+
+                                        <li>
+
+                                            <span class="evidence-dot"></span>
+
+                                            <span>
+                            {{ item }}
+                        </span>
+
+                                        </li>
+
+                                        {% empty %}
+
+                                        <li>
+
+                                            <span class="evidence-dot"></span>
+
+                                            <span>
+                            More learner activity is required before a
+                            reliable evidence pattern can be displayed.
+                        </span>
+
+                                        </li>
+
+                                        {% endfor %}
+
+                                    </ul>
+
+                                </section>
+
+                                <div class="insight-reasoning-note">
+
+                                    <strong>
+                                        Why this is explainable
+                                    </strong>
+
+                                    <p>
+                                        Billy communicates a conclusion produced from recorded
+                                        learner behaviour. The communication layer cannot add a
+                                        new educational claim or change the underlying evidence.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </details>
+
+
+                    </section>
+
+                    <section
+                            class="analytics-panel daily-evidence-panel"
+                            id="daily-learning-pulse"
+                    >
+
+                        <header class="analytics-panel-header">
+
+                            <div>
+
+                                <p class="section-label">
+                                    Daily Evidence
+                                </p>
+
+                                <h2>
+                                    Learning Pulse
+                                </h2>
+
+                                <p>
+                                    Compact learner-by-day evidence showing participation,
+                                    success, planning length and completion time.
+                                </p>
+
+                            </div>
+
+                            <div class="analytics-panel-tools">
+
+                                <label class="analytics-filter-field">
+
+        <span>
+            Learner
+        </span>
+
+                                    <select id="analytics-learner-filter">
+
+                                        <option value="all">
+                                            All learners
+                                        </option>
+
+                                        {% for learner in learner_records %}
+
+                                        <option value="{{ learner.user.username|lower }}">
+                                            {{ learner.display_name }}
+                                        </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                </label>
+
+                                <label class="analytics-filter-field">
+
+        <span>
+            Learning state
+        </span>
+
+                                    <select id="analytics-state-filter">
+
+                                        <option value="all">
+                                            All states
+                                        </option>
+
+                                        <option value="strong">
+                                            Ready for challenge
+                                        </option>
+
+                                        <option value="developing">
+                                            Building consistency
+                                        </option>
+
+                                        <option value="support">
+                                            Review recommended
+                                        </option>
+
+                                    </select>
+
+                                </label>
+
+                                <span class="analytics-record-count">
+                                        {{ stats|length }} records
+                                </span>
+
+                            </div>
+
+                        </header>
+
+                        <div class="analytics-table-heading">
+
+                            <span>Learner</span>
+                            <span>Sessions</span>
+                            <span>Mission success</span>
+                            <span>Plan</span>
+                            <span>Time</span>
+                            <span>Learning state</span>
+                            <span></span>
+
+                        </div>
+
+                        <div class="analytics-evidence-list">
+
+                            {% for row in stats %}
+
+                            <article
+                                    class="analytics-evidence-row"
+                                    data-learner="{{ row.user__username|lower }}"
+                                    data-state="{{ row.state_code }}"
+                            >
+
+                                <div class="analytics-learner-identity">
+
+                                    <span class="analytics-learner-avatar">
+                                        {{ row.user__username|first|upper }}
+                                    </span>
+
+                                    <div>
+                                        <strong>
+                                            {{ row.user__username }}
+                                        </strong>
+
+                                        <small>
+                                            {{ row.date|date:"j M Y" }}
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                                <div class="analytics-value">
+
+                                    <strong>
+                                        {{ row.total_sessions }}
+                                    </strong>
+
+                                    <small>
+                                        session{{ row.total_sessions|pluralize }}
+                                    </small>
+
+                                </div>
+
+                                <div class="analytics-success-cell">
+
+                                    <div class="analytics-success-heading">
+
+                                        <strong>
+                                            {{ row.success_rate }}%
+                                        </strong>
+
+                                        <small>
+                                            {{ row.successful_sessions }}/{{ row.total_sessions }}
+                                        </small>
+
+                                    </div>
+
+                                    <div class="analytics-progress-track">
+
+                                        <span
+                                                class="{{ row.state_code }}"
+                                                style="width: {{ row.success_rate }}%;"
+                                        ></span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="analytics-value">
+
+                                    <strong>
+                                        {{ row.avg_moves|floatformat:1 }}
+                                    </strong>
+
+                                    <small>
+                                        commands
+                                    </small>
+
+                                </div>
+
+                                <div class="analytics-value">
+
+                                    <strong>
+                                        {{ row.avg_time|floatformat:0 }}
+                                    </strong>
+
+                                    <small>
+                                        seconds
+                                    </small>
+
+                                </div>
+
+                                <div>
+
+                                    <span class="analytics-state {{ row.state_code }}">
+                                        {{ row.learning_state }}
+                                    </span>
+
+                                </div>
+
+                                <a
+                                        href="{% url 'teacher_learner_profile' row.user__id %}"
+                                        class="analytics-open-learner"
+                                        aria-label="Open {{ row.user__username }} learner record"
+                                >
+                                    →
+                                </a>
+
+                            </article>
+
+                            {% empty %}
+
+                            <div class="analytics-empty-state">
+
+                                <strong>
+                                    No classroom evidence yet
+                                </strong>
+
+                                <p>
+                                    Learner activity will appear here after
+                                    Find Home missions are attempted.
+                                </p>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <aside class="analytics-side-column">
+
+                    <article class="analytics-panel analytics-class-pulse">
+
+                        <header class="analytics-compact-heading">
+
+                            <div>
+                                <p class="section-label">
+                                    Class Pulse
+                                </p>
+
+                                <h3>
+                                    Current classroom
+                                </h3>
+                            </div>
+
+                            <span class="analytics-live">
+                                <span></span>
+                                Live
+                            </span>
+
+                        </header>
+
+                        <div class="analytics-class-number">
+                            {{ dashboard_summary.total_learners }}
+                        </div>
+
+                        <p>
+                            learners currently tracked
+                        </p>
+
+                        <div class="analytics-class-progress">
+
+                            <div>
+                                <span>Overall completion</span>
+
+                                <strong>
+                                    {{ dashboard_summary.completion_rate }}%
+                                </strong>
+                            </div>
+
+                            <div class="analytics-progress-track">
+
+                                <span
+                                        class="strong"
+                                        style="width: {{ dashboard_summary.completion_rate }}%;"
+                                ></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="analytics-mini-metrics">
+
+                            <div>
+                                <strong>
+                                    {{ dashboard_summary.successful_sessions }}
+                                </strong>
+
+                                <span>
+                                    Successful trials
+                                </span>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ dashboard_summary.learners_needing_retry }}
+                                </strong>
+
+                                <span>
+                                    Need retry
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <article class="analytics-panel analytics-state-summary">
+
+                        <header class="analytics-compact-heading">
+
+                            <div>
+                                <p class="section-label">
+                                    Educational Reading
+                                </p>
+
+                                <h3>
+                                    Current patterns
+                                </h3>
+                            </div>
+
+                        </header>
+
+                        <div class="analytics-state-list">
+
+                            <div class="analytics-state-item strong">
+
+                                <span></span>
+
+                                <div>
+                                    <strong>
+                                        {{ strongest_days_count }}
+                                    </strong>
+
+                                    <small>
+                                        Ready for challenge
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="analytics-state-item developing">
+
+                                <span></span>
+
+                                <div>
+                                    <strong>
+                                        {{ dashboard_summary.total_learners }}
+                                    </strong>
+
+                                    <small>
+                                        Classroom learners tracked
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="analytics-state-item support">
+
+                                <span></span>
+
+                                <div>
+                                    <strong>
+                                        {{ support_days_count }}
+                                    </strong>
+
+                                    <small>
+                                        Review opportunities
+                                    </small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <article class="analytics-guidance-card">
+
+                        <span class="analytics-guidance-icon">
+                            B
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Billy’s Analytics Tip
+                            </small>
+
+                            <strong>
+                                Look for repeated patterns
+                            </strong>
+
+                            <p>
+                                One unsuccessful attempt may be exploration.
+                                Repeated difficulty across several sessions is
+                                more useful evidence for teacher action.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </aside>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const learnerFilter = document.getElementById(
+            "analytics-learner-filter"
+        );
+
+        const stateFilter = document.getElementById(
+            "analytics-state-filter"
+        );
+
+        const rows = document.querySelectorAll(
+            ".analytics-evidence-row"
+        );
+
+        function filterEvidenceRows() {
+            const selectedLearner = learnerFilter.value;
+            const selectedState = stateFilter.value;
+
+            rows.forEach(function (row) {
+                const learnerMatches =
+                    selectedLearner === "all" ||
+                    row.dataset.learner === selectedLearner;
+
+                const stateMatches =
+                    selectedState === "all" ||
+                    row.dataset.state === selectedState;
+
+                row.hidden = !(
+                    learnerMatches &&
+                    stateMatches
+                );
+            });
+        }
+
+        learnerFilter.addEventListener(
+            "change",
+            filterEvidenceRows
+        );
+
+        stateFilter.addEventListener(
+            "change",
+            filterEvidenceRows
+        );
+    });
+</script>
+
+</body>
+</html>

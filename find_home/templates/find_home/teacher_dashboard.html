@@ -1,0 +1,1152 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Teacher Dashboard | Find Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'find_home/css/teacher_dashboard.css' %}?v=35">
+</head>
+
+<body>
+
+<div class="teacher-workspace">
+
+    <aside class="workspace-sidebar">
+
+        <div class="workspace-brand">
+            <div class="brand-symbol">
+                <span>C</span>
+            </div>
+
+            <div class="brand-copy">
+                <strong>Cyrup</strong>
+                <small>Teacher Workspace</small>
+            </div>
+        </div>
+
+        <nav class="workspace-navigation">
+
+            <p class="navigation-label">Workspace</p>
+
+            <a href="#workspace-overview"
+               class="workspace-nav-item active">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+                    </svg>
+                </span>
+
+                <span>Overview</span>
+            </a>
+
+            <a href="#today-lesson"
+               class="workspace-nav-item">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h11a3 3 0 0 1 3 3v15H7a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2Zm2 14a2 2 0 0 0-2 2h12V6a1 1 0 0 0-1-1H5v10.54A4 4 0 0 1 7 15h8v2H7Z"/>
+                    </svg>
+                </span>
+
+                <span>Teaching</span>
+            </a>
+
+            <a href="#learner-records"
+               class="workspace-nav-item">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-9 9a9 9 0 0 1 18 0H3Z"/>
+                    </svg>
+                </span>
+
+                <span>Learners</span>
+            </a>
+
+            <a href="{% url 'teacher_analytics' %}"
+               class="workspace-nav-item">
+
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19h14v2H5v-2Zm1-2V9h3v8H6Zm5 0V3h3v14h-3Zm5 0v-6h3v6h-3Z"/>
+                </svg>
+            </span>
+
+                <span>Analytics</span>
+            </a>
+
+            <a href="#curriculum"
+               class="workspace-nav-item">
+
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3 2 8l10 5 8-4v6h2V8L12 3Zm-6 9v4l6 3 6-3v-4l-6 3-6-3Z"/>
+                    </svg>
+                </span>
+
+                <span>Curriculum</span>
+            </a>
+
+
+        </nav>
+
+        <div class="sidebar-support-card">
+            <span class="support-label">Cyrup Intelligence</span>
+
+            <strong>Teaching support is active</strong>
+
+            <p>
+                Learning evidence will be organised into clear,
+                teacher-ready decisions.
+            </p>
+
+            <span class="support-status">
+                <span></span>
+                CIEM connected
+            </span>
+        </div>
+
+        <div class="sidebar-profile">
+
+            <div class="profile-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>{{ request.user.username }}</strong>
+                <small>Teacher account</small>
+            </div>
+
+            <a href="{% url 'logout' %}"
+               class="profile-logout"
+               aria-label="Log out">
+                →
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="workspace-main">
+
+        <div class="dashboard-shell"
+             id="workspace-overview">
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-welcome">
+
+                    <p class="eyebrow">
+                        Find Home Teacher Workspace
+                    </p>
+
+                    <h1>
+                        Welcome back,
+                        {{ request.user.username|title }}
+                    </h1>
+
+                    <p class="subtitle">
+                        Stage {{ teaching_scheme.stage }} is ready. Review today’s lesson,
+                        monitor learner progress and identify who may need additional support.
+                    </p>
+
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <a href="{% url 'game' %}"
+                       class="header-action secondary-action">
+                        Preview Game
+                    </a>
+
+                    <a href="#today-lesson"
+                       class="header-action primary-action">
+                        Open Today’s Lesson
+                    </a>
+
+                </div>
+
+            </header>
+
+            <section class="workspace-overview-grid">
+
+                <article class="today-lesson-card">
+
+                    <div class="lesson-card-content">
+
+                        <div class="lesson-card-top">
+
+                <span class="lesson-status">
+                    Today’s Lesson
+                </span>
+
+                            <span class="lesson-stage">
+                    Stage {{ teaching_scheme.stage }}
+                </span>
+
+                        </div>
+
+                        <p class="lesson-concept">
+                            {{ teaching_scheme.concept }}
+                        </p>
+
+                        <h2>
+                            {{ teaching_scheme.lesson_title }}
+                        </h2>
+
+                        <p class="lesson-summary">
+                            Introduce learners to ordered instructions, movement planning
+                            and correcting mistakes before they complete the mission
+                            independently.
+                        </p>
+
+                        <div class="lesson-meta">
+
+                <span>
+                    <strong>{{ teaching_scheme.lesson_duration }}</strong>
+                    Lesson duration
+                </span>
+
+                            <span>
+                    <strong>
+                        {{ teaching_scheme.learning_objectives|length }}
+                    </strong>
+                    Learning objectives
+                </span>
+
+                            <span>
+                    <strong>
+                        {{ teaching_scheme.competencies|length }}
+                    </strong>
+                    Competencies
+                </span>
+
+                        </div>
+
+                        <a href="#today-lesson"
+                           class="lesson-primary-action">
+                            Continue Lesson
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                    <div class="lesson-visual"
+                         aria-hidden="true">
+
+                        <div class="lesson-orbit orbit-one"></div>
+                        <div class="lesson-orbit orbit-two"></div>
+
+                        <div class="command-route">
+
+                            <span class="route-school">S</span>
+
+                            <span class="route-command">
+                    ↑
+                </span>
+
+                            <span class="route-command">
+                    →
+                </span>
+
+                            <span class="route-command">
+                    ↑
+                </span>
+
+                            <span class="route-home">H</span>
+
+                        </div>
+
+                        <div class="visual-caption">
+                            Plan • Test • Improve
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <div class="overview-side-column">
+
+                    <article class="class-pulse-card">
+
+                        <div class="compact-card-header">
+
+                            <div>
+                                <p class="section-label">
+                                    Class Pulse
+                                </p>
+
+                                <h3>
+                                    Today’s overview
+                                </h3>
+                            </div>
+
+                            <span class="live-indicator">
+                    <span></span>
+                    Live
+                </span>
+
+                        </div>
+
+                        <div class="class-pulse-number">
+                            {{ dashboard_summary.total_learners }}
+                        </div>
+
+                        <p class="class-pulse-label">
+                            learners currently tracked
+                        </p>
+
+                        <div class="class-progress">
+
+                            <div class="class-progress-header">
+                                <span>Overall completion</span>
+
+                                <strong>
+                                    {{ dashboard_summary.completion_rate }}%
+                                </strong>
+                            </div>
+
+                            <div class="class-progress-track">
+                                <span style="width: {{ dashboard_summary.completion_rate }}%;"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="pulse-details">
+
+                            <div>
+                                <strong>
+                                    {{ dashboard_summary.successful_sessions }}
+                                </strong>
+
+                                <span>
+            Successful trials
+        </span>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ dashboard_summary.learners_needing_retry }}
+                                </strong>
+
+                                <span>
+            Need another attempt
+        </span>
+                            </div>
+
+                        </div>
+
+                        <a href="{% url 'teacher_analytics' %}"
+                           class="workspace-secondary-button">
+                            Open Analytics →
+                        </a>
+
+                    </article>
+
+                    <article class="billy-tip-card">
+
+                        <div class="billy-avatar">
+                            B
+                        </div>
+
+                        <div class="billy-tip-content">
+
+                            <div class="billy-tip-heading">
+                                <span>Billy’s Teaching Tip</span>
+                                <small>Stage {{ teaching_scheme.stage }}</small>
+                            </div>
+
+                            <p>
+                                Before learners press Run, ask them to point to every
+                                command and predict where the Explorer will move.
+                            </p>
+
+                            <a href="#today-lesson">
+                                View teacher guidance →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="workspace-panels">
+
+                <article class="workspace-panel workspace-panel-primary">
+
+                    <div class="workspace-panel-copy">
+
+            <span class="workspace-panel-label">
+                    Classroom Ready
+            </span>
+
+                        <h2>
+                            Your classroom is ready for today's learning.
+                        </h2>
+
+                        <p>
+                            You currently have <strong>{{ dashboard_summary.total_learners }}</strong> learners,
+                            <strong>{{ dashboard_summary.total_sessions }}</strong> recorded learning sessions,
+                            and <strong>{{ dashboard_summary.total_insights }}</strong> learning signals ready
+                            for review. Continue today's coding journey or open your learner workspace.
+                        </p>
+
+                        <div class="workspace-panel-actions">
+
+                            <a href="#learner-records"
+                               class="workspace-primary-button">
+
+                                View Learners →
+
+                            </a>
+
+                            <a href="#today-lesson"
+                               class="workspace-secondary-button">
+
+                                Open Lesson
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="workspace-panel-visual">
+
+                        <img
+                                src="{% static 'find_home/images/storyset/classroom.svg' %}"
+                                alt="Today's classroom">
+
+                    </div>
+
+                </article>
+
+                <div class="workspace-secondary-panels">
+
+                    <article class="workspace-mini-panel">
+
+            <span class="workspace-mini-label">
+                Learning Journey
+            </span>
+
+                        <h3>
+                            {{ dashboard_summary.total_sessions }}
+                        </h3>
+
+                        <p>
+                            Recorded learning interactions across classroom missions.
+                        </p>
+
+                    </article>
+
+                    <article class="workspace-mini-panel">
+
+            <span class="workspace-mini-label">
+                Learning Signals
+            </span>
+
+                        <h3>
+                            {{ dashboard_summary.total_insights }}
+                        </h3>
+
+                        <p>
+                            Evidence awaiting educational interpretation.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="lesson-studio"
+                     id="today-lesson">
+
+                <div class="lesson-studio-header">
+
+                    <div class="lesson-studio-title">
+
+            <span class="studio-kicker">
+                Stage {{ teaching_scheme.stage }} Lesson Studio
+            </span>
+
+                        <h2>{{ teaching_scheme.lesson_title }}</h2>
+
+                        <p>
+                            Deliver a structured lesson, observe learner behaviour and
+                            connect classroom evidence to the Find Home mission.
+                        </p>
+
+                    </div>
+
+                    <div class="studio-actions">
+
+            <span class="studio-concept">
+                {{ teaching_scheme.concept }}
+            </span>
+
+                        <span class="studio-duration">
+                {{ teaching_scheme.lesson_duration }}
+            </span>
+
+                        <a href="{% url 'game' %}"
+                           class="studio-preview-action">
+                            Preview Mission
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="lesson-studio-layout">
+
+                    <aside class="lesson-flow-panel">
+
+                        <div class="flow-panel-heading">
+                            <p class="section-label">Lesson Flow</p>
+                            <h3>Teaching sequence</h3>
+                        </div>
+
+                        <div class="lesson-flow">
+
+                            <a href="#lesson-objectives"
+                               class="flow-step active">
+
+                                <span class="flow-number">01</span>
+
+                                <div>
+                                    <strong>Prepare</strong>
+                                    <small>Objectives and teacher knowledge</small>
+                                </div>
+
+                            </a>
+
+                            <a href="#lesson-demonstration"
+                               class="flow-step">
+
+                                <span class="flow-number">02</span>
+
+                                <div>
+                                    <strong>Demonstrate</strong>
+                                    <small>Model the coding concept</small>
+                                </div>
+
+                            </a>
+
+                            <a href="#lesson-guided-practice"
+                               class="flow-step">
+
+                                <span class="flow-number">03</span>
+
+                                <div>
+                                    <strong>Practise Together</strong>
+                                    <small>Guide learner thinking</small>
+                                </div>
+
+                            </a>
+
+                            <a href="#lesson-independent-practice"
+                               class="flow-step">
+
+                                <span class="flow-number">04</span>
+
+                                <div>
+                                    <strong>Independent Mission</strong>
+                                    <small>Observe without solving</small>
+                                </div>
+
+                            </a>
+
+                            <a href="#lesson-reflection"
+                               class="flow-step">
+
+                                <span class="flow-number">05</span>
+
+                                <div>
+                                    <strong>Reflect</strong>
+                                    <small>Discuss evidence and learning</small>
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                        <div class="lesson-readiness-card">
+
+                            <div class="readiness-icon">✓</div>
+
+                            <div>
+                                <span>Lesson readiness</span>
+                                <strong>Ready to teach</strong>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                    <div class="lesson-studio-content">
+
+                        <section class="studio-section"
+                                 id="lesson-objectives">
+
+                            <div class="studio-section-heading">
+
+                                <div>
+                                    <p class="section-label">Prepare</p>
+                                    <h3>Lesson direction</h3>
+                                </div>
+
+                                <span class="section-step-badge">01</span>
+
+                            </div>
+
+                            <div class="preparation-grid">
+
+                                <article class="studio-content-card">
+
+                                    <div class="content-card-heading">
+                            <span class="content-card-icon purple-icon">
+                                ◎
+                            </span>
+
+                                        <div>
+                                            <small>Learners will</small>
+                                            <h4>Learning Objectives</h4>
+                                        </div>
+                                    </div>
+
+                                    <ul class="studio-list">
+                                        {% for objective in teaching_scheme.learning_objectives %}
+                                        <li>{{ objective }}</li>
+                                        {% empty %}
+                                        <li>No learning objectives have been added.</li>
+                                        {% endfor %}
+                                    </ul>
+
+                                </article>
+
+                                <article class="studio-content-card">
+
+                                    <div class="content-card-heading">
+                            <span class="content-card-icon blue-icon">
+                                i
+                            </span>
+
+                                        <div>
+                                            <small>Teacher understanding</small>
+                                            <h4>Lesson Notes</h4>
+                                        </div>
+                                    </div>
+
+                                    <ul class="studio-list">
+                                        {% for note in teaching_scheme.lesson_notes %}
+                                        <li>{{ note }}</li>
+                                        {% empty %}
+                                        <li>No lesson notes have been added.</li>
+                                        {% endfor %}
+                                    </ul>
+
+                                </article>
+
+                            </div>
+
+                        </section>
+
+                        <details class="lesson-phase"
+                                 id="lesson-demonstration"
+                                 open>
+
+                            <summary>
+
+                                <span class="phase-number blue-phase">02</span>
+
+                                <div class="phase-heading">
+                                    <small>Model the concept</small>
+                                    <strong>Teacher Demonstration</strong>
+                                </div>
+
+                                <span class="phase-toggle">+</span>
+
+                            </summary>
+
+                            <div class="phase-content">
+
+                                <ol class="phase-step-list">
+                                    {% for step in teaching_scheme.teacher_demonstration %}
+                                    <li>
+                                        <span>{{ forloop.counter|stringformat:"02d" }}</span>
+                                        <p>{{ step }}</p>
+                                    </li>
+                                    {% empty %}
+                                    <li>
+                                        <p>No demonstration steps have been added.</p>
+                                    </li>
+                                    {% endfor %}
+                                </ol>
+
+                            </div>
+
+                        </details>
+
+                        <details class="lesson-phase"
+                                 id="lesson-guided-practice">
+
+                            <summary>
+
+                                <span class="phase-number orange-phase">03</span>
+
+                                <div class="phase-heading">
+                                    <small>Practise together</small>
+                                    <strong>Guided Practice</strong>
+                                </div>
+
+                                <span class="phase-toggle">+</span>
+
+                            </summary>
+
+                            <div class="phase-content">
+
+                                <ul class="guided-practice-list">
+                                    {% for activity in teaching_scheme.guided_practice %}
+                                    <li>
+                                        <span>→</span>
+                                        <p>{{ activity }}</p>
+                                    </li>
+                                    {% empty %}
+                                    <li>
+                                        <p>No guided activities have been added.</p>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+
+                            </div>
+
+                        </details>
+
+                        <details class="lesson-phase"
+                                 id="lesson-independent-practice">
+
+                            <summary>
+
+                                <span class="phase-number pink-phase">04</span>
+
+                                <div class="phase-heading">
+                                    <small>Learner application</small>
+                                    <strong>Independent Gameplay</strong>
+                                </div>
+
+                                <span class="phase-toggle">+</span>
+
+                            </summary>
+
+                            <div class="phase-content">
+
+                                <ul class="guided-practice-list">
+                                    {% for activity in teaching_scheme.independent_practice %}
+                                    <li>
+                                        <span>→</span>
+                                        <p>{{ activity }}</p>
+                                    </li>
+                                    {% empty %}
+                                    <li>
+                                        <p>No independent activities have been added.</p>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+
+                            </div>
+
+                        </details>
+
+                        <section class="reflection-section"
+                                 id="lesson-reflection">
+
+                            <div class="reflection-heading">
+
+                                <div>
+                                    <p class="section-label">Reflect</p>
+                                    <h3>Questions to deepen learning</h3>
+                                </div>
+
+                                <span class="section-step-badge reflection-badge">
+                        05
+                    </span>
+
+                            </div>
+
+                            <div class="reflection-question-grid">
+
+                                {% for question in teaching_scheme.reflection_questions %}
+
+                                <article class="reflection-question">
+
+                            <span class="question-number">
+                                {{ forloop.counter|stringformat:"02d" }}
+                            </span>
+
+                                    <p>{{ question }}</p>
+
+                                </article>
+
+                                {% empty %}
+
+                                <article class="reflection-question">
+                                    <p>No reflection questions have been added.</p>
+                                </article>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </section>
+
+                        <footer class="lesson-studio-footer">
+
+                            <div class="assessment-focus">
+
+                                <span>Assessment focus</span>
+
+                                <div>
+                                    {% for focus in teaching_scheme.assessment_focus %}
+                                    <strong>{{ focus }}</strong>
+                                    {% empty %}
+                                    <strong>No assessment focus added</strong>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+
+                            <a href="{% url 'game' %}"
+                               class="start-lesson-action">
+                                Start Lesson Preview
+                                <span>→</span>
+                            </a>
+
+                        </footer>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="panel learner-workspace-panel"
+                     id="learner-records">
+
+                    <div class="learner-hero">
+
+                        <div class="learner-hero-copy">
+
+                            <div class="learner-hero-topline">
+
+                                <p class="section-label">
+                                    My Learners
+                                </p>
+
+                                <span class="learner-count-badge">
+                {{ learner_records|length }} Learners
+            </span>
+
+                            </div>
+
+                            <h2>
+                                Individual Learning Records
+                            </h2>
+
+                            <p>
+                                Review progress, identify support needs and open each
+                                learner’s complete educational record.
+                            </p>
+
+                        </div>
+
+                        <div class="learner-hero-art"
+                             aria-hidden="true">
+
+                            <div class="learner-art-orbit orbit-large"></div>
+                            <div class="learner-art-orbit orbit-small"></div>
+
+                            <img
+                                    src="{% static 'find_home/images/storyset/classrom_02.svg' %}"
+                                    alt=""
+                                    class="learner-storyset-image"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="learner-card-grid">
+
+                        {% for learner in learner_records %}
+
+                        <article class="learner-card">
+
+                            <div class="learner-card-top">
+
+                                <div class="learner-avatar">
+
+                                    {{ learner.initial }}
+
+                                </div>
+
+                                <div class="learner-title">
+
+                                    <h3>
+
+                                        {{ learner.display_name }}
+
+                                    </h3>
+
+                                    <span>
+
+                        Stage {{ learner.current_level }}
+
+                    </span>
+
+                                </div>
+
+                                <div class="learner-stars">
+
+                                    ⭐ {{ learner.total_stars }}
+
+                                </div>
+
+                            </div>
+
+                            <div class="learner-progress">
+
+                                <div class="progress-header">
+
+                    <span>
+
+                        Mission Completion
+
+                    </span>
+
+                                    <strong>
+
+                                        {{ learner.completion_rate }}%
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="progress-track">
+
+                    <span
+                            style="width: {{ learner.completion_rate }}%;">
+                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="learner-stat-grid">
+
+                                <div>
+
+                                    <strong>
+
+                                        {{ learner.total_attempts }}
+
+                                    </strong>
+
+                                    <span>
+
+                        Attempts
+
+                    </span>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+
+                                        {{ learner.successful_attempts }}
+
+                                    </strong>
+
+                                    <span>
+
+                        Successful
+
+                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="learner-status {{ learner.status_code }}">
+
+                                {{ learner.progress_status }}
+
+                            </div>
+
+                            <div class="learner-footer">
+
+                                {% if learner.last_active %}
+
+                                <small>
+
+                                    Last activity
+
+                                    {{ learner.last_active|timesince }}
+
+                                    ago
+
+                                </small>
+
+                                {% else %}
+
+                                <small>
+
+                                    No gameplay yet
+
+                                </small>
+
+                                {% endif %}
+
+                                <a
+                                        href="{% url 'teacher_learner_profile' learner.user.id %}"
+                                        class="open-learner-button">
+
+                                    Open Learner →
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                        {% empty %}
+
+                        <div class="empty-learner-state">
+
+                            <div class="empty-learner-icon">
+
+                                👧
+
+                            </div>
+
+                            <h3>
+
+                                No learner records yet
+
+                            </h3>
+
+                            <p>
+
+                                Learner profiles will automatically appear after
+                                children begin playing Find Home.
+
+                            </p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <aside class="panel insight-panel"
+                       id="teacher-actions">
+
+                    <div class="panel-header learner-section-header">
+
+                        <div class="learner-section-heading">
+
+                            <p class="section-label">
+                                My Learners
+                            </p>
+
+                            <h2>
+                                Individual Learning Records
+                            </h2>
+
+                            <p class="learner-section-description">
+                                Review learner progress, identify support needs and open
+                                each learner’s complete educational record.
+                            </p>
+
+                        </div>
+
+                        <div class="learner-section-visual">
+
+                            <img
+                                    src="{% static 'find_home/images/storyset/classrom_02.svg' %}"
+                                    alt=""
+                                    aria-hidden="true"
+                                    class="learner-storyset-image"
+                            >
+
+                            <span class="panel-badge">
+                                {{ learner_records|length }} Learners
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="insight-list">
+
+                        {% for action in teacher_actions %}
+
+                        <article class="insight-card">
+
+                            <div class="insight-top">
+
+                <span class="insight-type">
+                    {{ action.priority }}
+                </span>
+
+                                <small>
+                                    Action {{ forloop.counter }}
+                                </small>
+
+                            </div>
+
+                            <h3>
+                                {{ action.title }}
+                            </h3>
+
+                            <p>
+                                {{ action.description }}
+                            </p>
+
+                            <a href="{{ action.action_url }}"
+                               class="open-learner-button">
+                                {{ action.action_label }} →
+                            </a>
+
+                        </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
