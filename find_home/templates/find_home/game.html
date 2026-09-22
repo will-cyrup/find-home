@@ -77,6 +77,11 @@
 
 <body>
 
+<form id="findHomeCsrfForm"
+      style="display: none;">
+    {% csrf_token %}
+</form>
+
 <main class="stage-screen">
 
     <header class="stage-topbar">
@@ -810,6 +815,53 @@
 
 <div id="playerData" data-name="{{ active_player.name }}" data-avatar="{{ active_player.avatar_type }}"
      data-level="{{ active_player.current_level }}" data-stars="{{ active_player.total_stars }}"></div>
+
+<!-- =========================================================
+     FIND HOME — STAGE 1 AUDIO
+     ========================================================= -->
+<audio id="stageAmbiance"
+       preload="auto"
+       loop>
+    <source src="{% static 'find_home/audio/stage1_ambiance.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
+<audio id="moveJingle"
+       preload="auto">
+    <source src="{% static 'find_home/audio/move_jingle.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
+<audio id="turnLeftSound"
+       preload="auto">
+    <source src="{% static 'find_home/audio/turn_left.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
+<audio id="turnRightSound"
+       preload="auto">
+    <source src="{% static 'find_home/audio/turn_right.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
+<audio id="blockPickupSound"
+       preload="auto">
+    <source src="{% static 'find_home/audio/block_pickup.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
+<audio id="blockSnapSound"
+       preload="auto">
+    <source src="{% static 'find_home/audio/block_snap.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
+<audio id="victorySound"
+       preload="auto">
+    <source src="{% static 'find_home/audio/stage1_victory.mp3' %}"
+            type="audio/mpeg">
+</audio>
+
 
 <div class="success-pop hidden" id="successPop">
     <div>

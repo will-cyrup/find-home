@@ -1,7 +1,6 @@
 from django.urls import path
 from . import views
 
-
 urlpatterns = [
 
     # ------------------- Public Pages -------------------
@@ -28,6 +27,11 @@ urlpatterns = [
     path('game2/', views.game2, name='game2'),
     path('game3/', views.game_stage3, name='game3'),
     path('ar-mode/', views.ar_mode, name='ar_mode'),
+    path(
+        "api/billy/voice/",
+        views.billy_voice,
+        name="billy_voice",
+    ),
 
     # ------------------- Scores & Sessions -------------------
 
@@ -57,8 +61,7 @@ urlpatterns = [
         name="teacher_learner_live_data",
     ),
 
-
-    #---------------------Vision Sequence------------
+    # ---------------------Vision Sequence------------
 
     path(
         "api/vision-blocks/sequence/",

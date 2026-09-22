@@ -22,6 +22,43 @@ document.addEventListener("DOMContentLoaded", () => {
     const movesCount = document.getElementById("movesCount");
     const soundToggle = document.getElementById("soundToggle");
     const soundSlider = document.getElementById("soundSlider");
+    const stageAmbiance = document.getElementById("stageAmbiance");
+    const moveJingle = document.getElementById("moveJingle");
+    const turnLeftSound = document.getElementById("turnLeftSound");
+    const turnRightSound = document.getElementById("turnRightSound");
+    const blockPickupSound = document.getElementById("blockPickupSound");
+    const blockSnapSound = document.getElementById("blockSnapSound");
+    const victorySound = document.getElementById("victorySound");
+
+    let findHomeSoundEnabled = true;
+
+    if (stageAmbiance) {
+        stageAmbiance.volume = 0.30;
+    }
+    if (moveJingle) {
+    moveJingle.volume = 0.35;
+    }
+
+    if (turnLeftSound) {
+        turnLeftSound.volume = 0.35;
+    }
+
+    if (turnRightSound) {
+        turnRightSound.volume = 0.35;
+    }
+
+    if (blockPickupSound) {
+        blockPickupSound.volume = 0.30;
+    }
+
+    if (blockSnapSound) {
+        blockSnapSound.volume = 0.40;
+    }
+
+    if (victorySound) {
+        victorySound.volume = 0.55;
+    }
+
     const playerToken = document.getElementById("playerToken");
     const directionBadge = document.getElementById("directionBadge");
     const successPop = document.getElementById("successPop");
@@ -738,13 +775,46 @@ let directionChoiceCompleted = true;
         billySpeech.innerHTML = `<strong>${message.title}</strong><span>${message.text}</span>`;
     }
 
-function showBillyPopup(text, duration = 3000) {
+    /* =========================================================
+   BILLY VOICE — ELEVENLABS
+   Speaks Billy's contextual gameplay guidance through the
+   protected Django voice endpoint.
+   ========================================================= */
+
+
+function getFindHomeCsrfToken() {
+    const csrfInput =
+        document.querySelector(
+            "#findHomeCsrfForm input[name='csrfmiddlewaretoken']"
+        );
+
+    return csrfInput
+        ? csrfInput.value
+        : "";
+}
+
+
+function showBillyPopup(
+    text,
+    duration = 3000,
+    {
+        speak = true
+    } = {}
+) {
     if (!billyPopup || !billyPopupBubble) {
         return;
     }
 
-    billyPopup.classList.remove("hidden", "leaving");
+    billyPopup.classList.remove(
+        "hidden",
+        "leaving"
+    );
+
     billyPopupBubble.textContent = text;
+
+    if (speak) {
+        speakBilly(text);
+    }
 
     clearTimeout(showBillyPopup.timer);
     clearTimeout(showBillyPopup.hideTimer);
@@ -1517,6 +1587,26 @@ function planHasRequiredConnectors(commands) {
     function wait(ms) {
         return new Promise((resolve) => setTimeout(resolve, ms));
     }
+
+    async function speakBillyThen(
+    text,
+    {
+        pauseAfter = 250
+    } = {}
+) {
+    const cleanText =
+        String(text || "").trim();
+
+    if (!cleanText) {
+        return;
+    }
+
+    await speakBilly(cleanText);
+
+    if (pauseAfter > 0) {
+        await wait(pauseAfter);
+    }
+}
     function getCurrentMission() {
     return missions[currentMissionIndex];
 }
@@ -1571,7 +1661,7 @@ function updateJourneyTracker() {
 
 }
 
-function applyMission(mission) {
+async function applyMission(mission) {
     startPosition = { ...mission.start };
     goalPosition = { ...mission.goal };
 
@@ -1619,12 +1709,19 @@ if (replayMissionBtn) {
 
     showBillyPopup(
     mission.billyStart,
-    currentMissionIndex === 0 ? 6000 : 3000
-    );
+    3000,
+    {
+        speak: false
+    }
+);
 
-    window.setTimeout(() => {
-    showStartingDirectionChoice(mission);
-}, currentMissionIndex === 0 ? 6000 : 3200);
+await speakBillyThen(
+    mission.billyStart
+);
+
+showStartingDirectionChoice(
+    mission
+);
 }
 
 function showMissionCompletePanel() {
@@ -1762,18 +1859,24 @@ async function continueToNextMission() {
     });
 
     showBillyPopup(
-        transitionMessage,
-        3000
-    );
+    transitionMessage,
+    3000,
+    {
+        speak: false
+    }
+);
 
-    /*
-     * Three-second acknowledgement rule:
-     * Billy introduces the next part of the journey before
-     * the next mission is loaded.
-     */
-    await wait(3000);
+/*
+ * Billy completes the transition message before the
+ * next mission introduces itself.
+ */
+await speakBilly(
+    transitionMessage
+);
 
-    currentMissionIndex += 1;
+await wait(250);
+
+currentMissionIndex += 1;
 
     resetPlan({
         restoreMissionCoins: false,
@@ -1782,7 +1885,7 @@ async function continueToNextMission() {
 
     resetCoinsVisualOnly();
 
-    applyMission(
+    await applyMission(
         currentMissionData()
     );
 }
@@ -2076,10 +2179,24 @@ isRunning = true;
     if (playerToken) playerToken.classList.remove("success-hop");
 
     setBillyMessage(messages.run);
-    showBillyPopup("Let’s test your puzzle plan!");
-    showRunPreview(commands);
 
-    for (let index = 0; index < commands.length; index++) {
+showBillyPopup(
+    "Let’s test your puzzle plan!",
+    3000,
+    {
+        speak: false
+    }
+);
+
+showRunPreview(commands);
+
+await speakBilly(
+    "Let’s test your puzzle plan!"
+);
+
+await wait(180);
+
+for (let index = 0; index < commands.length; index++) {
         const command = commands[index];
 
         setPlannerActiveStep(index);
@@ -2089,6 +2206,14 @@ isRunning = true;
 
         updateDirectionBadge();
         setPlayerFacing();
+
+        if (command === "left") {
+            playFindHomeSound(turnLeftSound);
+        }
+
+        if (command === "right") {
+            playFindHomeSound(turnRightSound);
+        }
 
         await wait(180);
 
@@ -2130,7 +2255,12 @@ isRunning = true;
         if (next.x === current.x && next.y === current.y) {
             await wait(350);
         } else {
-            await animatePlayerMove(getTile(next.x, next.y), command);
+        playFindHomeSound(moveJingle);
+
+        await animatePlayerMove(
+                getTile(next.x, next.y),
+                command
+            );
         }
 
         current = next;
@@ -2161,6 +2291,20 @@ isRunning = true;
     missionAnalytics.finalCommands =
         [...commands];
 
+        if (
+    missionAnalytics.shortestKnownSolution &&
+    commands.length > 0
+) {
+    missionAnalytics.efficiencyPercent =
+        Math.min(
+            100,
+            (
+                missionAnalytics.shortestKnownSolution /
+                commands.length
+            ) * 100
+        );
+}
+
     missionAnalytics.coinsCollected =
         Math.max(
             0,
@@ -2184,6 +2328,8 @@ isRunning = true;
 
     commitSuccessfulJourney();
     celebrateCompletedJourneyPath();
+
+    playFindHomeSound(victorySound);
 
     advanceMission();
 
@@ -2345,6 +2491,7 @@ function finishPointerDrag(clientX, clientY) {
         );
 
     if (pieceWasPlaced && targetSlot) {
+        playFindHomeSound(blockSnapSound);
         targetSlot.classList.add(
             "puzzle-piece-landed"
         );
@@ -2415,6 +2562,8 @@ function setupDragSource(source) {
         activePointerId = event.pointerId;
 
         source.setPointerCapture(event.pointerId);
+
+        playFindHomeSound(blockPickupSound);
 
         createDragGhost(
             source,
@@ -2635,18 +2784,328 @@ if (worldScrollDown) {
     });
 }
 
-    if (soundToggle) {
-        soundToggle.addEventListener("click", () => {
-            const isOn = soundToggle.textContent.includes("🔊");
-            soundToggle.textContent = isOn ? "🔇" : "🔊";
-        });
+    /* =========================================================
+   FIND HOME — MASTER AUDIO CONTROLS
+   ========================================================= */
+
+/* =========================================================
+   BILLY VOICE — ELEVENLABS
+   Dynamic speech generated through the protected
+   Find Home Django endpoint.
+   ========================================================= */
+
+let billyVoiceAudio = null;
+let billyVoiceController = null;
+let billyVoiceObjectUrl = null;
+
+function stopBillyVoice() {
+    if (billyVoiceController) {
+        billyVoiceController.abort();
+        billyVoiceController = null;
     }
 
-    if (soundSlider) {
-        soundSlider.addEventListener("input", () => {
-            document.documentElement.style.setProperty("--current-volume", `${soundSlider.value}%`);
-        });
+    if (billyVoiceAudio) {
+        billyVoiceAudio.pause();
+        billyVoiceAudio.currentTime = 0;
+        billyVoiceAudio = null;
     }
+
+    if (billyVoiceObjectUrl) {
+        URL.revokeObjectURL(
+            billyVoiceObjectUrl
+        );
+
+        billyVoiceObjectUrl = null;
+    }
+}
+
+
+function setBillyMusicDuck(ducked) {
+    if (!stageAmbiance) {
+        return;
+    }
+
+    const masterVolume =
+        soundSlider
+            ? Number(soundSlider.value) / 100
+            : 0.25;
+
+    stageAmbiance.volume =
+        masterVolume *
+        (ducked ? 0.08 : 0.25);
+}
+
+
+async function speakBilly(text) {
+    const cleanText =
+        String(text || "").trim();
+
+    if (
+        !cleanText ||
+        !findHomeSoundEnabled
+    ) {
+        return;
+    }
+
+    stopBillyVoice();
+
+    billyVoiceController =
+        new AbortController();
+
+    try {
+
+        console.log(
+            "BILLY CSRF TOKEN PRESENT:",
+            Boolean(getFindHomeCsrfToken())
+        );
+
+        const response = await fetch(
+            "/api/billy/voice/",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                    "application/json",
+                    "X-CSRFToken":
+                getFindHomeCsrfToken()
+            },
+
+                body: JSON.stringify({
+                    text: cleanText
+                }),
+
+                signal:
+                    billyVoiceController.signal
+            }
+        );
+
+        if (!response.ok) {
+            console.warn(
+                "Billy Voice unavailable:",
+                response.status
+            );
+
+            return;
+        }
+
+        const audioBlob =
+            await response.blob();
+
+        billyVoiceObjectUrl =
+            URL.createObjectURL(
+                audioBlob
+            );
+
+        billyVoiceAudio =
+            new Audio(
+                billyVoiceObjectUrl
+            );
+
+        const masterVolume =
+            soundSlider
+                ? Number(soundSlider.value) / 100
+                : 1;
+
+        billyVoiceAudio.volume =
+            masterVolume * 0.90;
+
+        billyVoiceAudio.addEventListener(
+            "play",
+            () => {
+                setBillyMusicDuck(true);
+            },
+            {
+                once: true
+            }
+        );
+
+        billyVoiceAudio.addEventListener(
+            "ended",
+            () => {
+                setBillyMusicDuck(false);
+                stopBillyVoice();
+            },
+            {
+                once: true
+            }
+        );
+
+        billyVoiceAudio.addEventListener(
+            "error",
+            () => {
+                setBillyMusicDuck(false);
+                stopBillyVoice();
+            },
+            {
+                once: true
+            }
+        );
+
+        await billyVoiceAudio.play();
+
+await new Promise((resolve) => {
+    if (!billyVoiceAudio) {
+        resolve();
+        return;
+    }
+
+    const finishSpeech = () => {
+        resolve();
+    };
+
+    billyVoiceAudio.addEventListener(
+        "ended",
+        finishSpeech,
+        {
+            once: true
+        }
+    );
+
+    billyVoiceAudio.addEventListener(
+        "error",
+        finishSpeech,
+        {
+            once: true
+        }
+    );
+});
+
+    } catch (error) {
+        setBillyMusicDuck(false);
+
+        if (error.name === "AbortError") {
+            return;
+        }
+
+        console.warn(
+            "Billy Voice playback unavailable:",
+            error
+        );
+    }
+}
+
+
+
+function playFindHomeSound(audio) {
+    if (
+        !audio ||
+        !findHomeSoundEnabled
+    ) {
+        return;
+    }
+
+    audio.currentTime = 0;
+
+    audio.play().catch(() => {
+        // Sound effects must never interrupt gameplay.
+    });
+}
+
+
+function startStageAmbiance() {
+    if (!stageAmbiance || !findHomeSoundEnabled) {
+        return;
+    }
+
+    stageAmbiance.play().catch(() => {
+        // Browsers may require the learner's first interaction
+        // before allowing audio playback.
+    });
+}
+
+
+function stopStageAmbiance() {
+    if (!stageAmbiance) {
+        return;
+    }
+
+    stageAmbiance.pause();
+}
+
+
+if (soundToggle) {
+    soundToggle.addEventListener("click", () => {
+
+        findHomeSoundEnabled = !findHomeSoundEnabled;
+
+        if (findHomeSoundEnabled) {
+            soundToggle.textContent = "🔊";
+            startStageAmbiance();
+        } else {
+            soundToggle.textContent = "🔇";
+
+            stopStageAmbiance();
+            stopBillyVoice();
+        }
+    });
+}
+
+
+if (soundSlider) {
+    soundSlider.value = "25";
+
+    soundSlider.addEventListener("input", () => {
+
+        const volume =
+            Number(soundSlider.value) / 100;
+
+        if (stageAmbiance) {
+            stageAmbiance.volume =
+            volume * 0.25;
+        }
+
+        if (moveJingle) {
+            moveJingle.volume =
+            volume * 0.35;
+        }
+
+        if (turnLeftSound) {
+            turnLeftSound.volume =
+            volume * 0.35;
+        }
+
+        if (turnRightSound) {
+            turnRightSound.volume =
+            volume * 0.35;
+        }
+
+        if (blockPickupSound) {
+            blockPickupSound.volume =
+            volume * 0.25;
+        }
+
+        if (blockSnapSound) {
+            blockSnapSound.volume =
+            volume * 0.20;
+        }
+
+        if (victorySound) {
+            victorySound.volume =
+            volume * 0.55;
+        }
+
+        if (volume === 0) {
+            soundToggle.textContent = "🔇";
+        } else if (findHomeSoundEnabled) {
+            soundToggle.textContent = "🔊";
+        }
+    });
+}
+
+
+/*
+ First learner interaction unlocks browser audio.
+ This handles Chrome's autoplay restrictions without
+ forcing audio before the learner interacts with Find Home.
+*/
+document.addEventListener(
+    "pointerdown",
+    () => {
+        startStageAmbiance();
+    },
+    { once: true }
+);
     if (replayMissionBtn) {
     replayMissionBtn.addEventListener("click", replayCurrentMission);
 }

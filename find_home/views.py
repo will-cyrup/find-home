@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils import timezone
 
@@ -24,6 +24,11 @@ from find_home.services.teacher_dashboard_service import (
     build_individual_learner_context,
     build_teacher_analytics_context,
     build_teacher_dashboard_context,
+)
+
+from find_home.services.elevenlabs_voice import (
+    BillyVoiceUnavailable,
+    generate_billy_speech,
 )
 
 
@@ -266,6 +271,95 @@ def generate_ai_insight(session):
 
 
 # ------------------- Game Pages -------------------
+
+# ------------------- Billy Voice -------------------
+
+
+@login_required
+def billy_voice(request):
+    """
+    Generate Billy's spoken narration through the server-side
+    ElevenLabs voice service.
+
+    The ElevenLabs API key never reaches the browser.
+    """
+
+    if request.method != "POST":
+        return JsonResponse(
+            {
+                "status": "error",
+                "message": "Invalid request method.",
+            },
+            status=405,
+        )
+
+    try:
+        data = json.loads(
+            request.body.decode("utf-8")
+        )
+
+        text = str(
+            data.get("text", "")
+        ).strip()
+
+        if not text:
+            return JsonResponse(
+                {
+                    "status": "error",
+                    "message": "Billy voice text is required.",
+                },
+                status=400,
+            )
+
+        # Prevent unexpectedly large TTS requests from the browser.
+        if len(text) > 500:
+            return JsonResponse(
+                {
+                    "status": "error",
+                    "message": "Billy voice text is too long.",
+                },
+                status=400,
+            )
+
+        audio = generate_billy_speech(
+            text
+        )
+
+        response = HttpResponse(
+            audio.getvalue(),
+            content_type="audio/mpeg",
+        )
+
+        response["Content-Disposition"] = (
+            'inline; filename="billy.mp3"'
+        )
+
+        return response
+
+    except json.JSONDecodeError:
+        return JsonResponse(
+            {
+                "status": "error",
+                "message": "Invalid JSON data.",
+            },
+            status=400,
+        )
+
+    except BillyVoiceUnavailable as error:
+        print(
+            "Billy Voice unavailable:",
+            error,
+        )
+
+        return JsonResponse(
+            {
+                "status": "unavailable",
+                "message": (
+                    "Billy's voice is temporarily unavailable."
+                ),
+            },
+            status=503,
+        )
 
 @login_required
 def adventure_map(request):
