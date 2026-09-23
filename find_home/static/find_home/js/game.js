@@ -702,6 +702,15 @@ let directionChoiceCompleted = true;
         repeat: "Repeat"
     };
 
+    const commandConnectorColors = {
+    forward: "green",
+    right: "blue",
+    left: "purple",
+    back: "yellow"
+};
+
+const CYRUP_PLANNER_COLUMNS = 4;
+
     const messages = {
         start: { title: "Great!", text: "Drag puzzle blocks and connectors into your plan." },
         empty: { title: "Add blocks first!", text: "Drag a Forward block into the first empty slot." },
@@ -1465,32 +1474,183 @@ function markVisited(x, y) {
     return result;
 }
 
-function planHasRequiredConnectors(commands) {
-    if (commands.length <= 4) {
-        return true;
+function buildCyrupExecutionPath() {
+    const firstCommandIndex = plan.findIndex(
+        (item) => Boolean(item.command)
+    );
+
+    if (firstCommandIndex === -1) {
+        return {
+            valid: false,
+            reason: "empty",
+            commands: [],
+            indexes: []
+        };
     }
 
-    const filledIndexes = [];
+    const commands = [];
+    const indexes = [];
 
-    plan.forEach((item, index) => {
-        if (item.command) {
-            filledIndexes.push(index);
+    let currentIndex = firstCommandIndex;
+
+    while (
+        currentIndex >= 0 &&
+        currentIndex < plan.length
+    ) {
+        const currentItem = plan[currentIndex];
+
+        if (!currentItem?.command) {
+            break;
         }
-    });
 
-    for (let i = 1; i < filledIndexes.length; i++) {
-        const previousIndex = filledIndexes[i - 1];
-        const currentIndex = filledIndexes[i];
+        const currentCommand = currentItem.command;
+        const currentConnector = currentItem.connector;
 
-        const previousRow = Math.floor(previousIndex / 4);
-        const currentRow = Math.floor(currentIndex / 4);
+        commands.push(currentCommand);
+        indexes.push(currentIndex);
 
-        if (currentRow > previousRow && !plan[previousIndex].connector) {
-            return false;
+        /*
+         * CYRUP RULES 2 + 3
+         *
+         * A connector belongs to the puzzle piece above it.
+         * Its colour must therefore match that source command.
+         */
+        if (currentConnector) {
+            const requiredConnectorColor =
+                commandConnectorColors[currentCommand];
+
+            if (
+                !requiredConnectorColor ||
+                currentConnector !== requiredConnectorColor
+            ) {
+                return {
+                    valid: false,
+                    reason: "connector-color",
+                    commands,
+                    indexes,
+                    sourceIndex: currentIndex,
+                    expectedConnector: requiredConnectorColor,
+                    actualConnector: currentConnector
+                };
+            }
+
+            /*
+             * CYRUP RULES 4, 5, 6 + 9
+             *
+             * The connector changes control flow immediately.
+             *
+             * It drops vertically into the same column on the
+             * next row. Any remaining pieces to the right on the
+             * current row are ignored. Any pieces to the left on
+             * the destination row are also ignored.
+             */
+            const nextRowIndex =
+                currentIndex + CYRUP_PLANNER_COLUMNS;
+
+            if (
+                nextRowIndex >= plan.length ||
+                !plan[nextRowIndex]?.command
+            ) {
+                return {
+                    valid: false,
+                    reason: "connector-destination",
+                    commands,
+                    indexes,
+                    sourceIndex: currentIndex,
+                    destinationIndex: nextRowIndex
+                };
+            }
+
+            currentIndex = nextRowIndex;
+            continue;
+        }
+
+        /*
+         * CYRUP RULE 1
+         *
+         * With no connector, execution continues only to the
+         * right inside the current row.
+         */
+        const currentColumn =
+            currentIndex % CYRUP_PLANNER_COLUMNS;
+
+        const isLastColumn =
+            currentColumn ===
+            CYRUP_PLANNER_COLUMNS - 1;
+
+        if (isLastColumn) {
+            /*
+             * CYRUP RULE 7
+             *
+             * Reaching the edge of a row does NOT automatically
+             * wrap onto the next row.
+             */
+            break;
+        }
+
+        const nextIndex = currentIndex + 1;
+
+        if (!plan[nextIndex]?.command) {
+            break;
+        }
+
+        currentIndex = nextIndex;
+    }
+
+    /*
+     * If there are puzzle pieces on a lower row that were not
+     * reached through the execution path, determine whether they
+     * represent an illegal attempted continuation.
+     *
+     * Pieces intentionally skipped because a connector already
+     * redirected execution are allowed and simply remain outside
+     * the executable path.
+     */
+    const lastExecutedIndex =
+        indexes[indexes.length - 1];
+
+    const lastExecutedRow =
+        Math.floor(
+            lastExecutedIndex /
+            CYRUP_PLANNER_COLUMNS
+        );
+
+    const lastExecutedItem =
+        plan[lastExecutedIndex];
+
+    if (!lastExecutedItem.connector) {
+        const hasCommandsOnLowerRows =
+            plan.some((item, index) => {
+                if (!item.command) {
+                    return false;
+                }
+
+                const row =
+                    Math.floor(
+                        index /
+                        CYRUP_PLANNER_COLUMNS
+                    );
+
+                return row > lastExecutedRow;
+            });
+
+        if (hasCommandsOnLowerRows) {
+            return {
+                valid: false,
+                reason: "missing-connector",
+                commands,
+                indexes,
+                sourceIndex: lastExecutedIndex
+            };
         }
     }
 
-    return true;
+    return {
+        valid: true,
+        reason: null,
+        commands,
+        indexes
+    };
 }
 
     function firstEmptyBlockSlotIndex() {
@@ -2099,12 +2259,77 @@ function hideRunPreview() {
 async function runPlan() {
     if (isRunning) return;
 
-    const commands = getCommands();
+    const placedCommands = getCommands();
 
-    if (commands.length === 0) {
+    if (placedCommands.length === 0) {
         setBillyMessage(messages.empty);
         return;
     }
+
+    const cyrupProgram =
+        buildCyrupExecutionPath();
+
+    if (!cyrupProgram.valid) {
+        if (
+            cyrupProgram.reason ===
+            "connector-color"
+        ) {
+            setBillyMessage({
+                title: "Check your connector!",
+                text: "The connector must match the colour of the puzzle piece above it."
+            });
+
+            showBillyPopup(
+                "Match the connector to the puzzle piece above it.",
+                3000
+            );
+
+            return;
+        }
+
+        if (
+            cyrupProgram.reason ===
+            "connector-destination"
+        ) {
+            setBillyMessage({
+                title: "Connect to a puzzle piece!",
+                text: "Your connector needs a puzzle piece directly below it on the next line."
+            });
+
+            showBillyPopup(
+                "Put a puzzle piece where your connector lands.",
+                3000
+            );
+
+            return;
+        }
+
+        if (
+            cyrupProgram.reason ===
+            "missing-connector"
+        ) {
+            setBillyMessage({
+                title: "Connect your lines!",
+                text: "Use a connector when your code moves down to another line."
+            });
+
+            showBillyPopup(
+                "You need a connector to move down to the next line.",
+                3000
+            );
+
+            return;
+        }
+
+        return;
+    }
+
+    const commands =
+        cyrupProgram.commands;
+
+    const commandPlanIndexes =
+        cyrupProgram.indexes;
+
 
     if (
     directionChoiceRequired &&
@@ -2124,13 +2349,7 @@ async function runPlan() {
     return;
 }
 
-    if (!planHasRequiredConnectors(commands)) {
-    setBillyMessage({
-        title: "Connect your blocks!",
-        text: "Place connectors between your puzzle blocks before you run."
-    });
-    return;
-    }
+
 
     billyMemory.missionAttempts += 1;
 
@@ -2199,7 +2418,9 @@ await wait(180);
 for (let index = 0; index < commands.length; index++) {
         const command = commands[index];
 
-        setPlannerActiveStep(index);
+        setPlannerActiveStep(
+        commandPlanIndexes[index]
+        );
         updateRunPreview(index);
 
         const next = getNextPosition(current, command);
