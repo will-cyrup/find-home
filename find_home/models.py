@@ -351,3 +351,160 @@ class MissionAnalytics(models.Model):
             f"{self.destination_name} — "
             f"{status}"
         )
+
+class AdaptiveEvent(models.Model):
+    """
+    Traceable record of a Cyrup adaptive-learning decision.
+
+    MissionAnalytics records what the learner did.
+    AdaptiveEvent records why CLIP permitted a change to the
+    learning experience and what happened after that change.
+    """
+
+    ADAPTATION_TYPE_CHOICES = [
+        ("alternative_route", "Alternative Route"),
+        ("starting_orientation", "Starting Orientation"),
+        ("block_limit", "Block Limit"),
+        ("repeat_required", "Repeat Required"),
+        ("obstacle_change", "Obstacle Change"),
+        ("reduced_scaffolding", "Reduced Scaffolding"),
+    ]
+
+    STATUS_CHOICES = [
+        ("eligible", "Eligible"),
+        ("presented", "Presented"),
+        ("completed", "Completed"),
+        ("not_completed", "Not Completed"),
+    ]
+
+    # ---------------------------------------------------------
+    # LEARNER
+    # ---------------------------------------------------------
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="adaptive_events",
+        db_index=True,
+    )
+
+    # ---------------------------------------------------------
+    # TRIGGERING EVIDENCE
+    # ---------------------------------------------------------
+
+    triggering_evidence = models.ManyToManyField(
+        MissionAnalytics,
+        related_name="triggered_adaptive_events",
+        blank=True,
+    )
+
+    # ---------------------------------------------------------
+    # CLIP DECISION TRACE
+    # ---------------------------------------------------------
+
+    observation = models.TextField()
+
+    interpretation = models.TextField()
+
+    threshold_code = models.CharField(
+        max_length=80,
+    )
+
+    threshold_met = models.BooleanField(
+        default=False,
+    )
+
+    # ---------------------------------------------------------
+    # GOVERNED AI ENRICHMENT
+    # ---------------------------------------------------------
+
+    ai_interpretation = models.TextField(
+        blank=True,
+    )
+
+    ai_reasoning = models.TextField(
+        blank=True,
+    )
+
+    # ---------------------------------------------------------
+    # PERMITTED ADAPTATION
+    # ---------------------------------------------------------
+
+    adaptation_type = models.CharField(
+        max_length=40,
+        choices=ADAPTATION_TYPE_CHOICES,
+    )
+
+    variable_changed = models.CharField(
+        max_length=80,
+    )
+
+    educational_purpose = models.TextField()
+
+    adaptation_config = models.JSONField(
+        default=dict,
+        blank=True,
+    )
+
+    # ---------------------------------------------------------
+    # ADAPTIVE MISSION
+    # ---------------------------------------------------------
+
+    source_mission_id = models.CharField(
+        max_length=80,
+        blank=True,
+    )
+
+    adaptive_mission_id = models.CharField(
+        max_length=80,
+        blank=True,
+    )
+
+    resulting_evidence = models.ForeignKey(
+        MissionAnalytics,
+        on_delete=models.SET_NULL,
+        related_name="result_of_adaptive_events",
+        null=True,
+        blank=True,
+    )
+
+    # ---------------------------------------------------------
+    # OUTCOME
+    # ---------------------------------------------------------
+
+    status = models.CharField(
+        max_length=30,
+        choices=STATUS_CHOICES,
+        default="eligible",
+        db_index=True,
+    )
+
+    outcome_summary = models.TextField(
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(
+                fields=["user", "created_at"],
+            ),
+            models.Index(
+                fields=["adaptation_type", "status"],
+            ),
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.user.username} | "
+            f"{self.adaptation_type} | "
+            f"{self.status}"
+        )
