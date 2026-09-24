@@ -352,6 +352,7 @@ class MissionAnalytics(models.Model):
             f"{status}"
         )
 
+
 class AdaptiveEvent(models.Model):
     """
     Traceable record of a Cyrup adaptive-learning decision.
@@ -371,6 +372,7 @@ class AdaptiveEvent(models.Model):
     ]
 
     STATUS_CHOICES = [
+        ("not_eligible", "Not Eligible"),
         ("eligible", "Eligible"),
         ("presented", "Presented"),
         ("completed", "Completed"),

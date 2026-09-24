@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from typing import Optional
 
+from ..models import AdaptiveEvent, MissionAnalytics
+
 
 @dataclass
 class LearnerState:
@@ -22,6 +24,7 @@ class LearnerState:
 
     next_goal: str
 
+
 @dataclass
 class AdaptiveRecommendation:
     """
@@ -35,6 +38,36 @@ class AdaptiveRecommendation:
     title: str
     description: str
     action: str
+
+
+@dataclass(frozen=True)
+class AdaptiveEligibility:
+    """
+    Result of one governed CLIP adaptive-eligibility evaluation.
+
+    Eligibility means that sufficient evidence exists to ask
+    a new educational question.
+
+    It does not mean that the learner has mastered a skill.
+    """
+
+    eligible: bool
+
+    threshold_code: str
+
+    observation: str
+
+    interpretation: str
+
+    evidence_ids: list[int]
+
+    adaptive_focus: str
+
+    permitted_adaptation: str
+
+    variable_changed: str
+
+    educational_purpose: str
 
 
 @dataclass
@@ -51,8 +84,11 @@ class TeachingPlan:
 
     teacher_prompt: str
 
+    success_indicator: str
+
+
 def build_learner_state(
-    learner: dict,
+        learner: dict,
 ) -> LearnerState:
     """
     Determine the learner's current educational state.
@@ -68,7 +104,6 @@ def build_learner_state(
     attempts = learner["total_attempts"]
 
     if attempts == 0:
-
         return LearnerState(
 
             code="exploring",
@@ -85,7 +120,6 @@ def build_learner_state(
         )
 
     if completion_rate < 50:
-
         return LearnerState(
 
             code="needs-targeted-support",
@@ -102,7 +136,6 @@ def build_learner_state(
         )
 
     if completion_rate < 80:
-
         return LearnerState(
 
             code="building-confidence",
@@ -135,8 +168,8 @@ def build_learner_state(
 
 
 def build_adaptive_plan(
-    learner: dict,
-    evidence: list,
+        learner: dict,
+        evidence: list,
 ) -> list[AdaptiveRecommendation]:
     """
     Build the learner's next educational plan.
@@ -153,12 +186,10 @@ def build_adaptive_plan(
         learner,
     )
 
-
     completion_rate = learner["completion_rate"]
     attempts = learner["total_attempts"]
 
     if attempts == 0:
-
         recommendations.append(
 
             AdaptiveRecommendation(
@@ -242,14 +273,13 @@ def build_adaptive_plan(
 
     return recommendations
 
+
 def build_teaching_plan(
-    learner: dict,
-    learner_state: LearnerState,
-    recommendation: AdaptiveRecommendation,
+        learner: dict,
+        learner_state: LearnerState,
+        recommendation: AdaptiveRecommendation,
 ) -> TeachingPlan:
-
     if learner_state.code == "needs-targeted-support":
-
         return TeachingPlan(
 
             mission="Stage 1",
@@ -273,7 +303,6 @@ def build_teaching_plan(
         )
 
     if learner_state.code == "building-confidence":
-
         return TeachingPlan(
 
             mission="Next Guided Mission",
@@ -310,18 +339,289 @@ def build_teaching_plan(
         ),
     )
 
-@dataclass
-class TeachingPlan:
+
+def evaluate_transfer_route_eligibility(
+        evidence_records,
+) -> AdaptiveEligibility:
     """
-    A teacher-friendly lesson recommendation derived from adaptive learning.
+    Evaluate whether recorded learner evidence is sufficient
+    to justify an alternative-route transfer probe.
+
+    TRANSFER_ROUTE_V1 asks:
+
+        Has the learner produced enough recent independent
+        sequencing/planning evidence for us to test whether
+        that behaviour transfers to another route?
+
+    This function determines eligibility only.
+
+    It does not:
+        - diagnose mastery,
+        - generate a mission,
+        - call AI,
+        - create an AdaptiveEvent,
+        - change gameplay.
     """
 
-    mission: str
+    threshold_code = "TRANSFER_ROUTE_V1"
 
-    objective: str
+    qualifying_records = [
+        record
+        for record in evidence_records
+        if (
+                record.completed
+                and not record.transfer_probe
+                and record.mission_type == "learning"
+        )
+    ]
 
-    activity: str
+    # ---------------------------------------------------------
+    # EVIDENCE WINDOW
+    #
+    # Keep only the most recent qualifying record for each
+    # distinct learning mission.
+    #
+    # This prevents repeated completion of one familiar route
+    # from overwhelming evidence from other learning contexts.
+    # ---------------------------------------------------------
 
-    teacher_prompt: str
+    latest_by_mission = {}
 
-    success_indicator: str
+    for record in qualifying_records:
+        latest_by_mission[record.mission_id] = record
+
+    relevant_records = list(
+        latest_by_mission.values()
+    )[-5:]
+
+    # ---------------------------------------------------------
+    # REQUIREMENT 1
+    # Evidence must exist across at least two completed
+    # learning missions.
+    # ---------------------------------------------------------
+
+    distinct_missions = {
+        record.mission_id
+        for record in relevant_records
+    }
+
+    enough_completed_missions = (
+            len(distinct_missions) >= 2
+    )
+
+    # ---------------------------------------------------------
+    # REQUIREMENT 2
+    # At least two completed missions must have been solved
+    # without hints.
+    # ---------------------------------------------------------
+
+    independent_records = [
+        record
+        for record in relevant_records
+        if record.hints_used == 0
+    ]
+
+    independent_missions = {
+        record.mission_id
+        for record in independent_records
+    }
+
+    enough_independent_evidence = (
+            len(independent_missions) >= 2
+    )
+
+    # ---------------------------------------------------------
+    # REQUIREMENT 3
+    # We need evidence of planning, not completion alone.
+    #
+    # command_plans is direct gameplay evidence that the
+    # learner constructed a plan before/during execution.
+    # ---------------------------------------------------------
+
+    planning_records = [
+        record
+        for record in independent_records
+        if record.command_plans
+    ]
+
+    planning_missions = {
+        record.mission_id
+        for record in planning_records
+    }
+
+    enough_planning_evidence = (
+            len(planning_missions) >= 2
+    )
+
+    eligible = all(
+        [
+            enough_completed_missions,
+            enough_independent_evidence,
+            enough_planning_evidence,
+        ]
+    )
+
+    evidence_ids = [
+        record.id
+        for record in planning_records
+    ]
+
+    if eligible:
+        observation = (
+            "The learner independently completed at least two "
+            "different learning missions without hints and "
+            "produced recorded command plans."
+        )
+
+        interpretation = (
+            "The recorded evidence is sufficient to test whether "
+            "the learner can transfer previously demonstrated "
+            "sequencing and planning behaviour to an alternative route."
+        )
+
+    else:
+        observation = (
+            "The available evidence does not yet satisfy all "
+            "requirements for an alternative-route transfer probe."
+        )
+
+        missing_requirements = []
+
+        if not enough_completed_missions:
+            missing_requirements.append(
+                "completed learning missions across at least two different routes"
+            )
+
+        if not enough_independent_evidence:
+            missing_requirements.append(
+                "independent completion without hints across at least two missions"
+            )
+
+        if not enough_planning_evidence:
+            missing_requirements.append(
+                "recorded command-plan evidence across at least two missions"
+            )
+
+        interpretation = (
+            "Continue normal learning experiences before testing "
+            "alternative-route transfer."
+        )
+
+        if missing_requirements:
+            interpretation += (
+                    " More evidence is needed for: "
+                    + "; ".join(missing_requirements)
+                    + "."
+            )
+
+    return AdaptiveEligibility(
+        eligible=eligible,
+
+        threshold_code=threshold_code,
+
+        observation=observation,
+
+        interpretation=interpretation,
+
+        evidence_ids=evidence_ids,
+
+        adaptive_focus="transfer",
+
+        permitted_adaptation="alternative_route",
+
+        variable_changed="permitted_route",
+
+        educational_purpose=(
+            "Test whether previously demonstrated sequencing "
+            "and planning behaviour transfers when the learner "
+            "must use an alternative route."
+        ),
+    )
+
+
+def record_transfer_route_evaluation(
+        user,
+        result: AdaptiveEligibility,
+) -> AdaptiveEvent:
+    """
+    Persist the result of a TRANSFER_ROUTE_V1 evaluation.
+
+    This creates the explainable decision trace only.
+
+    It does not:
+        - generate an adaptive mission,
+        - change gameplay,
+        - call AI,
+        - present a challenge to the learner.
+    """
+
+    status = (
+        "eligible"
+        if result.eligible
+        else "not_eligible"
+    )
+
+    evidence_signature = sorted(
+        result.evidence_ids
+    )
+
+    latest_event = (
+        AdaptiveEvent.objects
+        .filter(
+            user=user,
+            threshold_code=result.threshold_code,
+        )
+        .order_by("-created_at")
+        .first()
+    )
+
+    if latest_event:
+        previous_signature = sorted(
+            latest_event.triggering_evidence.values_list(
+                "id",
+                flat=True,
+            )
+        )
+
+        if (
+                latest_event.threshold_met == result.eligible
+                and previous_signature == evidence_signature
+        ):
+            return latest_event
+
+    event = AdaptiveEvent.objects.create(
+        user=user,
+
+        observation=result.observation,
+        interpretation=result.interpretation,
+
+        threshold_code=result.threshold_code,
+        threshold_met=result.eligible,
+
+        adaptation_type=result.permitted_adaptation,
+        variable_changed=result.variable_changed,
+
+        educational_purpose=result.educational_purpose,
+
+        adaptation_config={
+            "adaptive_focus": result.adaptive_focus,
+            "threshold_version": "v1",
+        },
+
+        status=status,
+    )
+
+    if result.evidence_ids:
+        triggering_evidence = (
+            MissionAnalytics.objects
+            .filter(
+                user=user,
+                id__in=result.evidence_ids,
+            )
+        )
+
+        event.triggering_evidence.set(
+            triggering_evidence
+        )
+
+    return event
