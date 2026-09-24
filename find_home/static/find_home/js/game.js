@@ -2581,7 +2581,11 @@ if (
     clearVisited();
     renderCompletedJourney();
 
-    currentFacing = "right";
+    const mission = getCurrentMission();
+
+    currentFacing =
+        mission.startDirections?.[0] || "right";
+
     updateDirectionBadge();
     setPlayerFacing();
 
@@ -2590,6 +2594,37 @@ if (
         startPosition.y,
         "forward"
     );
+
+    if (
+    Array.isArray(mission.startDirections) &&
+    mission.startDirections.length > 1
+) {
+    const retryDirectionMessage =
+        `That plan didn't get us to ${mission.destinationName}. ` +
+        `Let's try again! Choose which way you want to face, then build a new plan.`;
+
+    setBillyMessage({
+        title: "Let’s try another idea!",
+        text: retryDirectionMessage
+    });
+
+    showBillyPopup(
+        retryDirectionMessage,
+        5000,
+        {
+            speak: false
+        }
+    );
+
+    await speakBillyThen(
+        retryDirectionMessage,
+        {
+            pauseAfter: 300
+        }
+    );
+}
+
+showStartingDirectionChoice(mission);
 }
 
 isRunning = false;
