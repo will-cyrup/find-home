@@ -102,7 +102,6 @@ class AIInsight(models.Model):
         return f"AI Insight for {self.user.username} - {self.insight_type}"
 
 
-
 class MissionAnalytics(models.Model):
     """
     Stores one completed or attempted Find Home mission session.
@@ -159,6 +158,41 @@ class MissionAnalytics(models.Model):
 
     destination_name = models.CharField(
         max_length=120,
+    )
+
+    mission_type = models.CharField(
+        max_length=30,
+        default="learning",
+        db_index=True,
+    )
+
+    starting_location = models.JSONField(
+        default=dict,
+        blank=True,
+    )
+
+    starting_orientation = models.CharField(
+        max_length=20,
+        blank=True,
+    )
+
+    route_constraints = models.JSONField(
+        default=dict,
+        blank=True,
+    )
+
+    available_commands = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
+    transfer_probe = models.BooleanField(
+        default=False,
+    )
+
+    assessment_skill = models.CharField(
+        max_length=120,
+        blank=True,
     )
 
     assessment_skill = models.CharField(

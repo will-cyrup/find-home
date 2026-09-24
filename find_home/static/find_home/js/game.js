@@ -122,10 +122,36 @@ function createMissionAnalytics(mission) {
         level: activePlayer.level,
 
         missionId: mission.id,
-        missionTitle: mission.title,
-        destinationName: mission.destinationName,
-        assessmentSkill: mission.assessmentSkill,
-        teacherFocus: mission.teacherFocus,
+missionTitle: mission.title,
+destinationName: mission.destinationName,
+
+missionType:
+    mission.missionType || "learning",
+
+startingLocation: {
+    x: mission.start?.x ?? null,
+    y: mission.start?.y ?? null
+},
+
+startingOrientation:
+    mission.startDirections?.[0] || "right",
+
+routeConstraints:
+    mission.routeConstraints || {},
+
+availableCommands:
+    mission.availableCommands || [
+        "forward",
+        "left",
+        "right",
+        "back"
+    ],
+
+transferProbe:
+    mission.transferProbe === true,
+
+assessmentSkill: mission.assessmentSkill,
+teacherFocus: mission.teacherFocus,
 
         missionStartedAt: now,
         missionCompletedAt: null,
@@ -255,10 +281,28 @@ async function saveMissionEvidence(success) {
         missionAnalytics.missionTitle,
 
     destination_name:
-        missionAnalytics.destinationName,
+    missionAnalytics.destinationName,
 
-    attempts:
-        missionAnalytics.attempts,
+mission_type:
+    missionAnalytics.missionType,
+
+starting_location:
+    missionAnalytics.startingLocation,
+
+starting_orientation:
+    missionAnalytics.startingOrientation,
+
+route_constraints:
+    missionAnalytics.routeConstraints,
+
+available_commands:
+    missionAnalytics.availableCommands,
+
+transfer_probe:
+    missionAnalytics.transferProbe,
+
+attempts:
+    missionAnalytics.attempts,
 
     hints_used:
         missionAnalytics.hintsUsed,

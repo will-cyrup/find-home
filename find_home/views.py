@@ -32,7 +32,6 @@ from find_home.services.elevenlabs_voice import (
 )
 
 
-
 # ------------------- Public Pages -------------------
 
 def welcome(request):
@@ -361,6 +360,7 @@ def billy_voice(request):
             status=503,
         )
 
+
 @login_required
 def adventure_map(request):
     profile, created = LearnerProfile.objects.get_or_create(
@@ -602,8 +602,8 @@ def save_game_session(request):
                     )
                 )
             except (
-                ValueError,
-                TypeError,
+                    ValueError,
+                    TypeError,
             ):
                 mission_started_at = timezone.now()
 
@@ -620,8 +620,8 @@ def save_game_session(request):
                     )
                 )
             except (
-                ValueError,
-                TypeError,
+                    ValueError,
+                    TypeError,
             ):
                 mission_completed_at = None
 
@@ -629,13 +629,13 @@ def save_game_session(request):
             user=request.user,
 
             learner_name=(
-                profile.display_name
-                or request.user.username
+                    profile.display_name
+                    or request.user.username
             ),
 
             learner_avatar=(
-                profile.avatar_type
-                or ""
+                    profile.avatar_type
+                    or ""
             ),
 
             stage=stage,
@@ -660,6 +660,38 @@ def save_game_session(request):
             destination_name=data.get(
                 "destination_name",
                 "",
+            ),
+
+            mission_type=data.get(
+                "mission_type",
+                "learning",
+            ),
+
+            starting_location=data.get(
+                "starting_location",
+                {},
+            ),
+
+            starting_orientation=data.get(
+                "starting_orientation",
+                "",
+            ),
+
+            route_constraints=data.get(
+                "route_constraints",
+                {},
+            ),
+
+            available_commands=data.get(
+                "available_commands",
+                [],
+            ),
+
+            transfer_probe=bool(
+                data.get(
+                    "transfer_probe",
+                    False,
+                )
             ),
 
             assessment_skill=data.get(
@@ -879,9 +911,9 @@ def save_game_session(request):
         )
 
     except (
-        ValueError,
-        TypeError,
-        json.JSONDecodeError,
+            ValueError,
+            TypeError,
+            json.JSONDecodeError,
     ) as error:
 
         print(
@@ -914,6 +946,7 @@ def teacher_dashboard(request):
         dashboard_context,
     )
 
+
 @login_required
 def teacher_analytics(request):
     """
@@ -927,6 +960,7 @@ def teacher_analytics(request):
         "find_home/teacher_analytics.html",
         analytics_context,
     )
+
 
 def teacher_learner_profile(request, user_id):
     """
@@ -947,6 +981,7 @@ def teacher_learner_profile(request, user_id):
         "find_home/teacher_learner_profile.html",
         learner_context,
     )
+
 
 @login_required
 def teacher_learner_live_data(request, user_id):
